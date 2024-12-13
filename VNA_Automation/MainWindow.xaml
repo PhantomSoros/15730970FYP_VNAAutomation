@@ -40,12 +40,16 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="FolderName" Text="Enter Folder Name" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
-                <Button x:Name="CreateFolder" Content="Create" Margin="5,0,0,0" Click="CreateFolder_Click" Grid.Column="1"/>
+                <Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>
             </Grid>
         </GroupBox>
 
         <GroupBox Grid.Row="1" Grid.Column="1" Header="File Name" Margin="191,10,9,131" Grid.RowSpan="2">
             <TextBox Name="FileNameTextBox" Text="Enter File Name" Margin="10,0,10,0" Height="27" />
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,10,0" Height="31" VerticalAlignment="Top" HorizontalAlignment="Left">
+
         </GroupBox>
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,111,0,-111">
