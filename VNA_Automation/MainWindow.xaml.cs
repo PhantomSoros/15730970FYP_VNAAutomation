@@ -10,6 +10,7 @@ using Ivi.Visa;
 using System.Net.Sockets;
 using System.IO.Enumeration;
 using System.IO;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -31,6 +32,19 @@ namespace VNA_Automation
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
             comboBoxDevice.Items.Add("ZVB");
+        }
+
+        private void SelectFolder_Click(object sender, RoutedEventArgs e)
+        {
+            using (var folderBrowserDialog = new FolderBrowserDialog())
+            {
+                DialogResult result = folderBrowserDialog.ShowDialog();
+                if (result == System.Windows.Forms.DialogResult.OK)
+                {
+                    saveDirectory = folderBrowserDialog.SelectedPath; // Store the selected path
+                    System.Windows.MessageBox.Show($"Selected folder: {saveDirectory}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
         }
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)

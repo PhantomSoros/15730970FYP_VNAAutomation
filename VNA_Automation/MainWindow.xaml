@@ -33,19 +33,23 @@
             <TextBox x:Name ="IpAddressTextBox" Text="169.254.205.78" Margin="10,0,10,0" Height="31" />
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Grid.Column="0" Header="Folders" Margin="322,10,328,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <TextBox x:Name="FolderName" Text="Enter Folder Name" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
+                <TextBox x:Name="FolderName" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
                 <Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>
             </Grid>
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Grid.Column="1" Header="File Name" Margin="191,10,9,131" Grid.RowSpan="2" BorderBrush="DarkGray">
-            <TextBox Name="FileNameTextBox" Text="Enter File Name" Margin="10,0,10,0" Height="27" />
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="Enter File Name" Margin="67,9,133,1" BorderBrush="DarkGray">
+            <TextBox Name="FileNameTextBox" Margin="10,0,10,0" Height="27" />
+        </GroupBox>
+
+        <GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
+            <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
         </GroupBox>
 
         <GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
@@ -84,3 +88,5 @@
         </Grid>
     </Grid>
 </Window>
+
+
