@@ -157,6 +157,10 @@ namespace VNA_Automation
             }
         }
 
+        private void EndFreq_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+
+        }
     }
 
     public enum AnalyzerModel
@@ -247,8 +251,24 @@ namespace VNA_Automation
         {
             try
             {
-
                 string fullPath = $"C:\\BMPFiles\\{filename}.bmp";
+
+                // Check if the file already exists
+                if (File.Exists(fullPath))
+                {
+                    // Prompt the user for action
+                    MessageBoxResult result = MessageBox.Show(
+                        $"The file '{filename}.bmp' already exists. Do you want to overwrite it?",
+                        "File Exists",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    // If the user chooses not to overwrite, exit the method
+                    if (result == MessageBoxResult.No)
+                    {
+                        return; // Exit the method without saving
+                    }
+                }
 
                 // Pause the sweep to stabilize the display
                 session.RawIO.Write("INIT:CONT OFF");
@@ -300,12 +320,7 @@ namespace VNA_Automation
                     MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-        }
-
-
-
-
-
+    }
 
         public void SaveSNP(string filename)
         {
