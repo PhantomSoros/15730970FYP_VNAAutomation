@@ -36,16 +36,14 @@ namespace VNA_Automation
 
         private void SelectFolder_Click(object sender, RoutedEventArgs e)
         {
-            using (var folderBrowserDialog = new FolderBrowserDialog())
+            var folderDialog = new SelectFolderWindow();
+            if (folderDialog.ShowDialog() == true)
             {
-                DialogResult result = folderBrowserDialog.ShowDialog();
-                if (result == System.Windows.Forms.DialogResult.OK)
-                {
-                    saveDirectory = folderBrowserDialog.SelectedPath; // Store the selected path
-                    System.Windows.MessageBox.Show($"Selected folder: {saveDirectory}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
+                string selectedFolder = folderDialog.SelectedFolder;
+                // Use the selected folder path as needed
+                MessageBox.Show($"You selected: {selectedFolder}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
             }
-        }
+        } 
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
