@@ -1,427 +1,86 @@
-﻿using System.Text;
-using System.Windows;
-
+﻿using System;
 using System.Diagnostics;
-using Microsoft.Win32;
 using Filpal.Instrument;
-using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Windows;
+using Microsoft.Win32;
 using NationalInstruments.Visa;
-using VisaComLib;
 using Ivi.Visa;
-
-
+using System.Net.Sockets;
+using System.IO.Enumeration;
+using System.IO;
 
 namespace VNA_Automation
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    /// 
-
     public partial class MainWindow : Window
     {
-        private AnalyzerModel model;
-        public AnalyzerModel Model
-        {
-            get { return model; }
-            set { model = value; }
-        }
-
-        private ScpiAPI api;
-        public ScpiAPI Api
-        {
-            get { return api; }
-            set { api = value; }
-        }
-        private ScpiConnection connection;
-        public ScpiConnection Connection
-        {
-            get { return connection; }
-            set { connection = value; }
-        }
-
-        private string error;
-        public string Error { get { return this.error; } }
-
-
-        private FormattedIO488 visa;
-        private System.Resources.ResourceManager rm;
-        private IMessage session;
+        private VNAController vnaController;
+        private string baseDirectory;
 
         public MainWindow()
         {
             InitializeComponent();
 
-            this.comboBoxDevice.Items.Add("ZVA");
-            this.comboBoxDevice.Items.Add("ZVB");
+            // Initialize VNAController
+            vnaController = new VNAController();
+
+            // Populate device dropdown
+            comboBoxDevice.Items.Add("ZVA");
+            comboBoxDevice.Items.Add("ZVB");
         }
-
-
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
-            Debug.WriteLine("Save Image");
+            // Get the filename from the FileNameTextBox
+            string filename = FileNameTextBox.Text.Trim();
 
-            // Initialize SaveFileDialog
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "PNG files (*.png)|*.png|All files (*.*)|*.*";  // File type filters
-            saveFileDialog.DefaultExt = ".png";  // Default extension to .png
-
-            // Set a specific initial directory or file path
-            string defaultFilePath = @"C:\Documents and Settings\instrument\My Documents\VNA_Automation_TEST";
-            saveFileDialog.InitialDirectory = System.IO.Path.GetDirectoryName(defaultFilePath);
-            saveFileDialog.FileName = System.IO.Path.GetFileName(defaultFilePath);
-
-            // Show the dialog and get the result
-            if (saveFileDialog.ShowDialog() == true)
+            // Validate the filename
+            if (string.IsNullOrEmpty(filename))
             {
-                // Get the file path entered by the user
-                string filepath = saveFileDialog.FileName;
-
-                VNAController vna = new VNAController();
-                vna.SaveImage(filepath);
-            }
-        }
-
-        public class VNAController
-        {
-            private string resourceAddress = "TCPIP0::" + ip + "::inst0::INSTR"; //TCPIP SCPI Helper
-            FormattedIO488 visa = new FormattedIO488();
-            private MessageBasedSession session;
-            private string idn = "";
-
-            private ScpiAPI api;
-            private ScpiConnection connection;
-            private NationalInstruments.Visa.ResourceManager rm;
-            private Socket ms;
-            private string error;
-
-            public AnalyzerModel model { get; private set; }
-            public static string ip { get; private set; }
-
-            public VNAController()
-            {
-                this.model = model;
-                this.api = api;
-                this.connection = connection;
-                this.error = string.Empty;
-
-                try
-                {
-                    this.visa = new FormattedIO488();
-                    this.rm = new NationalInstruments.Visa.ResourceManager();
-                    this.ms = new Socket(SocketType.Stream, ProtocolType.Tcp);
-                }
-                catch (Exception ex) 
-                {
-                    this.error = "VISA COM is missing";
-                    Debug.WriteLine(this.error);
-                    Debug.WriteLine(ex.Message);
-                }
+                MessageBox.Show("Please enter a valid filename.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
 
-            public void ScpiConnectTCPIP(string ip, int port = 5001)
-            {
-                try
-                {
-                    string resourceAddress = $"TCPIP0::{ip}::inst0::INSTR";
-                    Debug.WriteLine($"Connecting to {resourceAddress}...");
-
-                    // Open a TCPIP session using VISA.NET
-                    session = (TcpipSession)rm.Open(resourceAddress, AccessModes.None, 2000);
-
-                    Debug.WriteLine("VISA connection established successfully.");
-                }
-                catch (Exception ex)
-                {
-                    error = $"Error connecting to the VNA: {ex.Message}";
-                    Debug.WriteLine(error);
-                }
-            }
-
-
-
-
-
-            public string ScpiOutput(string command)
-            {
-                try
-                {
-                    if (session == null)
-                        throw new InvalidOperationException("VISA session is not initialized.");
-
-                    session.RawIO.Write(command); // Send SCPI command
-                    string response = session.RawIO.ReadString(); // Read response
-                    return response;
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine($"Error in ScpiOutput: {ex.Message}");
-                    return string.Empty;
-                }
-            }
-
-
-
-
-
-
-            public void CloseConnection()
-            {
-                try
-                {
-                    switch (api)
-                    {
-                        case ScpiAPI.VISA:
-                            visa.IO.Close();
-                            break;
-
-                        case ScpiAPI.Socket:
-                            ms.Close();
-                            break;
-                    }
-                    Debug.WriteLine("Connection closed.");
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine($"Error closing connection: {ex.Message}");
-                }
-            }
-        
-
-
-
-
-        public void SaveImage(string filepath)
-            {
-                try
-                {
-                    session.RawIO.Write("HCOP:Dest 'MMEM'"); // Set the destination for the image capture to memory
-                    session.RawIO.Write("HCOP:DEV:LANG PNG"); // Set the image format to PNG
-                    session.RawIO.Write($"MMEM:NAME '{filepath}'"); // Specify the filename for saving the captured image to memory
-                    session.RawIO.Write("HCOP:IMM"); // Initiate the image capture process and store it to memory
-                    MessageBox.Show("Image Saved Successfully", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error:{ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                finally
-                {
-                    session.Dispose();
-                }
-            }
-
-            public void SaveS2P(string filepath, string dataType, string Sparam)
-            {
-                if (session == null)
-                {
-                    MessageBox.Show("Session is not initialized. Please establish a connection first.",
-                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
-
-                try
-                {
-                    string[] capturedData = CaptureData(dataType, Sparam);
-
-                    if (capturedData == null || capturedData.Length == 0)
-                    {
-                        MessageBox.Show("Failed to capture S-parameters data",
-                            "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
-                    }
-
-                    session.RawIO.Write("MMEM:STOR:SNP:TYPE:S2P");
-                    session.RawIO.Write($"MMEM:STOR:SNP '{filepath}'");
-
-                    foreach (var data in capturedData)
-                    {
-                        session.RawIO.Write($"MMEM:DATA {data}");
-                    }
-
-                    MessageBox.Show($"S2P file saved at {filepath}", "Save Successful",
-                        MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                finally
-                {
-                    session?.Dispose();
-                }
-            }
-
-
-            public string[] CaptureData(string dataType, string Sparam)
-            {
-                if (session == null)
-                {
-                    MessageBox.Show("Session is not initialized. Please establish a connection first.",
-                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return null;
-                }
-
-                string[] output = null;
-                int delayTime = 500;
-
-                try
-                {
-                    switch (Sparam)
-                    {
-                        case "S11":
-                            session.RawIO.Write("CALCulate:PARameter1:SELect");
-                            break;
-                        case "S21":
-                            session.RawIO.Write("CALCulate:PARameter2:SELect");
-                            break;
-                        case "S12":
-                            session.RawIO.Write("CALCulate:PARameter3:SELect");
-                            break;
-                        case "S22":
-                            session.RawIO.Write("CALCulate:PARameter4:SELect");
-                            break;
-                        default:
-                            MessageBox.Show("Invalid S-parameter selected",
-                                "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                            return null;
-                    }
-                    session.RawIO.Write($"CALCulate:FORMat {dataType}");
-                    session.RawIO.Write("INITiate:CONTinuous 0");
-                    System.Threading.Thread.Sleep(delayTime);
-
-                    output = session.RawIO.ReadString().Split(',');
-
-                    return output;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error capturing data: {ex.Message}",
-                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return null;
-                }
-            }
-
-
-            public void AutoScale()
-            {
-                try
-                {
-                    session.RawIO.Write("DISP:WIND:TRAC:Y:AUTO");
-                    session.RawIO.Write("DISP:WIND:TRAC:X:AUTO");
-
-                    MessageBox.Show("Autoscale Successful", "Notification", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error during Autoscale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-
-
-
-            public void EstablishConnection(string ip, out string IDN)
-            {
-                IDN = string.Empty;
-                int port = 5001;
-
-                try
-                {
-                    ScpiConnectTCPIP(ip, port);
-
-                    if (session == null)
-                    {
-                        Debug.WriteLine("Connection failed: session is null.");
-                        IDN = "Connection failed.";
-                        return;
-                    }
-
-                    string idnString = ScpiOutput("*IDN?");
-                    this.idn = idnString.TrimEnd('\n');
-                    Debug.WriteLine($"Connected to device: {this.idn}");
-                    IDN = this.idn;
-                }
-                catch (Exception ex)
-                {
-                    Debug.WriteLine($"Error establishing connection: {ex.Message}");
-                    IDN = $"Error: {ex.Message}";
-                }
-            }
-
-
-
-
-
-
-
-            public enum AnalyzerModel { ZV, ZN, NONE }
-            public enum ScpiAPI { VISA, Socket }
-            public class ScpiConnection { }
-            public class FormattedIO488
-            {
-                public IMessage IO { get; set; }
-            }
-
-
-
+            // Use the base directory to save the image
+            string fullPath = Path.Combine(baseDirectory, $"{filename}.bmp"); // Append .bmp extension
+            vnaController.SaveImage2(fullPath);
         }
 
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
-            Debug.WriteLine("Save S2P");
+            // Get the filename from the FileNameTextBox
+            string filename = FileNameTextBox.Text.Trim();
 
-            // Ensure connection is established
-            if (session == null)
+            // Validate the filename
+            if (string.IsNullOrEmpty(filename))
             {
-                MessageBox.Show("No active session. Please connect to the VNA first.",
-                    "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Please enter a valid filename.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            SaveFileDialog saveFileDialog = new SaveFileDialog();
-            saveFileDialog.Filter = "S2P files (*.s2p)|*.s2p|All files (*.*)|*.*";
-            saveFileDialog.DefaultExt = ".s2p";
-            saveFileDialog.FileName = "data.s2p";
-
-            if (saveFileDialog.ShowDialog() == true)
-            {
-                VNAController vna = new VNAController();
-                string filepath = saveFileDialog.FileName;
-
-                string dataType = "ASCII";
-
-                vna.SaveS2P(filepath, dataType, "S11");
-                vna.SaveS2P(filepath, dataType, "S21");
-                vna.SaveS2P(filepath, dataType, "S22");
-                vna.SaveS2P(filepath, dataType, "S12");
-            }
+            // Use the base directory to save the S2P file
+            string fullPath = Path.Combine(baseDirectory, $"{filename}.s2p"); // Append .s2p extension
+            vnaController.SaveSNP(fullPath);
         }
 
-
-        private void AutoScale_Click(object sender, RoutedEventArgs e)
-        {
-            Debug.WriteLine("AutoScaling");
-
-            try
-            {
-                VNAController vna = new VNAController();
-                vna.AutoScale();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
+        //private void AutoScale_Click(object sender, RoutedEventArgs e)
+        //{
+        //    try
+        //    {
+        //        vnaController.AutoScale();
+        //        MessageBox.Show("Autoscale Successful", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        //    }
+        //}
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
-            Debug.WriteLine("Connecting...");
-
-            // Get the IP address from the TextBox
             string ip = IpAddressTextBox.Text.Trim();
 
-            // Validate the IP address
             if (string.IsNullOrEmpty(ip))
             {
                 MessageBox.Show("Please enter a valid IP address.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -430,26 +89,359 @@ namespace VNA_Automation
 
             try
             {
-                VNAController vna = new VNAController();
-                string deviceIDN;
-                vna.EstablishConnection(ip, out deviceIDN);
-                if (string.IsNullOrEmpty(deviceIDN))
+                string selectedModelString = comboBoxDevice.SelectedItem?.ToString();
+                if (string.IsNullOrEmpty(selectedModelString))
                 {
-                    MessageBox.Show("Unable to establish connection to the VNA. Please check the IP address and try again.", "Connection Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Please select a model from the dropdown.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                // Determine the expected model
+                AnalyzerModel expectedModel = selectedModelString switch
+                {
+                    "ZVA" => AnalyzerModel.ZV,
+                    "ZVB" => AnalyzerModel.Other, // Map to appropriate enum value for ZVB
+                    _ => AnalyzerModel.Other
+                };
+
+                string deviceIDN;
+                vnaController.EstablishConnection(ip, expectedModel, out deviceIDN); // Pass all three parameters
+
+                if (!string.IsNullOrEmpty(deviceIDN))
+                {
+                    MessageBox.Show($"Connected to {deviceIDN}", "Connection Success", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show($"Connected to {deviceIDN}", "Connection Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("Failed to connect. Check the device and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Connection Error: {ex.Message}", "Connection Failed", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error connecting to VNA: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void CreateFolder_Click(object sender, RoutedEventArgs e)
+        {
+            // Get the folder name from the TextBox
+            string folderName = FolderName.Text.Trim();
+
+            // Validate the folder name
+            if (string.IsNullOrEmpty(folderName))
+            {
+                MessageBox.Show("Please enter a valid folder name.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Define the base path where the folder will be created
+            baseDirectory = "C:\\YourBaseDirectory"; // Change this to your desired base path
+            string folderPath = Path.Combine(baseDirectory, folderName);
+
+            try
+            {
+                // Check if the folder already exists
+                if (Directory.Exists(folderPath))
+                {
+                    MessageBox.Show($"The folder '{folderName}' already exists at {folderPath}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return; // Exit the method if the folder already exists
+                }
+
+                // Create the folder
+                Directory.CreateDirectory(folderPath);
+                MessageBox.Show($"Folder '{folderName}' created successfully at {folderPath}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
     }
+
+    public enum AnalyzerModel
+    {
+        ZV,
+        ZN,
+        Other // More models to be added
+    }
+
+    public class VNAController
+    {
+        private string resourceAddress;
+        private MessageBasedSession session;
+        private NationalInstruments.Visa.ResourceManager resourceManager;
+        private AnalyzerModel model;
+
+        public VNAController()
+        {
+            resourceManager = new NationalInstruments.Visa.ResourceManager();
+        }
+
+        public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
+        {
+            deviceIDN = string.Empty;
+
+            try
+            {
+                resourceAddress = $"TCPIP0::{ip}::inst0::INSTR";
+
+                // Close existing session if active
+                session?.Dispose();
+
+                session = (MessageBasedSession)resourceManager.Open(resourceAddress);
+                deviceIDN = Query("*IDN?");
+
+                // Parse the model from the response
+                string[] idnParts = deviceIDN.Split(',');
+                if (idnParts.Length >= 2)
+                {
+                    string modelString = idnParts[1].Trim().ToUpper();
+
+                    // Set the model based on the response
+                    if (modelString.Contains("ZVA"))
+                    {
+                        model = AnalyzerModel.ZV;
+                    }
+                    else if (modelString.Contains("ZNB"))
+                    {
+                        model = AnalyzerModel.ZN;
+                    }
+                    else
+                    {
+                        model = AnalyzerModel.Other;
+                    }
+
+                    // Validate the detected model
+                    if (model != expectedModel)
+                    {
+                        throw new Exception($"Detected model '{model}' does not match the expected model '{expectedModel}'.");
+                    }
+
+                    Debug.WriteLine($"Connected to VNA model: {modelString}");
+                }
+                else
+                {
+                    throw new Exception("Invalid response from *IDN? command.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error establishing connection: {ex.Message}");
+                throw new Exception($"Connection failed: {ex.Message}");
+            }
+        }
+
+
+
+        public string Query(string command)
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
+
+            session.RawIO.Write(command);
+            return session.RawIO.ReadString();
+        }
+
+        public void SaveImage2(string filename)
+        {
+            try
+            {
+
+                string fullPath = $"C:\\BMPFiles\\{filename}.bmp";
+
+                // Pause the sweep to stabilize the display
+                session.RawIO.Write("INIT:CONT OFF");
+                Thread.Sleep(500);
+
+                // Select the display window (optional: adjust window number if needed)
+                session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
+                Thread.Sleep(500);
+
+                // Set the file format to BMP
+                session.RawIO.Write("HCOP:DEV:LANG BMP");
+                Thread.Sleep(500);
+
+                // Set the hardcopy destination to memory
+                session.RawIO.Write("HCOP:DEST 'MMEM'");
+                Thread.Sleep(500);
+
+                // Specify the file path
+                session.RawIO.Write($"MMEM:NAME '{fullPath}'");
+                Thread.Sleep(500);
+
+                // Enable logo and timestamp
+                session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
+                Thread.Sleep(500);
+
+                // Capture all windows
+                session.RawIO.Write("HCOP:PAGE:WIND ALL");
+                Thread.Sleep(500);
+
+                // Trigger the hardcopy
+                session.RawIO.Write("HCOP:IMM");
+                Thread.Sleep(1000); // Wait for the file to save
+
+                // Resume the sweep
+                session.RawIO.Write("INIT:CONT ON");
+            }
+            catch (Exception ex)
+            {
+                // Query system error log for additional details
+                try
+                {
+                    session.RawIO.Write("SYST:ERR?");
+                    string errorResponse = session.RawIO.ReadString();
+                    MessageBox.Show($"Error saving image: {ex.Message}\nDevice Error: {errorResponse}",
+                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                catch
+                {
+                    MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+
+
+
+
+
+        public void SaveSNP(string filename)
+        {
+            try
+            {
+                // Full file path
+                string fullPath = $"{filename}.s2p";
+
+                // Check if the file already exists
+                if (DuplicateFileExists(fullPath))
+                {
+                    Console.WriteLine($"Duplicate file check: {fullPath} already exists.");
+
+                    // Prompt the user with a MessageBox
+                    MessageBoxResult result = MessageBox.Show(
+                        $"The file '{fullPath}' already exists. Do you want to overwrite it?",
+                        "Duplicate File Detected",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning
+                    );
+
+                    // If the user selects "No," cancel the operation
+                    if (result != MessageBoxResult.Yes)
+                    {
+                        Console.WriteLine("Operation canceled by the user.");
+                        return;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine($"No duplicate found for {fullPath}. Proceeding to save.");
+                }
+
+                // Construct the SCPI command to save the SNP file
+                string command = $"MMEMory:STORe:TRACe:PORTs 1, 'C:\\SNP Files\\{fullPath}' , COMPlex, 1, 2";
+                ScpiInput(command);
+
+                // Wait for the device to process the command
+                Thread.Sleep(500);
+
+                // Log success message
+                MessageBox.Show("SNP file saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                // Log the error details
+                MessageBox.Show($"Error saving SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
+        private bool DuplicateFileExists(string filename)
+        {
+            try
+            {
+                // Send the SCPI command to list files in the directory
+                string command = "MMEM:CAT? 'C:\\SNP Files\\'";
+                session.RawIO.Write(command);
+
+                // Read the response from the device
+                string response = session.RawIO.ReadString();
+
+                // Debug log: Check the response content
+                Console.WriteLine($"Device Response for File Check: {response}");
+
+                // Check if the file name is in the list of files
+                return response.Contains(filename, StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error checking file existence: {ex.Message}");
+                return false; // Assume the file doesn't exist in case of error
+            }
+        }
+
+
+
+
+
+        public void ScpiInput(string command)
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
+
+            session.RawIO.Write(command);
+        }
+
+
+
+        public string ScpiOutput(string command)
+        {
+            try
+            {
+                if (session == null)
+                {
+                    throw new InvalidOperationException("VISA session is not established.");
+                }
+
+                // Write the SCPI command
+                session.RawIO.Write(command);
+
+                // Read the response from the instrument
+                string response = session.RawIO.ReadString();
+                return response.Trim();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error in ScpiOutput: {ex.Message}");
+                return string.Empty;
+            }
+        }
+
+
+        //public void AutoScale()
+        //{
+        //    if (session == null)
+        //        throw new InvalidOperationException("Session is not established.");
+
+        //    try
+        //    {
+        //        // Autoscale for Trace 1 to Trace 4 in Window 1
+        //        session.RawIO.Write("DISP:WIND1:TRAC1:Y:SCAL:AUTO ON");
+        //        session.RawIO.Write("DISP:WIND1:TRAC2:Y:SCAL:AUTO ON");
+        //        session.RawIO.Write("DISP:WIND1:TRAC3:Y:SCAL:AUTO ON");
+        //        session.RawIO.Write("DISP:WIND1:TRAC4:Y:SCAL:AUTO ON");
+
+        //        // Optionally, show a message box to confirm success
+        //        MessageBox.Show("Autoscale successful for all traces in selected windows.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Handle errors and display a message box
+        //        Debug.WriteLine($"Error during AutoScale: {ex.Message}");
+        //        MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        //    }
+        //}
+    }
 }
-
-
 
