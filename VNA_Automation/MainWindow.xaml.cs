@@ -17,10 +17,13 @@ namespace VNA_Automation
     {
         private VNAController vnaController;
         private string baseDirectory;
+        private string saveDirectory;
 
         public MainWindow()
         {
             InitializeComponent();
+
+            baseDirectory = AppDomain.CurrentDomain.BaseDirectory;  
 
             // Initialize VNAController
             vnaController = new VNAController();
@@ -33,7 +36,7 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the filename from the FileNameTextBox
-            string filename = FileNameTextBox.Text.Trim();
+            string filename = FileNameTextBox?.Text.Trim();
 
             // Validate the filename
             if (string.IsNullOrEmpty(filename))
@@ -42,9 +45,24 @@ namespace VNA_Automation
                 return;
             }
 
-            // Use the base directory to save the image
-            string fullPath = Path.Combine(baseDirectory, $"{filename}.bmp"); // Append .bmp extension
-            vnaController.SaveImage2(fullPath);
+            // Check if vnaController is initialized
+            if (vnaController == null)
+            {
+                MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Use the shared directory path to save the image
+            string fullPath = Path.Combine(saveDirectory, $"{filename}.bmp"); // Append .bmp extension
+            try
+            {
+                vnaController.SaveImage2(fullPath);
+                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
@@ -59,9 +77,17 @@ namespace VNA_Automation
                 return;
             }
 
-            // Use the base directory to save the S2P file
-            string fullPath = Path.Combine(baseDirectory, $"{filename}.s2p"); // Append .s2p extension
-            vnaController.SaveSNP(fullPath);
+            // Use the shared directory path to save the S2P file
+            string fullPath = Path.Combine(saveDirectory, $"{filename}.s2p"); // Append .s2p extension
+            try
+            {
+                vnaController.SaveSNP(fullPath);
+                MessageBox.Show("SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         //private void AutoScale_Click(object sender, RoutedEventArgs e)
@@ -134,27 +160,33 @@ namespace VNA_Automation
                 return;
             }
 
-            // Define the base path where the folder will be created
-            baseDirectory = "C:\\YourBaseDirectory"; // Change this to your desired base path
-            string folderPath = Path.Combine(baseDirectory, folderName);
+            // Define the base path where the folder will be created (VNA's directory)
+            string baseDirectory = @"E:\\"; // Change this to the VNA's directory
+            saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
 
             try
             {
                 // Check if the folder already exists
-                if (Directory.Exists(folderPath))
+                if (Directory.Exists(saveDirectory))
                 {
-                    MessageBox.Show($"The folder '{folderName}' already exists at {folderPath}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return; // Exit the method if the folder already exists
                 }
 
                 // Create the folder
-                Directory.CreateDirectory(folderPath);
-                MessageBox.Show($"Folder '{folderName}' created successfully at {folderPath}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                Directory.CreateDirectory(saveDirectory);
+                MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void Apply_Click(object sender, RoutedEventArgs e)
+        {
+            // Your logic here
+            MessageBox.Show("Apply button clicked!");
         }
 
         private void EndFreq_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
