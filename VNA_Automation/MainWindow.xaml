@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="VNA_Automation" Height="500" Width="900" Icon ="C:\Users\henry\source\repos\VNA_Automation\VNA_Automation\VNA_Automation\Resources\logo.ico">
 
-    <Grid>
+    <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -33,26 +33,30 @@
             <TextBox x:Name ="IpAddressTextBox" Text="169.254.205.78" Margin="10,0,10,0" Height="31" />
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
+        <!--<GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBox x:Name="FolderName" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
-                <Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>
+                -->
+        <!--<Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>-->
+        <!--
             </Grid>
-        </GroupBox>
+        </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Grid.Column="1" Header="Enter File Name" Margin="67,9,133,1" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="1" Header="Enter File Name" Margin="428,7,222,3" BorderBrush="DarkGray" Grid.ColumnSpan="2">
             <TextBox Name="FileNameTextBox" Margin="10,0,10,0" Height="27" />
         </GroupBox>
 
-        <GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
-            <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
-        </GroupBox>
+        <GroupBox/>
 
-        <GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+        <!--<GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
+            <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
+        </GroupBox>-->
+
+        <!--<GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <StackPanel>
 
                 <TextBlock Text="Start Freq" FontSize="10"/>
@@ -74,7 +78,7 @@
                 </StackPanel>
 
             </StackPanel>
-        </GroupBox>
+        </GroupBox>-->
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
             <Grid.ColumnDefinitions>
@@ -85,6 +89,14 @@
             <Button x:Name="SaveS2P" Grid.Column="1" Content="Save S2P" Margin="10,69,10,24" Padding="10" Click="SaveS2P_Click"/>
             <!-- <Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/> -->
             <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="10,17,10,75" Grid.Column="1" Click="Connect_Click"/>
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
+            <TextBox Name="DirectoryTextBox" Height="30"  Text="Enter VNA Directory" Margin="27,22,268,84" Grid.Row="2" />
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
+            <TextBox Name="FolderTextBox" Height="30" Text="Enter VNA Folder" Margin="27,57,268,49" Grid.Row="2" />
         </Grid>
     </Grid>
 </Window>

@@ -35,24 +35,36 @@ namespace VNA_Automation
             comboBoxDevice.Items.Add("ZVB");
         }
 
-        private void SelectFolder_Click(object sender, RoutedEventArgs e)
-        {
-            var folderDialog = new SelectFolderWindow();
-            if (folderDialog.ShowDialog() == true)
-            {
-                string selectedFolder = folderDialog.SelectedFolder;
-                // Use the selected folder path as needed
-                MessageBox.Show($"You selected: {selectedFolder}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-        } 
+        //private void SelectFolder_Click(object sender, RoutedEventArgs e)
+        //{
+        //    var folderDialog = new SelectFolderWindow();
+        //    if (folderDialog.ShowDialog() == true)
+        //    {
+        //        string selectedFolder = folderDialog.SelectedFolder;
+        //        // Use the selected folder path as needed
+        //        MessageBox.Show($"You selected: {selectedFolder}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //} 
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
-            // Get the filename from the FileNameTextBox
-            string filename = FileNameTextBox.Text.Trim();
+            // Get the values from the text boxes
+            string directory = DirectoryTextBox.Text.Trim();
+            string folder = FolderTextBox.Text.Trim();
+            string fileName = FileNameTextBox.Text.Trim();
 
-            // Validate the filename
-            if (string.IsNullOrEmpty(filename))
+            // Validate the inputs
+            if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
+            {
+                MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            // Combine the inputs into a full file path for the image
+            string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
+
+            // Validate the filename before saving
+            if (string.IsNullOrEmpty(fileName))
             {
                 MessageBox.Show("Please enter a valid filename.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -65,10 +77,9 @@ namespace VNA_Automation
                 return;
             }
 
-            // Use the shared directory path to save the image
-            string fullPath = Path.Combine(saveDirectory, $"{filename}.bmp"); // Append .bmp extension
             try
             {
+                // Save the image with the full file path
                 vnaController.SaveImage2(fullPath);
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
@@ -78,15 +89,18 @@ namespace VNA_Automation
             }
         }
 
+
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
-            // Get the filename from the FileNameTextBox
-            string filename = FileNameTextBox.Text.Trim();
+            // Get the values from the text boxes
+            string directory = DirectoryTextBox.Text.Trim();
+            string folder = FolderTextBox.Text.Trim();
+            string fileName = FileNameTextBox.Text.Trim();
 
-            // Validate the filename
-            if (string.IsNullOrEmpty(filename))
+            // Validate the inputs
+            if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
             {
-                MessageBox.Show("Please enter a valid filename.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -99,14 +113,17 @@ namespace VNA_Automation
 
             try
             {
-                // Call the SaveSNP function from VNAController
-                vnaController.SaveSNP(filename);
+                // Save the S2P file with the full file path
+                vnaController.SaveSNP(directory, folder, fileName);
+                MessageBox.Show("S2P file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to save SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Failed to save S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+
 
         //private void AutoScale_Click(object sender, RoutedEventArgs e)
         //{
@@ -166,40 +183,40 @@ namespace VNA_Automation
             }
         }
 
-        private void CreateFolder_Click(object sender, RoutedEventArgs e)
-        {
-            // Get the folder name from the TextBox
-            string folderName = FolderName.Text.Trim();
+        //private void CreateFolder_Click(object sender, RoutedEventArgs e)
+        //{
+        //    // Get the folder name from the TextBox
+        //    string folderName = FolderName.Text.Trim();
 
-            // Validate the folder name
-            if (string.IsNullOrEmpty(folderName))
-            {
-                MessageBox.Show("Please enter a valid folder name.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+        //    // Validate the folder name
+        //    if (string.IsNullOrEmpty(folderName))
+        //    {
+        //        MessageBox.Show("Please enter a valid folder name.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        //        return;
+        //    }
 
-            // Define the base path where the folder will be created (VNA's directory)
-            string baseDirectory = @"E:\\"; // Change this to the VNA's directory
-            saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
+        //    // Define the base path where the folder will be created (VNA's directory)
+        //    string baseDirectory = @"E:\\"; // Change this to the VNA's directory
+        //    saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
 
-            try
-            {
-                // Check if the folder already exists
-                if (Directory.Exists(saveDirectory))
-                {
-                    MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return; // Exit the method if the folder already exists
-                }
+        //    try
+        //    {
+        //        // Check if the folder already exists
+        //        if (Directory.Exists(saveDirectory))
+        //        {
+        //            MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+        //            return; // Exit the method if the folder already exists
+        //        }
 
-                // Create the folder
-                Directory.CreateDirectory(saveDirectory);
-                MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
+        //        // Create the folder
+        //        Directory.CreateDirectory(saveDirectory);
+        //        MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        //    }
+        //}
 
         private void Apply_Click(object sender, RoutedEventArgs e)
         {
@@ -207,10 +224,9 @@ namespace VNA_Automation
             MessageBox.Show("Apply button clicked!");
         }
 
-        private void EndFreq_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
-        {
+        
 
-        }
+
     }
 
     public enum AnalyzerModel
@@ -308,7 +324,7 @@ namespace VNA_Automation
                     Directory.CreateDirectory(folderPath);
                 }
 
-                string fullPath = Path.Combine(folderPath, $"{filename}.bmp");
+                string fullPath = Path.Combine(folderPath, filename);
 
                 // Check if the file already exists
                 if (File.Exists(fullPath))
@@ -381,11 +397,23 @@ namespace VNA_Automation
             }
         }
 
-        public void SaveSNP(string filename)
+        public void SaveSNP(string directory, string folder, string filename)
         {
-            session.RawIO.Write("MMEMory:STORe:TRACe:PORTs 1, 'D:\\Testing\\" + filename + ".s2p' , COMPlex, 1, 2");
-            Thread.Sleep(500);
+            // Combine directory, folder, and filename to create the full path
+            string fullPath = Path.Combine(directory, folder, $"{filename}.s2p");
+
+            try
+            {
+                // Send SCPI command to store the trace as an S2P file
+                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}' , COMPlex, 1, 2");
+                Thread.Sleep(500);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to save S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
+
 
 
 
