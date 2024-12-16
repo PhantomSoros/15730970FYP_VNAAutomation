@@ -90,12 +90,17 @@ namespace VNA_Automation
                 return;
             }
 
-            // Use the shared directory path to save the S2P file
-            string fullPath = Path.Combine(saveDirectory, $"{filename}.s2p"); // Append .s2p extension
+            // Check if vnaController is initialized
+            if (vnaController == null)
+            {
+                MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             try
             {
-                vnaController.SaveSNP(fullPath);
-                MessageBox.Show("SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Call the SaveSNP function from VNAController
+                vnaController.SaveSNP(filename);
             }
             catch (Exception ex)
             {
@@ -352,7 +357,7 @@ namespace VNA_Automation
 
                 // Trigger the hardcopy (this is where the error occurs)
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(1000); // Wait for the file to save
+                Thread.Sleep(500); // Wait for the file to save
 
                 // Resume the sweep
                 session.RawIO.Write("INIT:CONT ON");
@@ -380,18 +385,20 @@ namespace VNA_Automation
         {
             try
             {
-                // Define the target folder path
-                string folderPath = "D:\\Testing";
-                if (!Directory.Exists(folderPath))
-                {
-                    Directory.CreateDirectory(folderPath);
-                }
+                // Define the target folder path (use forward slashes)
+                string folderPath = "/D/Testing";
 
                 // Define the full file path
                 string fullPath = $"{folderPath}/{filename}.s2p";
 
+                // Ensure the folder exists on the system
+                if (!Directory.Exists(@"D:\Testing"))
+                {
+                    Directory.CreateDirectory(@"D:\Testing");
+                }
+
                 // Check if the file already exists
-                if (DuplicateFileExists(fullPath))
+                if (DuplicateFileExists(@"D:\Testing\" + filename + ".s2p"))
                 {
                     MessageBoxResult result = MessageBox.Show(
                         $"The file '{filename}.s2p' already exists. Do you want to overwrite it?",
@@ -407,11 +414,17 @@ namespace VNA_Automation
                     }
                 }
 
-                // Construct the SCPI command with full path
+                // Construct the SCPI command
                 string command = $"MMEM:STOR:TRAC:PORTs '{fullPath}', COMPlex, 1, 2";
 
-                
+                // Send the SCPI command to the VNA
+                Console.WriteLine($"Sending SCPI command: {command}");
+                ScpiInput(command);
 
+                // Wait for the VNA to process the command
+                Thread.Sleep(500);
+
+                // Success message
                 MessageBox.Show("SNP file saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -420,6 +433,7 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
 
         private bool DuplicateFileExists(string filename)
