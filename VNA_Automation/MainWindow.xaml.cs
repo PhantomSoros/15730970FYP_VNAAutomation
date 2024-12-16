@@ -24,7 +24,8 @@ namespace VNA_Automation
         {
             InitializeComponent();
 
-            baseDirectory = AppDomain.CurrentDomain.BaseDirectory;  
+            baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            saveDirectory = @"D:\\Testing";
 
             // Initialize VNAController
             vnaController = new VNAController();
@@ -295,7 +296,14 @@ namespace VNA_Automation
         {
             try
             {
-                string fullPath = $"C:\\BMPFiles\\{filename}.bmp";
+                // Define the save path dynamically, ensure directory exists
+                string folderPath = "D:\\";
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fullPath = Path.Combine(folderPath, $"{filename}.bmp");
 
                 // Check if the file already exists
                 if (File.Exists(fullPath))
@@ -342,12 +350,14 @@ namespace VNA_Automation
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
                 Thread.Sleep(500);
 
-                // Trigger the hardcopy
+                // Trigger the hardcopy (this is where the error occurs)
                 session.RawIO.Write("HCOP:IMM");
                 Thread.Sleep(1000); // Wait for the file to save
 
                 // Resume the sweep
                 session.RawIO.Write("INIT:CONT ON");
+
+                MessageBox.Show($"Image saved successfully as {fullPath}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
@@ -364,53 +374,49 @@ namespace VNA_Automation
                     MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
-    }
+        }
 
         public void SaveSNP(string filename)
         {
             try
             {
-                // Full file path
-                string fullPath = $"{filename}.s2p";
+                // Define the target folder path
+                string folderPath = "D:\\Testing";
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                // Define the full file path
+                string fullPath = $"{folderPath}/{filename}.s2p";
 
                 // Check if the file already exists
                 if (DuplicateFileExists(fullPath))
                 {
-                    Console.WriteLine($"Duplicate file check: {fullPath} already exists.");
-
-                    // Prompt the user with a MessageBox
                     MessageBoxResult result = MessageBox.Show(
-                        $"The file '{fullPath}' already exists. Do you want to overwrite it?",
+                        $"The file '{filename}.s2p' already exists. Do you want to overwrite it?",
                         "Duplicate File Detected",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning
                     );
 
-                    // If the user selects "No," cancel the operation
                     if (result != MessageBoxResult.Yes)
                     {
                         Console.WriteLine("Operation canceled by the user.");
                         return;
                     }
                 }
-                else
-                {
-                    Console.WriteLine($"No duplicate found for {fullPath}. Proceeding to save.");
-                }
 
-                // Construct the SCPI command to save the SNP file
-                string command = $"MMEMory:STORe:TRACe:PORTs 1, 'C:\\SNP Files\\{fullPath}' , COMPlex, 1, 2";
-                ScpiInput(command);
+                // Construct the SCPI command with full path
+                string command = $"MMEM:STOR:TRAC:PORTs '{fullPath}', COMPlex, 1, 2";
 
-                // Wait for the device to process the command
-                Thread.Sleep(500);
+                
 
-                // Log success message
                 MessageBox.Show("SNP file saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                // Log the error details
+                // Log and display any errors
                 MessageBox.Show($"Error saving SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -421,7 +427,7 @@ namespace VNA_Automation
             try
             {
                 // Send the SCPI command to list files in the directory
-                string command = "MMEM:CAT? 'C:\\SNP Files\\'";
+                string command = "MMEM:CAT? 'D:\\Testing\\'";
                 session.RawIO.Write(command);
 
                 // Read the response from the device
