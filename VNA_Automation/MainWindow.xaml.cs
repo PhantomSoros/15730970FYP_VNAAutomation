@@ -48,7 +48,7 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the filename from the FileNameTextBox
-            string filename = FileNameTextBox?.Text.Trim();
+            string filename = FileNameTextBox.Text.Trim();
 
             // Validate the filename
             if (string.IsNullOrEmpty(filename))
