@@ -19,7 +19,6 @@ namespace VNA_Automation
         private VNAController vnaController;
         private string baseDirectory;
         private string saveDirectory;
-        private MessageBasedSession session;
 
         public MainWindow()
         {
@@ -180,42 +179,27 @@ namespace VNA_Automation
             }
 
             // Define the base path where the folder will be created (VNA's directory)
-            string baseDirectory = "D:/"; // Update this to the desired base directory on the VNA
-            string vnaFolderPath = $"{baseDirectory}{folderName}"; // Full path on the VNA
+            string baseDirectory = @"E:\\"; // Change this to the VNA's directory
+            saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
 
             try
             {
-                // Construct the SCPI command to create the folder
-                string createFolderCommand = $"MMEM:MDIR '{vnaFolderPath}'";
+                // Check if the folder already exists
+                if (Directory.Exists(saveDirectory))
+                {
+                    MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return; // Exit the method if the folder already exists
+                }
 
-                // Send the SCPI command to the VNA
-                ScpiInput(createFolderCommand);
-
-                // Inform the user that the folder was created successfully
-                MessageBox.Show($"Folder '{folderName}' created successfully at {vnaFolderPath} on the VNA.",
-                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Create the folder
+                Directory.CreateDirectory(saveDirectory);
+                MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                // Display an error message if the folder creation fails
-                MessageBox.Show($"Error creating folder on VNA: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
-        private void ScpiInput(string command)
-        {
-            try
-            {
-                // Replace 'session' with your actual session object for VNA communication
-                session.RawIO.Write(command);
-                Console.WriteLine($"SCPI Command Sent: {command}");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error sending SCPI command: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
 
         private void Apply_Click(object sender, RoutedEventArgs e)
         {
