@@ -19,6 +19,7 @@ namespace VNA_Automation
         private VNAController vnaController;
         private string baseDirectory;
         private string saveDirectory;
+        private MessageBasedSession session;
 
         public MainWindow()
         {
@@ -179,27 +180,42 @@ namespace VNA_Automation
             }
 
             // Define the base path where the folder will be created (VNA's directory)
-            string baseDirectory = @"E:\\"; // Change this to the VNA's directory
-            saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
+            string baseDirectory = "D:/"; // Update this to the desired base directory on the VNA
+            string vnaFolderPath = $"{baseDirectory}{folderName}"; // Full path on the VNA
 
             try
             {
-                // Check if the folder already exists
-                if (Directory.Exists(saveDirectory))
-                {
-                    MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return; // Exit the method if the folder already exists
-                }
+                // Construct the SCPI command to create the folder
+                string createFolderCommand = $"MMEM:MDIR '{vnaFolderPath}'";
 
-                // Create the folder
-                Directory.CreateDirectory(saveDirectory);
-                MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Send the SCPI command to the VNA
+                ScpiInput(createFolderCommand);
+
+                // Inform the user that the folder was created successfully
+                MessageBox.Show($"Folder '{folderName}' created successfully at {vnaFolderPath} on the VNA.",
+                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Display an error message if the folder creation fails
+                MessageBox.Show($"Error creating folder on VNA: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void ScpiInput(string command)
+        {
+            try
+            {
+                // Replace 'session' with your actual session object for VNA communication
+                session.RawIO.Write(command);
+                Console.WriteLine($"SCPI Command Sent: {command}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error sending SCPI command: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
 
         private void Apply_Click(object sender, RoutedEventArgs e)
         {
@@ -383,55 +399,8 @@ namespace VNA_Automation
 
         public void SaveSNP(string filename)
         {
-            try
-            {
-                // Define the target folder path (use forward slashes)
-                string folderPath = "/D/Testing";
-
-                // Define the full file path
-                string fullPath = $"{folderPath}/{filename}.s2p";
-
-                // Ensure the folder exists on the system
-                if (!Directory.Exists(@"D:\Testing"))
-                {
-                    Directory.CreateDirectory(@"D:\Testing");
-                }
-
-                // Check if the file already exists
-                if (DuplicateFileExists(@"D:\Testing\" + filename + ".s2p"))
-                {
-                    MessageBoxResult result = MessageBox.Show(
-                        $"The file '{filename}.s2p' already exists. Do you want to overwrite it?",
-                        "Duplicate File Detected",
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Warning
-                    );
-
-                    if (result != MessageBoxResult.Yes)
-                    {
-                        Console.WriteLine("Operation canceled by the user.");
-                        return;
-                    }
-                }
-
-                // Construct the SCPI command
-                string command = $"MMEM:STOR:TRAC:PORTs '{fullPath}', COMPlex, 1, 2";
-
-                // Send the SCPI command to the VNA
-                Console.WriteLine($"Sending SCPI command: {command}");
-                ScpiInput(command);
-
-                // Wait for the VNA to process the command
-                Thread.Sleep(500);
-
-                // Success message
-                MessageBox.Show("SNP file saved successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                // Log and display any errors
-                MessageBox.Show($"Error saving SNP file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            session.RawIO.Write("MMEMory:STORe:TRACe:PORTs 1, 'D:\\Testing\\" + filename + ".s2p' , COMPlex, 1, 2");
+            Thread.Sleep(500);
         }
 
 
