@@ -103,8 +103,8 @@ namespace VNA_Automation
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            DriveName = DirectoryTextBox.Text.Trim();
-            FolderName = FolderTextBox.Text.Trim();
+            DriveName = DriveNameTextBox.Text.Trim();
+            FolderName = FolderNameTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".s2p";
 
             // Validate the inputs
