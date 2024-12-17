@@ -11,9 +11,10 @@ namespace VNA_Automation
     {
         private VNAController vnaController;
 
-        private string directory;
-        private string folder;
-        private string fileName;
+        private string Directory;
+        private string Folder;
+        private string FileName;
+        private string FullPath;
 
         public MainWindow()
         {
@@ -44,19 +45,19 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            directory = DirectoryTextBox.Text.Trim();
-            folder = FolderTextBox.Text.Trim();
-            fileName = FileNameTextBox.Text.Trim();
+            Directory = DirectoryTextBox.Text.Trim();
+            Folder = FolderTextBox.Text.Trim();
+            FileName = FileNameTextBox.Text.Trim() + ".png";
 
             // Validate the inputs
-            if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
+            if (string.IsNullOrEmpty(Directory) || string.IsNullOrEmpty(Folder) || string.IsNullOrEmpty(FileName))
             {
                 MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             // Combine the inputs into a full file path for the image
-            string fullPath = Path.Combine(directory, folder, $"{fileName}.png");
+            FullPath = Path.Combine(Directory, Folder, FileName);
 
             // Check if vnaController is initialized
             if (vnaController == null)
@@ -66,11 +67,11 @@ namespace VNA_Automation
             }
 
             // Check for duplicates before proceeding to save
-            if (vnaController.IsDuplicateFile(directory, folder, $"{fileName}.bmp"))
+            if (vnaController.IsDuplicateFile(Directory, Folder, FileName))
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{fileName}.bmp' already exists. Do you want to overwrite it?",
+                    $"The file '{FileName}' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -84,10 +85,10 @@ namespace VNA_Automation
 
 
             // Ensure the directory and folder exist before saving the image
-            if (EnsureDirectoryAndFolderExist(directory, folder))
+            if (EnsureDirectoryAndFolderExist(Directory, Folder))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
-                vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
+                vnaController.SaveImage(Directory, Folder, FileName);
 
                 // Only show the success message if the image was saved successfully
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -97,19 +98,17 @@ namespace VNA_Automation
                 // Optionally, you can show an error message or log the issue here
                 MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
-
         }
 
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            directory = DirectoryTextBox.Text.Trim();
-            folder = FolderTextBox.Text.Trim();
-            fileName = FileNameTextBox.Text.Trim();
+            Directory = DirectoryTextBox.Text.Trim();
+            Folder = FolderTextBox.Text.Trim();
+            FileName = FileNameTextBox.Text.Trim() + ".s2p";
 
             // Validate the inputs
-            if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
+            if (string.IsNullOrEmpty(Directory) || string.IsNullOrEmpty(Folder) || string.IsNullOrEmpty(FileName))
             {
                 MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -121,10 +120,10 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (EnsureDirectoryAndFolderExist(directory, folder))
+            if (EnsureDirectoryAndFolderExist(Directory, Folder))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
-                vnaController.SaveSNP(directory, folder, $"{fileName}.s2p");
+                vnaController.SaveSNP(Directory, Folder, FileName);
 
                 // Only show the success message if the image was saved successfully
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
