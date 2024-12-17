@@ -26,18 +26,21 @@ namespace VNA_Automation
         public VNAController()
         {
             resourceManager = new ResourceManager();
-            //resourceAddress = string.Empty;
+            resourceAddress = string.Empty;
         }
 
         public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
         {
-            session?.Dispose();
-            session = (MessageBasedSession)resourceManager.Open(resourceAddress);
+            
             deviceIDN = string.Empty;
 
             try
             {
                 resourceAddress = $"TCPIP0::{ip}::inst0::INSTR";
+                
+                // Close existing session if active
+                session?.Dispose();
+                session = (MessageBasedSession)resourceManager.Open(resourceAddress);
 
                 // Close existing session if active
                 deviceIDN = Query("*IDN?");
