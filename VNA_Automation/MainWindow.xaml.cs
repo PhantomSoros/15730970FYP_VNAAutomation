@@ -67,9 +67,6 @@ namespace VNA_Automation
             {
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveImage(DriveName, FolderName, FileName);
-
-                // Only show the success message if the image was saved successfully
-                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -102,9 +99,6 @@ namespace VNA_Automation
             {
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveSNP(DriveName, FolderName, FileName);
-
-                // Only show the success message if the image was saved successfully
-                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {

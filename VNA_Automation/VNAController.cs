@@ -142,6 +142,9 @@ namespace VNA_Automation
                 session.RawIO.Write("HCOP:IMM");
                 Thread.Sleep(500);
                 session.RawIO.Write("INIT:CONT ON");
+
+                // Only show the success message if the image was saved successfully
+                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
@@ -192,6 +195,8 @@ namespace VNA_Automation
                 // Simulate saving the S2P file (Replace with actual saving logic)
                 session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}', COMPlex, 1, 2");
                 Thread.Sleep(500);
+                // Only show the success message if the image was saved successfully
+                MessageBox.Show("SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
