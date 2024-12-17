@@ -10,12 +10,19 @@ namespace VNA_Automation
     {
         private VNAController vnaController;
 
+        private string directory;
+        private string folder;
+        private string fileName;
+
         public MainWindow()
         {
             InitializeComponent();
 
             // Initialize VNAController
             vnaController = new VNAController();
+            directory = string.Empty;
+            folder = string.Empty;
+            fileName = string.Empty;
 
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
@@ -36,9 +43,9 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            string directory = DirectoryTextBox.Text.Trim();
-            string folder = FolderTextBox.Text.Trim();
-            string fileName = FileNameTextBox.Text.Trim();
+            directory = DirectoryTextBox.Text.Trim();
+            folder = FolderTextBox.Text.Trim();
+            fileName = FileNameTextBox.Text.Trim();
 
             // Validate the inputs
             if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
@@ -103,9 +110,9 @@ namespace VNA_Automation
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            string directory = DirectoryTextBox.Text.Trim();
-            string folder = FolderTextBox.Text.Trim();
-            string fileName = FileNameTextBox.Text.Trim();
+            directory = DirectoryTextBox.Text.Trim();
+            folder = FolderTextBox.Text.Trim();
+            fileName = FileNameTextBox.Text.Trim();
 
             // Validate the inputs
             if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(fileName))
