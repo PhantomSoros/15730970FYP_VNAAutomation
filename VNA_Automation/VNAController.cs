@@ -263,9 +263,10 @@ namespace VNA_Automation
         {
             // Construct the full path to check
             string fullPath = Path.Combine(directory, folder, fileName);
+            string folderPath = Path.Combine(directory, folder);
 
             // Define the SCPI command to list files in the directory
-            string command = $"MMEM:CAT? '{Path.Combine(directory, folder)}'";
+            string command = $"MMEM:CAT? '{folderPath}'";
             session.RawIO.Write(command);
 
             // Read the response as bytes
