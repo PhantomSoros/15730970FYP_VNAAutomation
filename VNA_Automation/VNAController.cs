@@ -8,10 +8,10 @@ namespace VNA_Automation
 {
     public class VNAController
     {
-        private string resourceAddress;
-        private MessageBasedSession session;
-        private ResourceManager resourceManager;
-        private AnalyzerModel model;
+        public string resourceAddress;
+        public MessageBasedSession session;
+        public ResourceManager resourceManager;
+        public AnalyzerModel model;
 
         public VNAController()
         {

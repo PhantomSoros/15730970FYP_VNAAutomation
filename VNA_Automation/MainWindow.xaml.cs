@@ -56,10 +56,9 @@ namespace VNA_Automation
             // Combine the inputs into a full file path for the image
             FullPath = Path.Combine(DriveName, FolderName, FileName);
 
-            // Check if vnaController is initialized
-            if (vnaController == null)
+            if (vnaController.session == null)
             {
-                MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             // Ensure the directory and folder exist before saving the image
@@ -90,9 +89,9 @@ namespace VNA_Automation
             }
 
             // Check if vnaController is initialized
-            if (vnaController == null)
+            if (vnaController.session == null)
             {
-                MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
