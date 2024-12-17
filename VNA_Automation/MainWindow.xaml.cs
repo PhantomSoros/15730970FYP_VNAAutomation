@@ -77,10 +77,27 @@ namespace VNA_Automation
                 return;
             }
 
+            // Check for duplicates before proceeding to save
+            if (vnaController.IsDuplicateFile(directory, folder, $"{fileName}.bmp"))
+            {
+                // Prompt the user for action
+                MessageBoxResult result = MessageBox.Show(
+                    $"The file '{fileName}.bmp' already exists. Do you want to overwrite it?",
+                    "Duplicate File Detected",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.No)
+                {
+                    Console.WriteLine("User chose not to overwrite the file.");
+                    return; // Exit the method without proceeding to save
+                }
+            }
+
             try
             {
-                // Save the image with the full file path
-                vnaController.SaveImage2(fullPath);
+                // Save the image with the directory, folder, and filename as separate parameters
+                vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -88,6 +105,7 @@ namespace VNA_Automation
                 MessageBox.Show($"Failed to save image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
 
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
@@ -313,132 +331,225 @@ namespace VNA_Automation
             return session.RawIO.ReadString();
         }
 
-        public void SaveImage2(string filename)
+        public void SaveImage(string directory, string folder, string filename)
         {
+            // Ensure directory and folder exist
+            if (!EnsureDirectoryAndFolderExist(directory, folder))
+            {
+                MessageBox.Show("Failed to ensure the directory and folder exist. Cannot save the image.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            string fullPath = Path.Combine(directory, folder, $"{filename}.bmp");
+
+            // Check for duplicate files before proceeding
+            bool isDuplicate = IsDuplicateFile(directory, folder, $"{filename}.bmp");
+
+            Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
+
+            if (isDuplicate)
+            {
+                // Prompt the user for action
+                MessageBoxResult result = MessageBox.Show(
+                    $"The file '{filename}.bmp' already exists. Do you want to overwrite it?",
+                    "Duplicate File Detected",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                Console.WriteLine($"User response: {result}");
+
+                if (result == MessageBoxResult.No)
+                {
+                    Console.WriteLine("User chose NOT to overwrite the file. Exiting method.");
+                    return; // Exit the method without proceeding to save
+                }
+                else
+                {
+                    Console.WriteLine("User chose to overwrite the file.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("No duplicate file found, proceeding with save.");
+            }
+
+            // Proceed with saving only if the user chose 'Yes' or if no duplicate was found
             try
             {
-                // Define the save path dynamically, ensure directory exists
-                string folderPath = "D:\\";
-                if (!Directory.Exists(folderPath))
-                {
-                    Directory.CreateDirectory(folderPath);
-                }
+                Console.WriteLine($"Saving image at: {fullPath}");
 
-                string fullPath = Path.Combine(folderPath, filename);
-
-                // Check if the file already exists
-                if (File.Exists(fullPath))
-                {
-                    // Prompt the user for action
-                    MessageBoxResult result = MessageBox.Show(
-                        $"The file '{filename}.bmp' already exists. Do you want to overwrite it?",
-                        "File Exists",
-                        MessageBoxButton.YesNo,
-                        MessageBoxImage.Warning);
-
-                    // If the user chooses not to overwrite, exit the method
-                    if (result == MessageBoxResult.No)
-                    {
-                        return; // Exit the method without saving
-                    }
-                }
-
-                // Pause the sweep to stabilize the display
+                // Simulate saving the image (Replace with actual saving logic)
                 session.RawIO.Write("INIT:CONT OFF");
                 Thread.Sleep(500);
-
-                // Select the display window (optional: adjust window number if needed)
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
                 Thread.Sleep(500);
-
-                // Set the file format to BMP
                 session.RawIO.Write("HCOP:DEV:LANG BMP");
                 Thread.Sleep(500);
-
-                // Set the hardcopy destination to memory
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
                 Thread.Sleep(500);
-
-                // Specify the file path
                 session.RawIO.Write($"MMEM:NAME '{fullPath}'");
                 Thread.Sleep(500);
-
-                // Enable logo and timestamp
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
                 Thread.Sleep(500);
-
-                // Capture all windows
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
                 Thread.Sleep(500);
-
-                // Trigger the hardcopy (this is where the error occurs)
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(500); // Wait for the file to save
-
-                // Resume the sweep
+                Thread.Sleep(500);
                 session.RawIO.Write("INIT:CONT ON");
-
-                MessageBox.Show($"Image saved successfully as {fullPath}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                // Query system error log for additional details
-                try
-                {
-                    session.RawIO.Write("SYST:ERR?");
-                    string errorResponse = session.RawIO.ReadString();
-                    MessageBox.Show($"Error saving image: {ex.Message}\nDevice Error: {errorResponse}",
-                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-                catch
-                {
-                    MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+                MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+
+
+
+
+
 
         public void SaveSNP(string directory, string folder, string filename)
         {
-            // Combine directory, folder, and filename to create the full path
+            // Use EnsureDirectoryAndFolderExist to check and create directory and folder
+            if (!EnsureDirectoryAndFolderExist(directory, folder))
+            {
+                MessageBox.Show("Failed to ensure the directory and folder exist. Cannot save the S2P file.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             string fullPath = Path.Combine(directory, folder, $"{filename}.s2p");
 
+            // Check for duplicate files before proceeding
+            bool isDuplicate = IsDuplicateFile(directory, folder, $"{filename}.s2p");
+
+            Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
+
+            if (isDuplicate)
+            {
+                // Prompt the user for action
+                MessageBoxResult result = MessageBox.Show(
+                    $"The file '{filename}.s2p' already exists. Do you want to overwrite it?",
+                    "Duplicate File Detected",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+
+                Console.WriteLine($"User response: {result}");
+
+                if (result == MessageBoxResult.No)
+                {
+                    Console.WriteLine("User chose NOT to overwrite the file. Exiting method.");
+                    return; // Exit the method without proceeding to save
+                }
+                else
+                {
+                    Console.WriteLine("User chose to overwrite the file.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("No duplicate file found, proceeding with save.");
+            }
+
+            // Proceed with saving only if the user chose 'Yes' or if no duplicate was found
             try
             {
-                // Send SCPI command to store the trace as an S2P file
-                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}' , COMPlex, 1, 2");
+                Console.WriteLine($"Saving S2P file at: {fullPath}");
+
+                // Simulate saving the S2P file (Replace with actual saving logic)
+                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}', COMPlex, 1, 2");
                 Thread.Sleep(500);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to save S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error saving S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
 
 
 
-        private bool DuplicateFileExists(string filename)
+        public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
             try
             {
-                // Send the SCPI command to list files in the directory
-                string command = "MMEM:CAT? 'D:\\Testing\\'";
-                session.RawIO.Write(command);
+                bool isDirectoryNotCreated = false;
+                bool isFolderNotCreated = false;
 
-                // Read the response from the device
-                string response = session.RawIO.ReadString();
+                // Check if the directory exists, create it if not
+                if (!Directory.Exists(directory))
+                {
+                    Console.WriteLine($"Directory does not exist: {directory}.");
+                    Directory.CreateDirectory(directory);
+                    isDirectoryNotCreated = true; // Flag to track directory creation
+                }
 
-                // Debug log: Check the response content
-                Console.WriteLine($"Device Response for File Check: {response}");
+                // Check if the folder exists inside the directory, create it if not
+                string folderPath = Path.Combine(directory, folder);
+                if (!Directory.Exists(folderPath))
+                {
+                    Console.WriteLine($"Folder does not exist: {folder}.");
+                    Directory.CreateDirectory(folderPath);
+                    isFolderNotCreated = true; // Flag to track folder creation
+                }
 
-                // Check if the file name is in the list of files
-                return response.Contains(filename, StringComparison.OrdinalIgnoreCase);
+                // If directory or folder was created, notify the user
+                if (isDirectoryNotCreated || isFolderNotCreated)
+                {
+                    string message = "Please Re-Enter Your ";
+                    if (isDirectoryNotCreated)
+                        message += $"Directory:\n";
+                    if (isFolderNotCreated)
+                        message += $"Folder:";
+
+                    MessageBoxResult result = MessageBox.Show(
+                        message,
+                        "Kindly Enter The Correct Directory/Folder",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    Console.WriteLine(message); // Log the creation in the console
+                }
+
+                // Return true if either directory or folder exists or was successfully created
+                return false;
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error checking file existence: {ex.Message}");
-                return false; // Assume the file doesn't exist in case of error
+                Console.WriteLine($"Error ensuring directory and folder existence: {ex.Message}");
+                return false; // Return false in case of any error
             }
+        }
+
+
+        public bool IsDuplicateFile(string directory, string folder, string filename)
+        {
+            // Construct the full path to check
+            string fullPath = Path.Combine(directory, folder, filename);
+
+            // Define the SCPI command to list files in the directory
+            string command = $"MMEM:CAT? '{Path.Combine(directory, folder)}'";
+            session.RawIO.Write(command);
+
+            // Read the response as bytes
+            byte[] responseBytes = session.RawIO.Read();
+
+            // Convert bytes to string using a safe encoding (UTF-8 or ISO-8859-1 as fallback)
+            string response = Encoding.UTF8.GetString(responseBytes);
+
+            // Debug log: Inspect raw bytes and decoded string
+            Console.WriteLine($"Raw Bytes: {BitConverter.ToString(responseBytes)}");
+            Console.WriteLine($"Decoded Response: {response}");
+
+            // Normalize the response (split by commas or newlines)
+            string[] fileList = response
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(file => file.Trim())
+                .ToArray();
+
+            // Compare file names case-insensitively
+            string fileName = Path.GetFileName(fullPath);
+            return fileList.Contains(fileName, StringComparer.OrdinalIgnoreCase);
         }
 
 
