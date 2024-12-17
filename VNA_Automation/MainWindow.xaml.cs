@@ -11,8 +11,8 @@ namespace VNA_Automation
     {
         private VNAController vnaController;
 
-        private string Directory;
-        private string Folder;
+        private string DriveName;
+        private string FolderName;
         private string FileName;
         private string FullPath;
 
@@ -22,9 +22,10 @@ namespace VNA_Automation
 
             // Initialize VNAController
             vnaController = new VNAController();
-            directory = string.Empty;
-            folder = string.Empty;
-            fileName = string.Empty;
+            DriveName = string.Empty;
+            FolderName = string.Empty;
+            FileName = string.Empty;
+            FullPath = string.Empty;
 
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
@@ -45,19 +46,19 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            Directory = DirectoryTextBox.Text.Trim();
-            Folder = FolderTextBox.Text.Trim();
+            DriveName = DirectoryTextBox.Text.Trim();
+            FolderName = FolderTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".png";
 
             // Validate the inputs
-            if (string.IsNullOrEmpty(Directory) || string.IsNullOrEmpty(Folder) || string.IsNullOrEmpty(FileName))
+            if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
-                MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
             // Combine the inputs into a full file path for the image
-            FullPath = Path.Combine(Directory, Folder, FileName);
+            FullPath = Path.Combine(DriveName, FolderName, FileName);
 
             // Check if vnaController is initialized
             if (vnaController == null)
@@ -67,7 +68,7 @@ namespace VNA_Automation
             }
 
             // Check for duplicates before proceeding to save
-            if (vnaController.IsDuplicateFile(Directory, Folder, FileName))
+            if (vnaController.IsDuplicateFile())
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
@@ -83,12 +84,11 @@ namespace VNA_Automation
                 }
             }
 
-
             // Ensure the directory and folder exist before saving the image
-            if (EnsureDirectoryAndFolderExist(Directory, Folder))
+            if (EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
-                vnaController.SaveImage(Directory, Folder, FileName);
+                vnaController.SaveImage(DriveName, FolderName, FileName);
 
                 // Only show the success message if the image was saved successfully
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -103,14 +103,14 @@ namespace VNA_Automation
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            Directory = DirectoryTextBox.Text.Trim();
-            Folder = FolderTextBox.Text.Trim();
+            DriveName = DirectoryTextBox.Text.Trim();
+            FolderName = FolderTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".s2p";
 
             // Validate the inputs
-            if (string.IsNullOrEmpty(Directory) || string.IsNullOrEmpty(Folder) || string.IsNullOrEmpty(FileName))
+            if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
-                MessageBox.Show("Please fill in all fields (Directory, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -120,10 +120,10 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (EnsureDirectoryAndFolderExist(Directory, Folder))
+            if (EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
-                vnaController.SaveSNP(Directory, Folder, FileName);
+                vnaController.SaveSNP(DriveName, FolderName, FileName);
 
                 // Only show the success message if the image was saved successfully
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
