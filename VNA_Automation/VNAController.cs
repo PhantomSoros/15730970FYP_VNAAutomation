@@ -97,7 +97,7 @@ namespace VNA_Automation
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{fileName}.png' already exists. Do you want to overwrite it?",
+                    $"The file '{fileName}' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -165,7 +165,7 @@ namespace VNA_Automation
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{fileName}.s2p' already exists. Do you want to overwrite it?",
+                    $"The file '{fileName}' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -190,7 +190,7 @@ namespace VNA_Automation
             // Proceed with saving only if the user chose 'Yes' or if no duplicate was found
             try
             {
-                Console.WriteLine($"Saving S2P file at: {fullPath}");
+                Console.WriteLine($"Saving SNP file at: {fullPath}");
 
                 // Simulate saving the S2P file (Replace with actual saving logic)
                 session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}', COMPlex, 1, 2");
