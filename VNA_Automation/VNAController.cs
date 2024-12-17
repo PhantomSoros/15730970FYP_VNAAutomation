@@ -1,18 +1,8 @@
 ﻿using NationalInstruments.Visa;
-using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Diagnostics;
 using System.Text;
 using System.Windows;
-using NationalInstruments.Visa;
-using System.IO;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {

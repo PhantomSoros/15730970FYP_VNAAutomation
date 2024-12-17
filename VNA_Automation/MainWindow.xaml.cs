@@ -1,9 +1,5 @@
-﻿using System.Diagnostics;
-using System.Text;
-using System.Windows;
-using NationalInstruments.Visa;
+﻿using System.Windows;
 using System.IO;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {
