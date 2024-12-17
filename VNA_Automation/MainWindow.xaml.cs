@@ -58,12 +58,6 @@ namespace VNA_Automation
             // Combine the inputs into a full file path for the image
             string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
 
-            // Validate the filename before saving
-            if (string.IsNullOrEmpty(fileName))
-            {
-                MessageBox.Show("Please enter a valid filename.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
 
             // Check if vnaController is initialized
             if (vnaController == null)
