@@ -1,31 +1,18 @@
-﻿using System;
-using System.Diagnostics;
-using Filpal.Instrument;
+﻿using System.Diagnostics;
 using System.Text;
-using System.Threading;
 using System.Windows;
-using Microsoft.Win32;
 using NationalInstruments.Visa;
-using Ivi.Visa;
-using System.Net.Sockets;
-using System.IO.Enumeration;
 using System.IO;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {
     public partial class MainWindow : Window
     {
         private VNAController vnaController;
-        private string baseDirectory;
-        private string saveDirectory;
 
         public MainWindow()
         {
             InitializeComponent();
-
-            baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-            saveDirectory = @"D:\\Testing";
 
             // Initialize VNAController
             vnaController = new VNAController();
@@ -94,26 +81,24 @@ namespace VNA_Automation
                 }
             }
 
-            
-                // Ensure the directory and folder exist before saving the image
-                if (EnsureDirectoryAndFolderExist(directory, folder))
-                {
-                    // Save the image with the directory, folder, and filename as separate parameters
-                    vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
 
-                    // Only show the success message if the image was saved successfully
-                    MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                else
-                {
-                    // Optionally, you can show an error message or log the issue here
-                    MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+            // Ensure the directory and folder exist before saving the image
+            if (EnsureDirectoryAndFolderExist(directory, folder))
+            {
+                // Save the image with the directory, folder, and filename as separate parameters
+                vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
 
-            
+                // Only show the success message if the image was saved successfully
+                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                // Optionally, you can show an error message or log the issue here
+                MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
+
         }
-
-
 
         private void SaveS2P_Click(object sender, RoutedEventArgs e)
         {
@@ -135,20 +120,20 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-                if (EnsureDirectoryAndFolderExist(directory, folder))
-                {
-                    // Save the image with the directory, folder, and filename as separate parameters
-                    vnaController.SaveSNP(directory, folder, $"{fileName}.s2p");
+            if (EnsureDirectoryAndFolderExist(directory, folder))
+            {
+                // Save the image with the directory, folder, and filename as separate parameters
+                vnaController.SaveSNP(directory, folder, $"{fileName}.s2p");
 
-                    // Only show the success message if the image was saved successfully
-                    MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                else
-                {
-                    // Optionally, you can show an error message or log the issue here
-                    MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            
+                // Only show the success message if the image was saved successfully
+                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                // Optionally, you can show an error message or log the issue here
+                MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
         }
 
         private bool EnsureDirectoryAndFolderExist(string directory, string folder)
@@ -202,9 +187,6 @@ namespace VNA_Automation
                 return false; // Return false in case of any error
             }
         }
-
-
-
 
         //private void AutoScale_Click(object sender, RoutedEventArgs e)
         //{
@@ -304,10 +286,6 @@ namespace VNA_Automation
             // Your logic here
             MessageBox.Show("Apply button clicked!");
         }
-
-        
-
-
     }
 
     public enum AnalyzerModel
@@ -321,12 +299,12 @@ namespace VNA_Automation
     {
         private string resourceAddress;
         private MessageBasedSession session;
-        private NationalInstruments.Visa.ResourceManager resourceManager;
+        private ResourceManager resourceManager;
         private AnalyzerModel model;
 
         public VNAController()
         {
-            resourceManager = new NationalInstruments.Visa.ResourceManager();
+            resourceManager = new ResourceManager();
         }
 
         public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
@@ -382,8 +360,6 @@ namespace VNA_Automation
                 throw new Exception($"Connection failed: {ex.Message}");
             }
         }
-
-
 
         public string Query(string command)
         {
@@ -466,12 +442,6 @@ namespace VNA_Automation
             }
         }
 
-
-
-
-
-
-
         public void SaveSNP(string directory, string folder, string filename)
         {
             // Use EnsureDirectoryAndFolderExist to check and create directory and folder
@@ -529,9 +499,6 @@ namespace VNA_Automation
             }
         }
 
-
-
-
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
             try
@@ -582,7 +549,6 @@ namespace VNA_Automation
             }
         }
 
-
         public bool IsDuplicateFile(string directory, string folder, string filename)
         {
             // Construct the full path to check
@@ -613,10 +579,6 @@ namespace VNA_Automation
             return fileList.Contains(fileName, StringComparer.OrdinalIgnoreCase);
         }
 
-
-
-
-
         public void ScpiInput(string command)
         {
             if (session == null)
@@ -624,8 +586,6 @@ namespace VNA_Automation
 
             session.RawIO.Write(command);
         }
-
-
 
         public string ScpiOutput(string command)
         {
@@ -649,7 +609,6 @@ namespace VNA_Automation
                 return string.Empty;
             }
         }
-
 
         //public void AutoScale()
         //{
