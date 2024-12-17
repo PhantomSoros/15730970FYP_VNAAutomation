@@ -115,7 +115,6 @@ namespace VNA_Automation
                 // Optionally, you can show an error message or log the issue here
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-
         }
 
         //private void AutoScale_Click(object sender, RoutedEventArgs e)
@@ -313,7 +312,7 @@ namespace VNA_Automation
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{fileName}.bmp' already exists. Do you want to overwrite it?",
+                    $"The file '{fileName}.png' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
