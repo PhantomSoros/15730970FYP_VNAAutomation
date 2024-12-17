@@ -320,13 +320,6 @@ namespace VNA_Automation
 
         public void SaveImage(string directory, string folder, string fileName)
         {
-            // Ensure directory and folder exist
-            if (!EnsureDirectoryAndFolderExist(directory, folder))
-            {
-                MessageBox.Show("Failed to ensure the directory and folder exist. Cannot save the image.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
             string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
 
             // Check for duplicate files before proceeding
@@ -392,13 +385,6 @@ namespace VNA_Automation
 
         public void SaveSNP(string directory, string folder, string fileName)
         {
-            // Use EnsureDirectoryAndFolderExist to check and create directory and folder
-            if (!EnsureDirectoryAndFolderExist(directory, folder))
-            {
-                MessageBox.Show("Failed to ensure the directory and folder exist. Cannot save the S2P file.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
             string fullPath = Path.Combine(directory, folder, fileName);
 
             // Check for duplicate files before proceeding
