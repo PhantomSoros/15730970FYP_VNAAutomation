@@ -44,7 +44,7 @@ namespace VNA_Automation
             // Get the values from the text boxes
             DriveName = DriveNameTextBox.Text.Trim();
             FolderName = FolderNameTextBox.Text.Trim();
-            FileName = FileNameTextBox.Text.Trim() + ".png";
+            FileName = FileNameTextBox.Text.Trim() + ".jpg";
 
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
