@@ -85,7 +85,7 @@ namespace VNA_Automation
             }
 
             // Ensure the directory and folder exist before saving the image
-            if (EnsureDirectoryAndFolderExist(DriveName, FolderName))
+            if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveImage(DriveName, FolderName, FileName);
@@ -120,7 +120,7 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (EnsureDirectoryAndFolderExist(DriveName, FolderName))
+            if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveSNP(DriveName, FolderName, FileName);
@@ -134,58 +134,6 @@ namespace VNA_Automation
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
-        }
-
-        private bool EnsureDirectoryAndFolderExist(string directory, string folder)
-        {
-            try
-            {
-                bool isDirectoryNotCreated = false;
-                bool isFolderNotCreated = false;
-
-                // Check if the directory exists, create it if not
-                if (!Directory.Exists(directory))
-                {
-                    Console.WriteLine($"Directory does not exist: {directory}.");
-                    Directory.CreateDirectory(directory);
-                    isDirectoryNotCreated = true; // Flag to track directory creation
-                }
-
-                // Check if the folder exists inside the directory, create it if not
-                string folderPath = Path.Combine(directory, folder);
-                if (!Directory.Exists(folderPath))
-                {
-                    Console.WriteLine($"Folder does not exist: {folder}.");
-                    Directory.CreateDirectory(folderPath);
-                    isFolderNotCreated = true; // Flag to track folder creation
-                }
-
-                // If directory or folder was created, notify the user
-                if (isDirectoryNotCreated || isFolderNotCreated)
-                {
-                    string message = "Please Re-Enter Your ";
-                    if (isDirectoryNotCreated)
-                        message += $"Directory\n";
-                    if (isFolderNotCreated)
-                        message += $"Folder";
-
-                    MessageBoxResult result = MessageBox.Show(
-                        message,
-                        "Kindly Enter The Correct Directory/Folder",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-
-                    Console.WriteLine(message); // Log the creation in the console
-                }
-
-
-                return false;
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error ensuring directory and folder existence: {ex.Message}");
-                return false; // Return false in case of any error
-            }
         }
 
         //private void AutoScale_Click(object sender, RoutedEventArgs e)
