@@ -31,13 +31,13 @@ namespace VNA_Automation
 
         public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
         {
-            
+
             deviceIDN = string.Empty;
 
             try
             {
                 resourceAddress = $"TCPIP0::{ip}::inst0::INSTR";
-                
+
                 // Close existing session if active
                 session?.Dispose();
                 session = (MessageBasedSession)resourceManager.Open(resourceAddress);
@@ -213,7 +213,7 @@ namespace VNA_Automation
         {
             try
             {
-                // Define the SCPI command to list files in the directory
+                // Define the SCPI command to list folder in the directory
                 string command = $"MMEM:CAT? '{directory}'";
                 session.RawIO.Write(command);
 

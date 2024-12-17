@@ -49,9 +49,7 @@
         <GroupBox Grid.Row="1" Header="Enter File Name" Margin="428,7,222,3" BorderBrush="DarkGray" Grid.ColumnSpan="2">
             <TextBox Name="FileNameTextBox" Margin="10,0,10,0" Height="27" />
         </GroupBox>
-
-        <GroupBox/>
-
+        
         <!--<GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
         </GroupBox>-->
