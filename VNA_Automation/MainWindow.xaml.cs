@@ -56,8 +56,7 @@ namespace VNA_Automation
             }
 
             // Combine the inputs into a full file path for the image
-            string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
-
+            string fullPath = Path.Combine(directory, folder, $"{fileName}.png");
 
             // Check if vnaController is initialized
             if (vnaController == null)
