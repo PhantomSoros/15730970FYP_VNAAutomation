@@ -66,24 +66,6 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            // Check for duplicates before proceeding to save
-            if (vnaController.IsDuplicateFile(DriveName, FolderName, FileName))
-            {
-                // Prompt the user for action
-                MessageBoxResult result = MessageBox.Show(
-                    $"The file '{FileName}' already exists. Do you want to overwrite it?",
-                    "Duplicate File Detected",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
-
-                if (result == MessageBoxResult.No)
-                {
-                    Console.WriteLine("User chose not to overwrite the file.");
-                    return; // Exit the method without proceeding to save
-                }
-            }
-
             // Ensure the directory and folder exist before saving the image
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
@@ -320,10 +302,10 @@ namespace VNA_Automation
 
         public void SaveImage(string directory, string folder, string fileName)
         {
-            string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
+            string fullPath = Path.Combine(directory, folder, fileName);
 
             // Check for duplicate files before proceeding
-            bool isDuplicate = IsDuplicateFile(directory, folder, $"{fileName}.bmp");
+            bool isDuplicate = IsDuplicateFile(directory, folder, fileName);
 
             Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
 
