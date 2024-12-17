@@ -3,6 +3,7 @@ using System.Text;
 using System.Windows;
 using NationalInstruments.Visa;
 using System.IO;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -377,7 +378,7 @@ namespace VNA_Automation
             return session.RawIO.ReadString();
         }
 
-        public void SaveImage(string directory, string folder, string filename)
+        public void SaveImage(string directory, string folder, string fileName)
         {
             // Ensure directory and folder exist
             if (!EnsureDirectoryAndFolderExist(directory, folder))
@@ -386,10 +387,10 @@ namespace VNA_Automation
                 return;
             }
 
-            string fullPath = Path.Combine(directory, folder, $"{filename}.bmp");
+            string fullPath = Path.Combine(directory, folder, $"{fileName}.bmp");
 
             // Check for duplicate files before proceeding
-            bool isDuplicate = IsDuplicateFile(directory, folder, $"{filename}.bmp");
+            bool isDuplicate = IsDuplicateFile(directory, folder, $"{fileName}.bmp");
 
             Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
 
@@ -397,7 +398,7 @@ namespace VNA_Automation
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{filename}.bmp' already exists. Do you want to overwrite it?",
+                    $"The file '{fileName}.bmp' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -449,7 +450,7 @@ namespace VNA_Automation
             }
         }
 
-        public void SaveSNP(string directory, string folder, string filename)
+        public void SaveSNP(string directory, string folder, string fileName)
         {
             // Use EnsureDirectoryAndFolderExist to check and create directory and folder
             if (!EnsureDirectoryAndFolderExist(directory, folder))
@@ -458,10 +459,10 @@ namespace VNA_Automation
                 return;
             }
 
-            string fullPath = Path.Combine(directory, folder, $"{filename}.s2p");
+            string fullPath = Path.Combine(directory, folder, $"{fileName}.s2p");
 
             // Check for duplicate files before proceeding
-            bool isDuplicate = IsDuplicateFile(directory, folder, $"{filename}.s2p");
+            bool isDuplicate = IsDuplicateFile(directory, folder, $"{fileName}.s2p");
 
             Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
 
@@ -556,7 +557,7 @@ namespace VNA_Automation
             }
         }
 
-        public bool IsDuplicateFile(string directory, string folder, string filename)
+        public bool IsDuplicateFile(string directory, string folder, string fileName)
         {
             // Construct the full path to check
             string fullPath = Path.Combine(directory, folder, filename);
