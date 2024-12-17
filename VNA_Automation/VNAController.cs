@@ -213,44 +213,30 @@ namespace VNA_Automation
         {
             try
             {
-                bool isDirectoryNotCreated = false;
-                bool isFolderNotCreated = false;
+                // Define the SCPI command to list files in the directory
+                string command = $"MMEM:CAT? '{directory}'";
+                session.RawIO.Write(command);
 
-                // Check if the directory exists, create it if not
-                if (!Directory.Exists(directory))
-                {
-                    Console.WriteLine($"Directory does not exist: {directory}.");
-                    Directory.CreateDirectory(directory);
-                    isDirectoryNotCreated = true; // Flag to track directory creation
-                }
+                // Read the response as bytes
+                byte[] responseBytes = session.RawIO.Read();
 
-                // Check if the folder exists inside the directory, create it if not
-                string folderPath = Path.Combine(directory, folder);
-                if (!Directory.Exists(folderPath))
-                {
-                    Console.WriteLine($"Folder does not exist: {folder}.");
-                    Directory.CreateDirectory(folderPath);
-                    isFolderNotCreated = true; // Flag to track folder creation
-                }
+                // Convert bytes to string using a safe encoding (UTF-8 or ISO-8859-1 as fallback)
+                string response = Encoding.UTF8.GetString(responseBytes);
 
-                // If directory or folder was created, notify the user
-                if (isDirectoryNotCreated || isFolderNotCreated)
-                {
-                    string message = "Please Re-Enter Your ";
-                    if (isDirectoryNotCreated)
-                        message += $"Directory\n";
-                    if (isFolderNotCreated)
-                        message += $"Folder";
+                // Debug log: Inspect raw bytes and decoded string
+                Console.WriteLine($"Raw Bytes: {BitConverter.ToString(responseBytes)}");
+                Console.WriteLine($"Decoded Response: {response}");
 
-                    MessageBoxResult result = MessageBox.Show(
-                        message,
-                        "Kindly Enter The Correct Directory/Folder",
-                        MessageBoxButton.OK,
-                        MessageBoxImage.Information);
+                // Normalize the response (split by commas or newlines)
+                string[] folderList = response
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(file => file.Trim())
+                    .ToArray();
 
-                    Console.WriteLine(message); // Log the creation in the console
-                }
-                return false;
+                // Compare file names case-insensitively
+                string selectedFolderName = Path.GetFileName(folder);
+                bool result = folderList.Contains(selectedFolderName, StringComparer.OrdinalIgnoreCase);
+                return result;
             }
             catch (Exception ex)
             {
