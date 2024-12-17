@@ -92,11 +92,11 @@
         </Grid>
 
         <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
-            <TextBox Name="DirectoryTextBox" Height="30"  Text="Enter VNA Directory" Margin="27,22,268,84" Grid.Row="2" />
+            <TextBox Name="DriveNameTextBox" Height="30"  Text="Enter VNA Drive Location" Margin="27,22,268,84" Grid.Row="2" />
         </Grid>
 
         <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
-            <TextBox Name="FolderTextBox" Height="30" Text="Enter VNA Folder" Margin="27,57,268,49" Grid.Row="2" />
+            <TextBox Name="FolderNameTextBox" Height="30" Text="Enter VNA Folder" Margin="27,57,268,49" Grid.Row="2" />
         </Grid>
     </Grid>
 </Window>

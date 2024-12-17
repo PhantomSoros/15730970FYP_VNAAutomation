@@ -46,8 +46,8 @@ namespace VNA_Automation
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
-            DriveName = DirectoryTextBox.Text.Trim();
-            FolderName = FolderTextBox.Text.Trim();
+            DriveName = DriveNameTextBox.Text.Trim();
+            FolderName = FolderNameTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".png";
 
             // Validate the inputs
