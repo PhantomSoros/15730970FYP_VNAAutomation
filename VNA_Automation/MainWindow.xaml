@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="500" Width="900" Icon ="C:\Users\henry\source\repos\VNA_Automation\VNA_Automation\VNA_Automation\Resources\logo.ico">
+        Title="VNA_Automation" Height="500" Width="900">
 
     <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
