@@ -68,7 +68,7 @@ namespace VNA_Automation
             }
 
             // Check for duplicates before proceeding to save
-            if (vnaController.IsDuplicateFile())
+            if (vnaController.IsDuplicateFile(DriveName, FolderName, FileName))
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
@@ -451,10 +451,10 @@ namespace VNA_Automation
                 return;
             }
 
-            string fullPath = Path.Combine(directory, folder, $"{fileName}.s2p");
+            string fullPath = Path.Combine(directory, folder, fileName);
 
             // Check for duplicate files before proceeding
-            bool isDuplicate = IsDuplicateFile(directory, folder, $"{fileName}.s2p");
+            bool isDuplicate = IsDuplicateFile(directory, folder, fileName);
 
             Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
 
@@ -462,7 +462,7 @@ namespace VNA_Automation
             {
                 // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{filename}.s2p' already exists. Do you want to overwrite it?",
+                    $"The file '{fileName}.s2p' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
@@ -552,7 +552,7 @@ namespace VNA_Automation
         public bool IsDuplicateFile(string directory, string folder, string fileName)
         {
             // Construct the full path to check
-            string fullPath = Path.Combine(directory, folder, filename);
+            string fullPath = Path.Combine(directory, folder, fileName);
 
             // Define the SCPI command to list files in the directory
             string command = $"MMEM:CAT? '{Path.Combine(directory, folder)}'";
@@ -575,8 +575,9 @@ namespace VNA_Automation
                 .ToArray();
 
             // Compare file names case-insensitively
-            string fileName = Path.GetFileName(fullPath);
-            return fileList.Contains(fileName, StringComparer.OrdinalIgnoreCase);
+            string selectedFileName = Path.GetFileName(fullPath);
+            bool result = fileList.Contains(selectedFileName, StringComparer.OrdinalIgnoreCase);
+            return result;
         }
 
         public void ScpiInput(string command)
