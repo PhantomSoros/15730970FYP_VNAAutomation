@@ -94,16 +94,23 @@ namespace VNA_Automation
                 }
             }
 
-            try
-            {
-                // Save the image with the directory, folder, and filename as separate parameters
-                vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
-                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Failed to save image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
+            
+                // Ensure the directory and folder exist before saving the image
+                if (EnsureDirectoryAndFolderExist(directory, folder))
+                {
+                    // Save the image with the directory, folder, and filename as separate parameters
+                    vnaController.SaveImage(directory, folder, $"{fileName}.bmp");
+
+                    // Only show the success message if the image was saved successfully
+                    MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    // Optionally, you can show an error message or log the issue here
+                    MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            
         }
 
 
@@ -128,18 +135,74 @@ namespace VNA_Automation
                 MessageBox.Show("VNA Controller is not initialized.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+                if (EnsureDirectoryAndFolderExist(directory, folder))
+                {
+                    // Save the image with the directory, folder, and filename as separate parameters
+                    vnaController.SaveSNP(directory, folder, $"{fileName}.s2p");
 
+                    // Only show the success message if the image was saved successfully
+                    MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                else
+                {
+                    // Optionally, you can show an error message or log the issue here
+                    MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            
+        }
+
+        private bool EnsureDirectoryAndFolderExist(string directory, string folder)
+        {
             try
             {
-                // Save the S2P file with the full file path
-                vnaController.SaveSNP(directory, folder, fileName);
-                MessageBox.Show("S2P file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                bool isDirectoryNotCreated = false;
+                bool isFolderNotCreated = false;
+
+                // Check if the directory exists, create it if not
+                if (!Directory.Exists(directory))
+                {
+                    Console.WriteLine($"Directory does not exist: {directory}.");
+                    Directory.CreateDirectory(directory);
+                    isDirectoryNotCreated = true; // Flag to track directory creation
+                }
+
+                // Check if the folder exists inside the directory, create it if not
+                string folderPath = Path.Combine(directory, folder);
+                if (!Directory.Exists(folderPath))
+                {
+                    Console.WriteLine($"Folder does not exist: {folder}.");
+                    Directory.CreateDirectory(folderPath);
+                    isFolderNotCreated = true; // Flag to track folder creation
+                }
+
+                // If directory or folder was created, notify the user
+                if (isDirectoryNotCreated || isFolderNotCreated)
+                {
+                    string message = "Please Re-Enter Your ";
+                    if (isDirectoryNotCreated)
+                        message += $"Directory\n";
+                    if (isFolderNotCreated)
+                        message += $"Folder";
+
+                    MessageBoxResult result = MessageBox.Show(
+                        message,
+                        "Kindly Enter The Correct Directory/Folder",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+
+                    Console.WriteLine(message); // Log the creation in the console
+                }
+
+
+                return false;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Failed to save S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                Console.WriteLine($"Error ensuring directory and folder existence: {ex.Message}");
+                return false; // Return false in case of any error
             }
         }
+
 
 
 
@@ -498,9 +561,9 @@ namespace VNA_Automation
                 {
                     string message = "Please Re-Enter Your ";
                     if (isDirectoryNotCreated)
-                        message += $"Directory:\n";
+                        message += $"Directory\n";
                     if (isFolderNotCreated)
-                        message += $"Folder:";
+                        message += $"Folder";
 
                     MessageBoxResult result = MessageBox.Show(
                         message,
@@ -510,8 +573,6 @@ namespace VNA_Automation
 
                     Console.WriteLine(message); // Log the creation in the console
                 }
-
-                // Return true if either directory or folder exists or was successfully created
                 return false;
             }
             catch (Exception ex)
