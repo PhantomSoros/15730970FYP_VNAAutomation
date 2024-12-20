@@ -1,6 +1,7 @@
 ﻿using NationalInstruments.Visa;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Ports;
 using System.Text;
 using System.Windows;
 
@@ -126,21 +127,21 @@ namespace VNA_Automation
 
                 // Simulate saving the image (Replace with actual saving logic)
                 session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("HCOP:DEV:LANG BMP");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write($"MMEM:NAME '{fullPath}'");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
                 session.RawIO.Write("INIT:CONT ON");
 
                 // Only show the success message if the image was saved successfully
@@ -303,28 +304,28 @@ namespace VNA_Automation
             }
         }
 
-        //public void AutoScale()
-        //{
-        //    if (session == null)
-        //        throw new InvalidOperationException("Session is not established.");
+        public void AutoScale()
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
 
-        //    try
-        //    {
-        //        // Autoscale for Trace 1 to Trace 4 in Window 1
-        //        session.RawIO.Write("DISP:WIND1:TRAC1:Y:SCAL:AUTO ON");
-        //        session.RawIO.Write("DISP:WIND1:TRAC2:Y:SCAL:AUTO ON");
-        //        session.RawIO.Write("DISP:WIND1:TRAC3:Y:SCAL:AUTO ON");
-        //        session.RawIO.Write("DISP:WIND1:TRAC4:Y:SCAL:AUTO ON");
+            try
+            {
+                // Autoscale for Trace 1 to Trace 4 in Window 1
+                session.RawIO.Write("DISP:WIND1:TRAC1:Y:SCAL:AUTO ON");
+                session.RawIO.Write("DISP:WIND1:TRAC2:Y:SCAL:AUTO ON");
+                session.RawIO.Write("DISP:WIND1:TRAC3:Y:SCAL:AUTO ON");
+                session.RawIO.Write("DISP:WIND1:TRAC4:Y:SCAL:AUTO ON");
 
-        //        // Optionally, show a message box to confirm success
-        //        MessageBox.Show("Autoscale successful for all traces in selected windows.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        // Handle errors and display a message box
-        //        Debug.WriteLine($"Error during AutoScale: {ex.Message}");
-        //        MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        //    }
-        //}
+                // Optionally, show a message box to confirm success
+                MessageBox.Show("Autoscale successful for all traces in selected windows.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                // Handle errors and display a message box
+                Debug.WriteLine($"Error during AutoScale: {ex.Message}");
+                MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
     }
 }
