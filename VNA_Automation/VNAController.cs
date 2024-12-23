@@ -14,6 +14,8 @@ namespace VNA_Automation
         public ResourceManager resourceManager;
         public AnalyzerModel model;
 
+        private int window = 1;
+
         public VNAController()
         {
             resourceManager = new ResourceManager();
@@ -307,25 +309,41 @@ namespace VNA_Automation
         public void AutoScale()
         {
             if (session == null)
-                throw new InvalidOperationException("Session is not established.");
-
-            try
             {
-                // Autoscale for Trace 1 to Trace 4 in Window 1
-                session.RawIO.Write("DISP:WIND1:TRAC1:Y:SCAL:AUTO ON");
-                session.RawIO.Write("DISP:WIND1:TRAC2:Y:SCAL:AUTO ON");
-                session.RawIO.Write("DISP:WIND1:TRAC3:Y:SCAL:AUTO ON");
-                session.RawIO.Write("DISP:WIND1:TRAC4:Y:SCAL:AUTO ON");
-
-                // Optionally, show a message box to confirm success
-                MessageBox.Show("Autoscale successful for all traces in selected windows.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                throw new InvalidOperationException("Session is not established");
             }
-            catch (Exception ex)
+
+            // Loop over windows (1 to 4)
+            for (int window = 1; window <= 4; window++)
             {
-                // Handle errors and display a message box
-                Debug.WriteLine($"Error during AutoScale: {ex.Message}");
-                MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Loop over traces (1 to 4)
+                for (int trace = 1; trace <= 4; trace++)
+                {
+                    // Activate the window
+                    string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
+                    ScpiInput(activateWindow);
+                    Debug.WriteLine($"Activated window {window} for autoscale.");
+
+                    // Enable the trace
+                    string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
+                    ScpiInput(activateTrace);
+                    Debug.WriteLine($"Enabled trace {trace} in window {window}.");
+
+                    // Autoscale the trace with the ONCE modifier
+                    string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
+                    ScpiInput(command);
+                    Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
+
+                    // Add a delay for the command to process
+                    System.Threading.Thread.Sleep(500);
+
+                    // Check for errors after sending the command
+                    ScpiInput("SYSTem:ERRor?");
+                    Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
+                }
             }
         }
+
+
     }
 }

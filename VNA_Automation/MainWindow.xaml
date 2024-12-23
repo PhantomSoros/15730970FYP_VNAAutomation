@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="500" Width="900">
+        Title="VNA_Automation by FILPAL" Height="500" Width="900">
 
     <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
@@ -54,7 +54,7 @@
             <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
         </GroupBox>-->
 
-        <!--<GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <StackPanel>
 
                 <TextBlock Text="Start Freq" FontSize="10"/>
@@ -76,7 +76,7 @@
                 </StackPanel>
 
             </StackPanel>
-        </GroupBox>-->
+        </GroupBox>
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
             <Grid.ColumnDefinitions>
@@ -85,7 +85,7 @@
             </Grid.ColumnDefinitions>
             <Button x:Name="SaveImage" Grid.Column="0" Content="Save Image" Margin="10,69,10,24" Padding="10" Click="SaveImage_Click"/>
             <Button x:Name="SaveS2P" Grid.Column="1" Content="Save S2P" Margin="10,69,10,24" Padding="10" Click="SaveS2P_Click"/>
-            <!--<Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/>-->
+            <Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/>
             <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="10,17,10,75" Grid.Column="1" Click="Connect_Click"/>
         </Grid>
 
