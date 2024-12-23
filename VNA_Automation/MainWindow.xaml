@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation by FILPAL" Height="500" Width="900">
+        Title="VNA_Automation" Height="500" Width="900">
 
     <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
@@ -49,12 +49,12 @@
         <GroupBox Grid.Row="1" Header="Enter File Name" Margin="428,7,222,3" BorderBrush="DarkGray" Grid.ColumnSpan="2">
             <TextBox Name="FileNameTextBox" Margin="10,0,10,0" Height="27" />
         </GroupBox>
-        
+
         <!--<GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+        <!--<GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <StackPanel>
 
                 <TextBlock Text="Start Freq" FontSize="10"/>
@@ -76,7 +76,26 @@
                 </StackPanel>
 
             </StackPanel>
+        </GroupBox>-->
+
+        <GroupBox Grid.Row="2" Grid.Column="0" Header="Autoscale_Trace_Selection" Margin="10,0,0,0" Height="85" Width="180" VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+            <StackPanel>
+                <!-- Checkbox for Window 1 -->
+                <CheckBox Name="AutoscaleWindow1" Content="Window 1" />
+
+                <!-- Checkbox for Window 2 -->
+                <CheckBox Name="AutoscaleWindow2" Content="Window 2" />
+
+                <!-- Checkbox for Window 3 -->
+                <CheckBox Name="AutoscaleWindow3" Content="Window 3" />
+
+                <!-- Checkbox for Window 4 -->
+                <CheckBox Name="AutoscaleWindow4" Content="Window 4" />
+
+                <Button Name="AutoscaleButton" Content="Autoscale" Width="74" Height="30" Margin="80,-45,0,100"/>
+            </StackPanel>
         </GroupBox>
+
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
             <Grid.ColumnDefinitions>

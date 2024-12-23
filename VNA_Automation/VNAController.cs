@@ -316,33 +316,33 @@ namespace VNA_Automation
             // Loop over windows (1 to 4)
             for (int window = 1; window <= 4; window++)
             {
-                // Loop over traces (1 to 4)
-                for (int trace = 1; trace <= 4; trace++)
-                {
-                    // Activate the window
-                    string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
-                    ScpiInput(activateWindow);
-                    Debug.WriteLine($"Activated window {window} for autoscale.");
+                // Select only one trace per window (for example, Trace 1)
+                int trace = 1;  // Modify this to select the trace you want (1, 2, 3, or 4)
 
-                    // Enable the trace
-                    string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
-                    ScpiInput(activateTrace);
-                    Debug.WriteLine($"Enabled trace {trace} in window {window}.");
+                // Activate the window
+                string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
+                ScpiInput(activateWindow);
+                Debug.WriteLine($"Activated window {window} for autoscale.");
 
-                    // Autoscale the trace with the ONCE modifier
-                    string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
-                    ScpiInput(command);
-                    Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
+                // Enable the trace (only Trace 1, or the trace selected)
+                string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
+                ScpiInput(activateTrace);
+                Debug.WriteLine($"Enabled trace {trace} in window {window}.");
 
-                    // Add a delay for the command to process
-                    System.Threading.Thread.Sleep(500);
+                // Autoscale the trace with the ONCE modifier
+                string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
+                ScpiInput(command);
+                Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
 
-                    // Check for errors after sending the command
-                    ScpiInput("SYSTem:ERRor?");
-                    Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
-                }
+                // Add a delay for the command to process
+                System.Threading.Thread.Sleep(500);
+
+                // Check for errors after sending the command
+                ScpiInput("SYSTem:ERRor?");
+                Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
             }
         }
+
 
 
     }
