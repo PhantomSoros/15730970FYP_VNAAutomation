@@ -106,19 +106,6 @@ namespace VNA_Automation
             }
         }
 
-        private void AutoScale_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                vnaController.AutoScale();
-                MessageBox.Show("Autoscale Successful", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
             string ip = IpAddressTextBox.Text.Trim();
