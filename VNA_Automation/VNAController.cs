@@ -1,13 +1,9 @@
 ﻿using NationalInstruments.Visa;
-using SixLabors.ImageSharp.Formats.Jpeg;
 using System.Diagnostics;
 using System.IO;
-using System.IO.Ports;
 using System.Text;
 using System.Windows;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Jpeg;
-using SixLabors.ImageSharp.Processing;
 
 namespace VNA_Automation
 {

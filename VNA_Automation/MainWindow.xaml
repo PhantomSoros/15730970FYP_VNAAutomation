@@ -78,7 +78,7 @@
             </StackPanel>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="2" Grid.Column="0" Header="Autoscale_Trace_Selection" Margin="10,0,0,0" Height="85" Width="180" VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="2" Grid.Column="0" Header="Autoscale_Trace_Selection" Margin="9,15,0,0" Height="85" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray">
             <StackPanel>
                 <!-- Checkbox for Window 1 -->
                 <CheckBox Name="AutoscaleWindow1" Content="Window 1" />
@@ -95,6 +95,22 @@
                 <Button Name="AutoscaleButton" Content="Autoscale" Width="74" Height="30" Margin="80,-45,0,100" Click="Autoscale_Click"/>
             </StackPanel>
         </GroupBox>
+
+        <!--<GroupBox Grid.Row="2" Header="Scale/Division" Height="55" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="206,15,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBox Name="ScalePerDiv" Width="85" Height="30" HorizontalAlignment="Left" Grid.Column="0" />
+                <Button Name="ScaleButton" Content="Apply" Width="74" Height="30" HorizontalAlignment="Left" Grid.Column="1" Margin="5,0,0,0"/>
+            </Grid>
+        </GroupBox>-->
+
 
 
         <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
