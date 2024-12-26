@@ -104,7 +104,7 @@
             </Grid.ColumnDefinitions>
             <Button x:Name="SaveImage" Grid.Column="0" Content="Save Image" Margin="10,69,10,24" Padding="10" Click="SaveImage_Click"/>
             <Button x:Name="SaveS2P" Grid.Column="1" Content="Save S2P" Margin="10,69,10,24" Padding="10" Click="SaveS2P_Click"/>
-            <Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/>
+            <Button x:Name="AutoScale" Content="Auto Scale (All)" Margin="10,17,10,75" Click="AutoScale_Click"/>
             <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="10,17,10,75" Grid.Column="1" Click="Connect_Click"/>
         </Grid>
 

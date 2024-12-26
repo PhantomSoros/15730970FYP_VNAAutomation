@@ -1,9 +1,13 @@
 ﻿using NationalInstruments.Visa;
+using SixLabors.ImageSharp.Formats.Jpeg;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Ports;
 using System.Text;
 using System.Windows;
+using SixLabors.ImageSharp;
+using SixLabors.ImageSharp.Formats.Jpeg;
+using SixLabors.ImageSharp.Processing;
 
 namespace VNA_Automation
 {
@@ -22,7 +26,8 @@ namespace VNA_Automation
             resourceAddress = string.Empty;
         }
 
-        public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
+
+    public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
         {
 
             deviceIDN = string.Empty;
@@ -94,8 +99,6 @@ namespace VNA_Automation
             // Check for duplicate files before proceeding
             bool isDuplicate = IsDuplicateFile(directory, folder, fileName);
 
-            Console.WriteLine($"Checking for duplicate file: {fullPath}. Is Duplicate? {isDuplicate}");
-
             if (isDuplicate)
             {
                 // Prompt the user for action
@@ -105,34 +108,21 @@ namespace VNA_Automation
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Warning);
 
-                Console.WriteLine($"User response: {result}");
-
                 if (result == MessageBoxResult.No)
                 {
-                    Console.WriteLine("User chose NOT to overwrite the file. Exiting method.");
                     return; // Exit the method without proceeding to save
                 }
-                else
-                {
-                    Console.WriteLine("User chose to overwrite the file.");
-                }
-            }
-            else
-            {
-                Console.WriteLine("No duplicate file found, proceeding with save.");
             }
 
-            // Proceed with saving only if the user chose 'Yes' or if no duplicate was found
             try
             {
-                Console.WriteLine($"Saving image at: {fullPath}");
-
-                // Simulate saving the image (Replace with actual saving logic)
                 session.RawIO.Write("INIT:CONT OFF");
                 Thread.Sleep(100);
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
                 Thread.Sleep(100);
-                session.RawIO.Write("HCOP:DEV:LANG BMP");
+                session.RawIO.Write("HCOP:DEV:LANG JPEG");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:DEV:QUALITY LOW");
                 Thread.Sleep(100);
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
                 Thread.Sleep(100);
@@ -146,7 +136,6 @@ namespace VNA_Automation
                 Thread.Sleep(100);
                 session.RawIO.Write("INIT:CONT ON");
 
-                // Only show the success message if the image was saved successfully
                 MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -154,6 +143,9 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+ 
+
+
 
         public void SaveSNP(string directory, string folder, string fileName)
         {
@@ -342,7 +334,6 @@ namespace VNA_Automation
                 Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
             }
         }
-
 
 
     }
