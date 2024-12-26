@@ -27,7 +27,7 @@ namespace VNA_Automation
         }
 
 
-    public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
+        public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
         {
 
             deviceIDN = string.Empty;
@@ -143,7 +143,7 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
- 
+
 
 
 
@@ -336,5 +336,41 @@ namespace VNA_Automation
         }
 
 
+
+        public void AutoScaleSelectedWindows(List<int> windowsToScale)
+        {
+            if (session == null)
+            {
+                throw new InvalidOperationException("Session is not established");
+            }
+
+            foreach (var window in windowsToScale)
+            {
+                // Only one trace per window (Trace 1 in this example)
+                int trace = 1;
+
+                // Activate the window
+                string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
+                ScpiInput(activateWindow);
+                Debug.WriteLine($"Activated window {window} for autoscale.");
+
+                // Enable the trace
+                string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
+                ScpiInput(activateTrace);
+                Debug.WriteLine($"Enabled trace {trace} in window {window}.");
+
+                // Autoscale the trace with the ONCE modifier
+                string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
+                ScpiInput(command);
+                Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
+
+                // Add a delay for the command to process
+                System.Threading.Thread.Sleep(500);
+
+                // Check for errors after sending the command
+                ScpiInput("SYSTem:ERRor?");
+                Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
+            }
+        }
     }
 }

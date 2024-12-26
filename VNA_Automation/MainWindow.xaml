@@ -92,7 +92,7 @@
                 <!-- Checkbox for Window 4 -->
                 <CheckBox Name="AutoscaleWindow4" Content="Window 4" />
 
-                <Button Name="AutoscaleButton" Content="Autoscale" Width="74" Height="30" Margin="80,-45,0,100"/>
+                <Button Name="AutoscaleButton" Content="Autoscale" Width="74" Height="30" Margin="80,-45,0,100" Click="Autoscale_Click"/>
             </StackPanel>
         </GroupBox>
 

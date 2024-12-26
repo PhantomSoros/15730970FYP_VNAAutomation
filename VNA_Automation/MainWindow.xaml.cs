@@ -27,6 +27,17 @@ namespace VNA_Automation
             comboBoxDevice.Items.Add("ZVA");
             comboBoxDevice.Items.Add("ZVB");
         }
+        public List<int> GetSelectedWindows()
+        {
+            var windowsToScale = new List<int>();
+
+            if (AutoscaleWindow1.IsChecked == true) windowsToScale.Add(1);
+            if (AutoscaleWindow2.IsChecked == true) windowsToScale.Add(2);
+            if (AutoscaleWindow3.IsChecked == true) windowsToScale.Add(3);
+            if (AutoscaleWindow4.IsChecked == true) windowsToScale.Add(4);
+
+            return windowsToScale;
+        }
 
         //private void SelectFolder_Click(object sender, RoutedEventArgs e)
         //{
@@ -38,6 +49,7 @@ namespace VNA_Automation
         //        MessageBox.Show($"You selected: {selectedFolder}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
         //    }
         //} 
+
 
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
@@ -118,6 +130,14 @@ namespace VNA_Automation
                 MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        private void Autoscale_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedWindows = GetSelectedWindows();
+            var controller = new VNAController();
+            vnaController.AutoScaleSelectedWindows(selectedWindows);
+        }
+
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
