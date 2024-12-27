@@ -195,6 +195,71 @@ namespace VNA_Automation
             }
         }
 
+        public void SaveBothFile(string directory, string folder, string baseFileName)
+        {
+            string imageFileName = baseFileName + ".jpg";
+            string s2pFileName = baseFileName + ".s2p";
+            string imageFullPath = Path.Combine(directory, folder, imageFileName);
+            string s2pFullPath = Path.Combine(directory, folder, s2pFileName);
+
+            // Check if both files are duplicates before proceeding
+            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
+            bool isSnpDuplicate = IsDuplicateFile(directory, folder, s2pFileName);
+
+            // Prompt the user for action if any file is a duplicate
+            if (isImageDuplicate || isSnpDuplicate)
+            {
+                string duplicateMessage = "The following files already exist:\n";
+                if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
+                if (isSnpDuplicate) duplicateMessage += $"{s2pFileName}\n";
+                duplicateMessage += "Do you want to overwrite them?";
+
+                MessageBoxResult result = MessageBox.Show(duplicateMessage, "Duplicate File Detected", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                if (result == MessageBoxResult.No)
+                {
+                    return; // Exit the method without proceeding to save
+                }
+            }
+
+            try
+            {
+                // Save the image
+                session.RawIO.Write("INIT:CONT OFF");
+                Thread.Sleep(100);
+                session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:DEV:LANG JPEG");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:DEV:QUALITY LOW");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:DEST 'MMEM'");
+                Thread.Sleep(100);
+                session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:PAGE:WIND ALL");
+                Thread.Sleep(100);
+                session.RawIO.Write("HCOP:IMM");
+                Thread.Sleep(100);
+                session.RawIO.Write("INIT:CONT ON");
+
+                Console.WriteLine("Image saved successfully.");
+
+                // Save the SNP file
+                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{s2pFullPath}', COMPlex, 1, 2");
+                Thread.Sleep(500);
+
+                MessageBox.Show("Both image and SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
             try

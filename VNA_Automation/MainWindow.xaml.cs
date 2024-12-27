@@ -118,6 +118,19 @@ namespace VNA_Automation
             }
         }
 
+        private void SaveBoth_Click(object sender, RoutedEventArgs e)
+        {
+            string directory = DriveNameTextBox.Text.Trim();
+            string folder = FolderNameTextBox.Text.Trim();
+            string baseFileName = FileNameTextBox.Text.Trim();
+
+            if (vnaController != null)
+            {
+                vnaController.SaveBothFile(directory, folder, baseFileName);
+            }
+        }
+
+
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -131,7 +144,7 @@ namespace VNA_Automation
             }
         }
 
-        private void Autoscale_Click(object sender, RoutedEventArgs e)
+        private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
             var selectedWindows = GetSelectedWindows();
             var controller = new VNAController();
