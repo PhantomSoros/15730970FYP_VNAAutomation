@@ -37,10 +37,10 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- TextBox for IP Address -->
-                <TextBox x:Name="IpAddressTextBox" Text="169.254.205.78" Margin="10,0,10,0" Height="30" VerticalAlignment="Top" Grid.Column="0" />
+                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Top" Grid.Column="0" />
 
                 <!-- Button to Connect -->
-                <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="10,0,10,0" Click="Connect_Click" Height="30" VerticalAlignment="Top" Grid.Column="1" />
+                <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Top" Grid.Column="1" />
             </Grid>
         </GroupBox>
 
@@ -58,7 +58,7 @@
             </Grid>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="206,7,0,150" BorderBrush="DarkGray" Grid.ColumnSpan="2" Width="180" HorizontalAlignment="Left">
+        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="205,8,0,149" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left" Grid.ColumnSpan="2">
             <StackPanel>
                 <TextBlock Text="Drive Name"/>
                 <TextBox Name="DriveNameTextBox" Height="30" Margin="10,10,10,5" />
@@ -99,7 +99,7 @@
             </StackPanel>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Settings" Margin="17,6,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1">
+        <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -151,20 +151,50 @@
 
                 <!-- Scale/Division -->
                 <GroupBox Header="Scale/Division" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,10,0,0" Grid.Row="0">
-                    <TextBox Name="ScalePerDiv" Height="30" Width="90" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- TextBox for Scale/Division -->
+                        <TextBox Name="ScalePerDiv" Height="30" Width="90" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" />
+
+                        <!-- Button to Apply -->
+                        <!--<Button Name="Apply1" Content="Apply" Height="30" Width="60" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" />-->
+                    </Grid>
                 </GroupBox>
+
 
                 <!-- Reference Value -->
                 <GroupBox Header="Reference Value" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,81,0,0">
-                    <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- TextBox for Reference Value -->
+                        <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Grid.Column="0" />
+
+                        <!-- Button to Apply -->
+                        <!--<Button Name="Apply2" Content="Apply" Height="30" Width="60" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" />-->
+                    </Grid>
                 </GroupBox>
+
             </Grid>
         </GroupBox>
 
 
 
 
-        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="1,152,-1,18">
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="-1,152,1,18">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
