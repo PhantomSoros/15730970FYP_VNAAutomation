@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="546" Width="900">
+        Title="VNA_Automation" Height="448" Width="900">
 
     <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
@@ -14,11 +14,11 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="770" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="797" BorderBrush="DarkGray">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -58,7 +58,7 @@
             </Grid>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="11,73,189,68" BorderBrush="DarkGray" Grid.RowSpan="2">
+        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="206,7,0,150" BorderBrush="DarkGray" Grid.ColumnSpan="2" Width="180" HorizontalAlignment="Left">
             <StackPanel>
                 <TextBlock Text="Drive Name"/>
                 <TextBox Name="DriveNameTextBox" Height="30" Margin="10,10,10,5" />
@@ -99,60 +99,72 @@
             </StackPanel>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Autoscale_Trace_Selection" Margin="286,7,0,0" Height="102" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.ColumnSpan="2">
+        <GroupBox Grid.Row="1" Header="Settings" Margin="17,6,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1">
             <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <!-- For Autoscale Trace Selection -->
+                    <ColumnDefinition Width="Auto" />
+                    <!-- For Scale/Division and Reference Value -->
+                </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" MinHeight="154" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                <!-- Autoscale Trace Selection -->
+                <GroupBox Header="Autoscale Trace Selection" Grid.Row="0" Grid.Column="0" Margin="10,10,196,0" BorderBrush="DarkGray">
+                    <Grid Height="98">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <!-- For Checkboxes -->
+                            <ColumnDefinition Width="Auto" />
+                            <!-- For Buttons -->
+                        </Grid.ColumnDefinitions>
 
-                <!-- Checkbox for Window 1 -->
-                <CheckBox Name="AutoscaleWindow1" Content="Window 1" Grid.Row="0" Grid.Column="0" />
+                        <!-- Checkbox for Window 1 -->
+                        <CheckBox Name="AutoscaleWindow1" Content="Window 1" Grid.Row="0" Grid.Column="0" Margin="5" />
 
-                <!-- Checkbox for Window 2 -->
-                <CheckBox Name="AutoscaleWindow2" Content="Window 2" Grid.Column="0" Margin="0,18,0,5" Grid.RowSpan="2" />
+                        <!-- Checkbox for Window 2 -->
+                        <CheckBox Name="AutoscaleWindow2" Content="Window 2" Grid.Column="0" Margin="5,26,5,24" Grid.RowSpan="2" />
 
-                <!-- Checkbox for Window 3 -->
-                <CheckBox Name="AutoscaleWindow3" Content="Window 3" Grid.Row="1" Grid.Column="0" Margin="0,9,0,7" Grid.RowSpan="2" />
+                        <!-- Checkbox for Window 3 -->
+                        <CheckBox Name="AutoscaleWindow3" Content="Window 3" Grid.Row="1" Grid.Column="0" Margin="5,8,5,30" />
 
-                <!-- Checkbox for Window 4 -->
-                <CheckBox Name="AutoscaleWindow4" Content="Window 4" Grid.Row="2" Grid.Column="0" Margin="0,7,0,20" />
+                        <!-- Checkbox for Window 4 -->
+                        <CheckBox Name="AutoscaleWindow4" Content="Window 4" Grid.Row="1" Grid.Column="0" Margin="5,30,5,17" />
 
-                <!-- Button for Autoscale Selected -->
-                <Button Name="AutoscaleButton" Content="Autoscale" Width="78" Height="30" Margin="90,2,0,15" Click="Autoscale_Click2" Grid.Column="0" HorizontalAlignment="Left" Grid.RowSpan="2"/>
+                        <!-- Button for Autoscale Selected -->
+                        <Button Name="AutoscaleButton" Content="Autoscale" Width="80" Height="30" Margin="5" Click="Autoscale_Click2" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
 
-                <!-- Button for Autoscale All -->
-                <Button x:Name="AutoScale" Content="Autoscale(All)" Width="78" Height="30" Margin="90,5,0,25" Click="AutoScale_Click" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Grid.RowSpan="2"/>
+                        <!-- Button for Autoscale All -->
+                        <Button x:Name="AutoScale" Content="Autoscale(All)" Width="80" Height="30" Margin="5" Click="AutoScale_Click" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
+                    </Grid>
+                </GroupBox>
+
+                <!-- Scale/Division -->
+                <GroupBox Header="Scale/Division" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,10,0,0" Grid.Row="0">
+                    <TextBox Name="ScalePerDiv" Height="30" Width="90" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                </GroupBox>
+
+                <!-- Reference Value -->
+                <GroupBox Header="Reference Value" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,81,0,0">
+                    <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                </GroupBox>
             </Grid>
         </GroupBox>
 
-        <!--<GroupBox Grid.Row="2" Header="Scale/Division" Height="55" Width="180" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="206,15,0,0">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <TextBox Name="ScalePerDiv" Width="85" Height="30" HorizontalAlignment="Left" Grid.Column="0" />
-                <Button Name="ScaleButton" Content="Apply" Width="74" Height="30" HorizontalAlignment="Left" Grid.Column="1" Margin="5,0,0,0"/>
-            </Grid>
-        </GroupBox>-->
 
 
 
-        <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="1,152,-1,18">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />

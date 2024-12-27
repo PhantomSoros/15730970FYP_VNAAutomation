@@ -226,30 +226,30 @@ namespace VNA_Automation
             {
                 // Save the image
                 session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:DEV:LANG JPEG");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:DEV:QUALITY LOW");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(100);
+                Thread.Sleep(50);
                 session.RawIO.Write("INIT:CONT ON");
 
                 Console.WriteLine("Image saved successfully.");
 
                 // Save the SNP file
                 session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{s2pFullPath}', COMPlex, 1, 2");
-                Thread.Sleep(500);
+                Thread.Sleep(50);
 
                 MessageBox.Show("Both image and SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
