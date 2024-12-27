@@ -328,6 +328,37 @@ namespace VNA_Automation
             return result;
         }
 
+        public void SetScalePerDivision(int window, int trace, double scalePerDivision)
+        {
+            if (session == null)
+            {
+                throw new InvalidOperationException("Session is not established");
+            }
+
+            try
+            {
+                // Build the SCPI command string
+                string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:PDIVision {scalePerDivision}";
+
+                // Send the SCPI command to the instrument
+                session.RawIO.Write(command);
+
+                // Optionally, check for errors
+                string error = session.RawIO.ReadString();
+                if (!string.IsNullOrEmpty(error) && !error.Contains("No error"))
+                {
+                    throw new InvalidOperationException($"Error setting scale per division: {error}");
+                }
+
+                Console.WriteLine($"Scale per division set to {scalePerDivision} for trace {trace} in window {window}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error setting scale per division: {ex.Message}");
+            }
+        }
+
+
         public void ScpiInput(string command)
         {
             if (session == null)

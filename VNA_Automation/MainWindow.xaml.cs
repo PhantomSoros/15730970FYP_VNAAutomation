@@ -197,6 +197,32 @@ namespace VNA_Automation
             }
         }
 
+        private void Apply1_Click(object sender, RoutedEventArgs e)
+        {
+            // Get the value from the ScalePerDiv TextBox
+            string scalePerDivisionText = ScalePerDiv.Text.Trim();
+
+            // Validate the input
+            if (double.TryParse(scalePerDivisionText, out double scalePerDivision))
+            {
+                // Example values for window and trace, adjust as necessary
+                int window = 1; // Example window number
+                int trace = 1; // Example trace number
+
+                // Call the method to set the scale per division
+                vnaController.SetScalePerDivision(window, trace, scalePerDivision);
+
+                // Display success message
+                MessageBox.Show($"Scale per division set to {scalePerDivision}", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                // Display error message for invalid input
+                MessageBox.Show("Please enter a valid numeric value for scale per division.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+
         //private void CreateFolder_Click(object sender, RoutedEventArgs e)
         //{
         //    // Get the folder name from the TextBox
