@@ -340,8 +340,14 @@ namespace VNA_Automation
                 // Build the SCPI command string
                 string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:PDIVision {scalePerDivision}";
 
+                // Log the command
+                Console.WriteLine($"Sending SCPI Command: {command}");
+
                 // Send the SCPI command to the instrument
                 session.RawIO.Write(command);
+
+                // Add a delay for the command to process
+                System.Threading.Thread.Sleep(500);
 
                 // Optionally, check for errors
                 string error = session.RawIO.ReadString();
@@ -350,13 +356,17 @@ namespace VNA_Automation
                     throw new InvalidOperationException($"Error setting scale per division: {error}");
                 }
 
-                Console.WriteLine($"Scale per division set to {scalePerDivision} for trace {trace} in window {window}");
+                Console.WriteLine($"Successfully set scale per division to {scalePerDivision} for trace {trace} in window {window}");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error setting scale per division: {ex.Message}");
             }
         }
+    
+
+
+
 
 
         public void ScpiInput(string command)
@@ -429,7 +439,7 @@ namespace VNA_Automation
 
 
 
-        public void AutoScaleSelectedWindows(List<int> windowsToScale)
+        public void AutoScaleSelectedWindows(List<int> windowsToScale, Dictionary<int, double>? scalePerDivisionMapping = null)
         {
             if (session == null)
             {
@@ -441,27 +451,41 @@ namespace VNA_Automation
                 // Only one trace per window (Trace 1 in this example)
                 int trace = 1;
 
-                // Activate the window
-                string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
-                ScpiInput(activateWindow);
-                Debug.WriteLine($"Activated window {window} for autoscale.");
+                try
+                {
+                    // Activate the window
+                    string activateWindow = $"DISPlay:WINDow{window}:ACTivate";
+                    ScpiInput(activateWindow);
+                    Debug.WriteLine($"Activated window {window} for autoscale.");
 
-                // Enable the trace
-                string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
-                ScpiInput(activateTrace);
-                Debug.WriteLine($"Enabled trace {trace} in window {window}.");
+                    // Enable the trace
+                    string activateTrace = $"DISPlay:WINDow{window}:TRACe{trace}:STATE ON";
+                    ScpiInput(activateTrace);
+                    Debug.WriteLine($"Enabled trace {trace} in window {window}.");
 
-                // Autoscale the trace with the ONCE modifier
-                string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
-                ScpiInput(command);
-                Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
+                    // Autoscale the trace with the ONCE modifier
+                    string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:SCALE:AUTO ONCE";
+                    ScpiInput(command);
+                    Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
 
-                // Add a delay for the command to process
-                System.Threading.Thread.Sleep(500);
+                    // Add a delay for the command to process
+                    System.Threading.Thread.Sleep(500);
 
-                // Check for errors after sending the command
-                ScpiInput("SYSTem:ERRor?");
-                Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
+                    // Set the scale per division if mapping is provided and contains the window
+                    if (scalePerDivisionMapping != null && scalePerDivisionMapping.TryGetValue(window, out double scalePerDivision))
+                    {
+                        SetScalePerDivision(window, trace, scalePerDivision);
+                        Debug.WriteLine($"Set scale per division to {scalePerDivision} for Window {window}.");
+                    }
+
+                    // Check for errors after sending the command
+                    ScpiInput("SYSTem:ERRor?");
+                    Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"Error processing Window {window}: {ex.Message}");
+                }
             }
         }
     }
