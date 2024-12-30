@@ -203,15 +203,15 @@ namespace VNA_Automation
             }
             catch (ArgumentOutOfRangeException ex)
             {
-                MessageBox.Show($"Input out of range: {ex.Message}");
+                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error",MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show($"Operation failed: {ex.Message}");
+                MessageBox.Show($"Operation failed: {ex.Message}","Operation Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Unexpected error: {ex.Message}");
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Unexpected Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -244,11 +244,11 @@ namespace VNA_Automation
             }
             catch (ArgumentOutOfRangeException ex)
             {
-                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show($"Operation failed: {ex.Message}", "Operation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show($"Operation failed: {ex.Message}", "Operation Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
