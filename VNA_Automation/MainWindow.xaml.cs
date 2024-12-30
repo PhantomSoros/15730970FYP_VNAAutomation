@@ -197,6 +197,33 @@ namespace VNA_Automation
             }
         }
 
+        private void Apply_Click1(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Define the scale per division for each window
+                double scalePerDivision = 2.0; // Example value, can be replaced with UI input or specific logic
+
+                // Loop through all four windows
+                for (int window = 1; window <= 4; window++)
+                {
+                    int trace = 1; // Single trace for each window
+                    Console.WriteLine($"Applying scale per division to Window {window}, Trace {trace}");
+
+                    // Set the scale per division for the current window and trace
+                    vnaController.SetScalePerDivision(window, trace, scalePerDivision);
+                }
+
+                Console.WriteLine("Successfully applied scale per division to all windows and traces.");
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as needed
+                Console.WriteLine($"Error in Apply_Click1: {ex.Message}");
+            }
+        }
+
+
         //private void CreateFolder_Click(object sender, RoutedEventArgs e)
         //{
         //    // Get the folder name from the TextBox

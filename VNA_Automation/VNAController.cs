@@ -347,7 +347,7 @@ namespace VNA_Automation
                 session.RawIO.Write(command);
 
                 // Add a delay for the command to process
-                System.Threading.Thread.Sleep(500);
+                System.Threading.Thread.Sleep(50);
 
                 // Optionally, check for errors
                 string error = session.RawIO.ReadString();
@@ -363,11 +363,6 @@ namespace VNA_Automation
                 Console.WriteLine($"Error setting scale per division: {ex.Message}");
             }
         }
-    
-
-
-
-
 
         public void ScpiInput(string command)
         {
