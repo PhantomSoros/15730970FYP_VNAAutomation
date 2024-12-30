@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation Ver 0.2" Height="404" Width="825">
+        Title="VNA_Automation Ver 0.2" Height="396" Width="825">
 
     <Grid Margin="0,0,-11,2">
         <Grid.RowDefinitions>
@@ -38,10 +38,10 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- TextBox for IP Address -->
-                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Top" Grid.Column="0" />
+                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Center" Grid.Column="0" />
 
                 <!-- Button to Connect -->
-                <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Top" Grid.Column="1" />
+                <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Center" Grid.Column="1" />
             </Grid>
         </GroupBox>
 
@@ -194,6 +194,15 @@
             </Grid>
         </GroupBox>
 
+        <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="2" Margin="0,34,13,0" Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock Text="Ready" />
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="Version 0.2" />
+            </StatusBarItem>
+        </StatusBar>
+
         <Grid Grid.ColumnSpan="2" Margin="72,229,0,71" Grid.RowSpan="2" Grid.Row="1" HorizontalAlignment="Left">
             <!-- Define Grid columns with automatic width for buttons -->
             <Grid.ColumnDefinitions>
@@ -206,10 +215,6 @@
             <Button x:Name="SaveS2P" Content="Save SNP" Padding="10" Click="SaveS2P_Click" Grid.Column="1" Margin="10" Width="200"/>
             <Button x:Name="SaveBoth" Content="Save Image n SNP" Padding="10" Click="SaveBoth_Click" Grid.Column="2" Margin="10" Width="200"/>
         </Grid>
-        
-        
-
-
     </Grid>
 </Window>
 
