@@ -5,12 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="448" Width="900">
+        Title="VNA_Automation" Height="431" Width="900">
 
     <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
+            <RowDefinition Height="263.12" />
+            <RowDefinition Height="94.72"/>
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -58,7 +59,7 @@
             </Grid>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="205,8,0,149" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left" Grid.ColumnSpan="2">
+        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="205,8,0,54" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left">
             <StackPanel>
                 <TextBlock Text="Drive Name"/>
                 <TextBox Name="DriveNameTextBox" Height="30" Margin="10,10,10,5" />
@@ -196,7 +197,7 @@
 
 
 
-        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="-1,152,1,18">
+        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,149,0,21" Grid.RowSpan="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
