@@ -1,6 +1,5 @@
 ﻿using System.Windows;
 using System.IO;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -69,7 +68,7 @@ namespace VNA_Automation
                 vnaController.SaveImage(DriveName, FolderName, FileName);
             }
             else
-            { 
+            {
                 MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -117,7 +116,6 @@ namespace VNA_Automation
             }
         }
 
-
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -137,7 +135,6 @@ namespace VNA_Automation
             var controller = new VNAController();
             vnaController.AutoScaleSelectedWindows(selectedWindows);
         }
-
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
@@ -259,7 +256,6 @@ namespace VNA_Automation
             }
         }
 
-
         private double GetScalePerDivisionFromUI()
         {
             if (double.TryParse(ScalePerDiv.Text, out double scale))
@@ -296,7 +292,5 @@ namespace VNA_Automation
         ZN,
         Other // More models to be added
     }
-
-
 }
 

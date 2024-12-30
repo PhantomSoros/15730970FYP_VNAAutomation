@@ -23,7 +23,6 @@ namespace VNA_Automation
             resourceAddress = string.Empty;
         }
 
-
         public void EstablishConnection(string ip, AnalyzerModel expectedModel, out string deviceIDN)
         {
 
@@ -141,9 +140,6 @@ namespace VNA_Automation
             }
         }
 
-
-
-
         public void SaveSNP(string directory, string folder, string fileName)
         {
             string fullPath = Path.Combine(directory, folder, fileName);
@@ -259,7 +255,6 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
 
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
@@ -416,9 +411,6 @@ namespace VNA_Automation
             }
         }
 
-
-
-
         public void ScpiInput(string command)
         {
             if (session == null)
@@ -486,8 +478,6 @@ namespace VNA_Automation
                 Debug.WriteLine($"Error query response for Trace {trace} in Window {window}");
             }
         }
-
-
 
         public void AutoScaleSelectedWindows(List<int> windowsToScale, Dictionary<int, double>? scalePerDivisionMapping = null)
         {
