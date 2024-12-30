@@ -201,27 +201,50 @@ namespace VNA_Automation
         {
             try
             {
-                // Define the scale per division for each window
-                double scalePerDivision = 2.0; // Example value, can be replaced with UI input or specific logic
+                double scalePerDivision = GetScalePerDivisionFromUI();
+                List<int> selectedWindows = GetSelectedWindows();
 
-                // Loop through all four windows
-                for (int window = 1; window <= 4; window++)
+                if (selectedWindows.Count == 0)
                 {
-                    int trace = 1; // Single trace for each window
-                    Console.WriteLine($"Applying scale per division to Window {window}, Trace {trace}");
-
-                    // Set the scale per division for the current window and trace
-                    vnaController.SetScalePerDivision(window, trace, scalePerDivision);
+                    MessageBox.Show("No windows selected for scaling.");
+                    return;
                 }
 
-                Console.WriteLine("Successfully applied scale per division to all windows and traces.");
+                foreach (int window in selectedWindows)
+                {
+                    vnaController.SetScalePerDivision(window, 1, scalePerDivision); // Assuming trace is always 1
+                }
+
+                MessageBox.Show("Scale per division applied successfully.");
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                MessageBox.Show($"Input out of range: {ex.Message}");
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show($"Operation failed: {ex.Message}");
             }
             catch (Exception ex)
             {
-                // Log or handle the exception as needed
-                Console.WriteLine($"Error in Apply_Click1: {ex.Message}");
+                MessageBox.Show($"Unexpected error: {ex.Message}");
             }
         }
+
+
+
+        private double GetScalePerDivisionFromUI()
+        {
+            if (double.TryParse(ScalePerDiv.Text, out double scale))
+            {
+                Console.WriteLine($"Parsed scale per division: {scale}");
+                return scale;
+            }
+
+            Console.WriteLine("Invalid scale per division input.");
+            throw new InvalidOperationException("Invalid scale per division value.");
+        }
+
 
 
         //private void CreateFolder_Click(object sender, RoutedEventArgs e)

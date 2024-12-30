@@ -340,7 +340,7 @@ namespace VNA_Automation
                 // Validate scalePerDivision
                 if (scalePerDivision <= 0 || scalePerDivision > 40) // Example range
                 {
-                    throw new ArgumentOutOfRangeException($"Invalid scale value: {scalePerDivision}");
+                    throw new ArgumentOutOfRangeException(nameof(scalePerDivision), scalePerDivision, "Scale per division must be between 0 and 40.");
                 }
 
                 // Build the SCPI command string
@@ -362,6 +362,11 @@ namespace VNA_Automation
                 }
 
                 Console.WriteLine($"Successfully set scale per division to {scalePerDivision} for trace {trace} in window {window}");
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine($"Validation error: {ex.Message}");
+                throw; // Rethrow to notify the calling code
             }
             catch (Exception ex)
             {
