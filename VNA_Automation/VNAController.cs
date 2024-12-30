@@ -337,10 +337,14 @@ namespace VNA_Automation
 
             try
             {
+                // Validate scalePerDivision
+                if (scalePerDivision <= 0 || scalePerDivision > 40) // Example range
+                {
+                    throw new ArgumentOutOfRangeException($"Invalid scale value: {scalePerDivision}");
+                }
+
                 // Build the SCPI command string
                 string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:PDIVision {scalePerDivision}";
-
-                // Log the command
                 Console.WriteLine($"Sending SCPI Command: {command}");
 
                 // Send the SCPI command to the instrument
@@ -349,11 +353,12 @@ namespace VNA_Automation
                 // Add a delay for the command to process
                 System.Threading.Thread.Sleep(50);
 
-                // Optionally, check for errors
-                string error = session.RawIO.ReadString();
-                if (!string.IsNullOrEmpty(error) && !error.Contains("No error"))
+                // Check for errors
+                string errorResponse = session.RawIO.ReadString();
+                Console.WriteLine($"Instrument response: {errorResponse}");
+                if (!string.IsNullOrEmpty(errorResponse) && !errorResponse.Contains("No error"))
                 {
-                    throw new InvalidOperationException($"Error setting scale per division: {error}");
+                    throw new InvalidOperationException($"Error from instrument: {errorResponse}");
                 }
 
                 Console.WriteLine($"Successfully set scale per division to {scalePerDivision} for trace {trace} in window {window}");
@@ -363,6 +368,7 @@ namespace VNA_Automation
                 Console.WriteLine($"Error setting scale per division: {ex.Message}");
             }
         }
+
 
         public void ScpiInput(string command)
         {
