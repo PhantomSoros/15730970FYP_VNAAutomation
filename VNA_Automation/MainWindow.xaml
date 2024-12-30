@@ -5,9 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="431" Width="900">
+        Title="VNA_Automation" Height="404" Width="825">
 
-    <Grid Margin="0,0,0,90">
+    <Grid Margin="0,0,-11,2">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="263.12" />
@@ -185,7 +185,7 @@
                             <!-- TextBox for Reference Value -->
                             <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,10,0" VerticalAlignment="Center" />
                             <!-- Button to Apply -->
-                            <!--<Button Name="Apply2" Content="Apply" Height="30" Width="60" VerticalAlignment="Center" />-->
+                            <Button Name="Apply2" Content="Apply" Height="30" Width="60" VerticalAlignment="Center"  Click="Apply_Click2"/>
                         </StackPanel>
                     </Grid>
                 </GroupBox>
@@ -194,19 +194,20 @@
             </Grid>
         </GroupBox>
 
-
-
-
-        <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,149,0,21" Grid.RowSpan="2">
+        <Grid Grid.ColumnSpan="2" Margin="72,229,0,71" Grid.RowSpan="2" Grid.Row="1" HorizontalAlignment="Left">
+            <!-- Define Grid columns with automatic width for buttons -->
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Button x:Name="SaveImage" Grid.Column="0" Content="Save Image" Margin="10,69,157,76" Padding="10" Click="SaveImage_Click"/>
-            <Button x:Name="SaveS2P" Content="Save SNP" Margin="308,69,308,76" Padding="10" Click="SaveS2P_Click" Grid.ColumnSpan="2"/>
-            <Button x:Name="SaveBoth" Content="Save Image n SNP" Margin="156,69,10,76" Padding="10" Grid.Column="1" Click="SaveBoth_Click"/>
 
+            <Button x:Name="SaveImage" Content="Save Image" Padding="10" Click="SaveImage_Click" Grid.Column="0" Margin="10" Width="200"/>
+            <Button x:Name="SaveS2P" Content="Save SNP" Padding="10" Click="SaveS2P_Click" Grid.Column="1" Margin="10" Width="200"/>
+            <Button x:Name="SaveBoth" Content="Save Image n SNP" Padding="10" Click="SaveBoth_Click" Grid.Column="2" Margin="10" Width="200"/>
         </Grid>
+
+
     </Grid>
 </Window>
 
