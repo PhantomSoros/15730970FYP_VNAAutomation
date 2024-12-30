@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using SixLabors.ImageSharp;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -373,6 +374,49 @@ namespace VNA_Automation
                 Console.WriteLine($"Error setting scale per division: {ex.Message}");
             }
         }
+
+        public void SetReferenceValue(int window, int trace, double referenceValue)
+        {
+            if (session == null)
+            {
+                throw new InvalidOperationException("Session is not established");
+            }
+
+            try
+            {
+                // Validate the reference value range (-200 to 200)
+                if (referenceValue < -200 || referenceValue > 200)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(referenceValue), referenceValue, "Reference value must be between -200 and 200.");
+                }
+
+                // Build the SCPI command to set the reference value
+                string command = $"DISPlay:WINDow{window}:TRACe{trace}:Y:RLEVel {referenceValue}";
+                Console.WriteLine($"Sending SCPI Command: {command}");
+
+                // Send the SCPI command to the instrument
+                session.RawIO.Write(command);
+
+                // Add a delay for the command to process
+                System.Threading.Thread.Sleep(50);
+
+                // Check for errors
+                string errorResponse = session.RawIO.ReadString();
+                Console.WriteLine($"Instrument response: {errorResponse}");
+                if (!string.IsNullOrEmpty(errorResponse) && !errorResponse.Contains("No error"))
+                {
+                    throw new InvalidOperationException($"Error from instrument: {errorResponse}");
+                }
+
+                Console.WriteLine($"Successfully set reference value to {referenceValue} for trace {trace} in window {window}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error setting reference value: {ex.Message}");
+            }
+        }
+
+
 
 
         public void ScpiInput(string command)

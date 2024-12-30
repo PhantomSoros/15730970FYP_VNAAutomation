@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.IO;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -231,6 +232,46 @@ namespace VNA_Automation
             }
         }
 
+        private void Apply_Click2(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Get the selected reference value
+                double referenceValue = GetReferenceValueFromUI();
+
+                // Get the selected windows from the checkboxes
+                List<int> selectedWindows = GetSelectedWindows();
+
+                // Check if any windows are selected
+                if (selectedWindows.Count == 0)
+                {
+                    MessageBox.Show("No windows selected for applying reference value.");
+                    return;
+                }
+
+                // Apply the reference value for each selected window
+                foreach (int window in selectedWindows)
+                {
+                    // Assuming trace is always 1
+                    vnaController.SetReferenceValue(window, 1, referenceValue); // The method should handle setting the reference value
+                }
+
+                // Show success message
+                MessageBox.Show("Reference value applied successfully to the selected windows.");
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show($"Operation failed: {ex.Message}", "Operation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Unexpected Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
 
         private double GetScalePerDivisionFromUI()
@@ -245,6 +286,22 @@ namespace VNA_Automation
             throw new InvalidOperationException("Invalid scale per division value.");
         }
 
+        private double GetReferenceValueFromUI()
+        {
+            if (double.TryParse(RefValue.Text, out double referenceValue))
+            {
+                // Validate the reference value range (-200 to 200)
+                if (referenceValue < -200 || referenceValue > 200)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(referenceValue), referenceValue, "Reference value must be between -200 and 200.");
+                }
+                return referenceValue;
+            }
+            else
+            {
+                throw new InvalidOperationException("Invalid reference value input. Please enter a valid number.");
+            }
+        }
 
 
         //private void CreateFolder_Click(object sender, RoutedEventArgs e)
