@@ -81,8 +81,7 @@ namespace VNA_Automation
                 vnaController.SaveImage(DriveName, FolderName, FileName);
             }
             else
-            {
-                // Optionally, you can show an error message or log the issue here
+            { 
                 MessageBox.Show("The directory or folder does not exist. Image not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -114,7 +113,6 @@ namespace VNA_Automation
             }
             else
             {
-                // Optionally, you can show an error message or log the issue here
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
