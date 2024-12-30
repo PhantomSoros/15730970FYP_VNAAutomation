@@ -40,18 +40,6 @@ namespace VNA_Automation
             return windowsToScale;
         }
 
-        //private void SelectFolder_Click(object sender, RoutedEventArgs e)
-        //{
-        //    var folderDialog = new SelectFolderWindow();
-        //    if (folderDialog.ShowDialog() == true)
-        //    {
-        //        string selectedFolder = folderDialog.SelectedFolder;
-        //        // Use the selected folder path as needed
-        //        MessageBox.Show($"You selected: {selectedFolder}", "Folder Selected", MessageBoxButton.OK, MessageBoxImage.Information);
-        //    }
-        //} 
-
-
         private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
@@ -300,42 +288,6 @@ namespace VNA_Automation
                 throw new InvalidOperationException("Invalid reference value input. Please enter a valid number.");
             }
         }
-
-
-        //private void CreateFolder_Click(object sender, RoutedEventArgs e)
-        //{
-        //    // Get the folder name from the TextBox
-        //    string folderName = FolderName.Text.Trim();
-
-        //    // Validate the folder name
-        //    if (string.IsNullOrEmpty(folderName))
-        //    {
-        //        MessageBox.Show("Please enter a valid folder name.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        //        return;
-        //    }
-
-        //    // Define the base path where the folder will be created (VNA's directory)
-        //    string baseDirectory = @"E:\\"; // Change this to the VNA's directory
-        //    saveDirectory = Path.Combine(baseDirectory, folderName); // Set the shared directory path
-
-        //    try
-        //    {
-        //        // Check if the folder already exists
-        //        if (Directory.Exists(saveDirectory))
-        //        {
-        //            MessageBox.Show($"The folder '{folderName}' already exists at {saveDirectory}.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
-        //            return; // Exit the method if the folder already exists
-        //        }
-
-        //        // Create the folder
-        //        Directory.CreateDirectory(saveDirectory);
-        //        MessageBox.Show($"Folder '{folderName}' created successfully at {saveDirectory}.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show($"Error creating folder: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-        //    }
-        //}
     }
 
     public enum AnalyzerModel
