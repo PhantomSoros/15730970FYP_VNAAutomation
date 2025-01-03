@@ -1,0 +1,26 @@
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  TARGETFRAMEWORK: "net8.0-windows"
+
+include:
+- template: Jobs/Dependency-Scanning.gitlab-ci.yml
+- template: Security/SAST.gitlab-ci.yml
+
+stages:
+ - test
+ - build
+
+sast:
+ stage: test
+
+build:
+ stage: build
+ script:
+ - dotnet restore
+ - dotnet build --configuration=Release
+ tags:
+ - saas-windows-medium-amd64
+ artifacts:
+  expire_in: never
+  paths:
+  - VNA_Automation/bin/Release/$TARGETFRAMEWORK
