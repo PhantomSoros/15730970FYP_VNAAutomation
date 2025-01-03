@@ -45,7 +45,6 @@
             </Grid>
         </GroupBox>
 
-
         <!--<GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
             <Grid>
                 <Grid.ColumnDefinitions>
