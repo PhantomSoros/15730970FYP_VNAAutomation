@@ -194,14 +194,15 @@
             </Grid>
         </GroupBox>
 
-        <!--<StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="2" Margin="0,34,13,0" Grid.Row="2">
+        <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="2" Margin="0,34,13,0" Grid.Row="2">
             <StatusBarItem>
-                <TextBlock Text="Ready" />
+                <TextBlock Text="{Binding StatusMessage}" />
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock Text="Version 0.2" />
             </StatusBarItem>
-        </StatusBar>-->
+        </StatusBar>
+
 
         <Grid Grid.ColumnSpan="2" Margin="72,229,0,71" Grid.RowSpan="2" Grid.Row="1" HorizontalAlignment="Left">
             <!-- Define Grid columns with automatic width for buttons -->
