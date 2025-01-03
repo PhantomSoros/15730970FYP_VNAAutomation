@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="VNA_Automation Ver 0.2" Height="408" Width="825">
 
-    <Grid Margin="0,0,-11,2">
+    <Grid Margin="0,0,-11,1">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="263.12" />
@@ -16,10 +16,12 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="179*" />
+            <ColumnDefinition Width="16*"/>
+            <ColumnDefinition Width="27*"/>
         </Grid.ColumnDefinitions>
 
-        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="797" BorderBrush="DarkGray">
+        <GroupBox Grid.Row="0" Grid.ColumnSpan="4" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="797" BorderBrush="DarkGray">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -99,7 +101,7 @@
             </StackPanel>
         </GroupBox>-->
 
-        <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1">
+        <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1" Grid.ColumnSpan="3">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -193,7 +195,7 @@
             </Grid>
         </GroupBox>
 
-        <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="2" Margin="0,20,13,0" Grid.Row="2">
+        <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="4" Margin="0,20,13,0" Grid.Row="2">
             <StatusBarItem>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="{Binding StatusIcon}" Width="16" Height="16" Margin="0,0,5,0" />
