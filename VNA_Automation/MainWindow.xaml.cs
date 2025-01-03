@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.IO;
 using System.ComponentModel;
+using System.Drawing;
 
 namespace VNA_Automation
 {
@@ -26,6 +27,8 @@ namespace VNA_Automation
 
             DataContext = this;
             StatusMessage = "Ready";
+            StatusIcon = "pack://siteoforigin:,,,/success.png";
+            StatusMessageColor = Brushes.Black;
 
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
@@ -44,10 +47,41 @@ namespace VNA_Automation
             get => _statusMessage;
             set
             {
-                _statusMessage = value;
-                OnPropertyChanged(nameof(StatusMessage));
+                if (_statusMessage != value)
+                {
+                    _statusMessage = value;
+                    OnPropertyChanged(nameof(StatusMessage));
+                }
             }
         }
+
+
+        private string _statusIcon;
+        public string StatusIcon
+        {
+            get => _statusIcon;
+            set
+            {
+                if (_statusIcon != value)
+                {
+                    _statusIcon = value;
+                    OnPropertyChanged(nameof(StatusIcon));
+                }
+            }
+        }
+
+        private Brush _statusMessageColor;
+        public Brush StatusMessageColor
+        {
+            get => _statusMessageColor;
+            set
+            {
+                _statusMessageColor = value;
+                OnPropertyChanged(nameof(StatusMessageColor));
+            }
+        }
+
+
         public List<int> GetSelectedWindows()
         {
             var windowsToScale = new List<int>();
@@ -141,17 +175,19 @@ namespace VNA_Automation
         {
             try
             {
-                // Perform the autoscale operation
                 vnaController.AutoScale();
-                // Update the status message
                 StatusMessage = "Autoscale operation successful.";
+                StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                return;
             }
             catch (Exception ex)
             {
-                // Update the status message with error details
                 StatusMessage = $"Error during AutoScale: {ex.Message}";
+                StatusIcon = "pack://application:,,,/error.png"; // Red cross
+                return;
             }
         }
+
 
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e)

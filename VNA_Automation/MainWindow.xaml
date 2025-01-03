@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation Ver 0.2" Height="396" Width="825">
+        Title="VNA_Automation Ver 0.2" Height="408" Width="825">
 
     <Grid Margin="0,0,-11,2">
         <Grid.RowDefinitions>
@@ -196,7 +196,10 @@
 
         <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="2" Margin="0,34,13,0" Grid.Row="2">
             <StatusBarItem>
-                <TextBlock Text="{Binding StatusMessage}" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="{Binding StatusIcon}" Width="16" Height="16" Margin="0,0,5,0" />
+                    <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                </StackPanel>
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock Text="Version 0.2" />
