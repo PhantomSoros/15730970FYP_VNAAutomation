@@ -245,29 +245,29 @@ namespace VNA_Automation
             }
         }
 
-        private void ToggleDisplay_Click(object sender, RoutedEventArgs e)
-        {
-            string action = (sender as Button).Tag.ToString();  // "ON" or "OFF"
-            ToggleDisplay(action);
-        }
-        private void ToggleDisplay(string action)
-        {
-            string scpiCommand = action == "ON" ? ":DISP:ENAB ON" : ":DISP:ENAB OFF";
-            string displayMessage = action == "ON" ? "Display turned ON." : "Display turned OFF.";
-            string statusIcon = action == "ON" ? "pack://application:,,,/Resources/success.png" : "pack://application:,,,/Resources/success.png";
+        //private void ToggleDisplay_Click(object sender, RoutedEventArgs e)
+        //{
+        //    string action = (sender as Button).Tag.ToString();  // "ON" or "OFF"
+        //    ToggleDisplay(action);
+        //}
+        //private void ToggleDisplay(string action)
+        //{
+        //    string scpiCommand = action == "ON" ? ":DISP:ENAB ON" : ":DISP:ENAB OFF";
+        //    string displayMessage = action == "ON" ? "Display turned ON." : "Display turned OFF.";
+        //    string statusIcon = action == "ON" ? "pack://application:,,,/Resources/success.png" : "pack://application:,,,/Resources/success.png";
 
-            try
-            {
-                // Send SCPI command to toggle display
-                StatusMessage = displayMessage;
-                StatusIcon = statusIcon;
-            }
-            catch (Exception ex)
-            {
-                StatusMessage = $"Error toggling display: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png";  // Red cross icon for error
-            }
-        }
+        //    try
+        //    {
+        //        // Send SCPI command to toggle display
+        //        StatusMessage = displayMessage;
+        //        StatusIcon = statusIcon;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        StatusMessage = $"Error toggling display: {ex.Message}";
+        //        StatusIcon = "pack://application:,,,/Resources/error.png";  // Red cross icon for error
+        //    }
+        //}
 
         private void Apply_Click1(object sender, RoutedEventArgs e)
         {
