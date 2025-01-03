@@ -1,9 +1,10 @@
 ﻿using System.Windows;
 using System.IO;
+using System.ComponentModel;
 
 namespace VNA_Automation
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, INotifyPropertyChanged
     {
         private VNAController vnaController;
 
@@ -23,9 +24,29 @@ namespace VNA_Automation
             FileName = string.Empty;
             FullPath = string.Empty;
 
+            DataContext = this;
+            StatusMessage = "Ready";
+
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
             comboBoxDevice.Items.Add("ZVB");
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
+
+        private string _statusMessage;
+        public string StatusMessage
+        {
+            get => _statusMessage;
+            set
+            {
+                _statusMessage = value;
+                OnPropertyChanged(nameof(StatusMessage));
+            }
         }
         public List<int> GetSelectedWindows()
         {
@@ -120,14 +141,18 @@ namespace VNA_Automation
         {
             try
             {
+                // Perform the autoscale operation
                 vnaController.AutoScale();
-                MessageBox.Show("Autoscale Successful", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                // Update the status message
+                StatusMessage = "Autoscale operation successful.";
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error during AutoScale: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status message with error details
+                StatusMessage = $"Error during AutoScale: {ex.Message}";
             }
         }
+
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
