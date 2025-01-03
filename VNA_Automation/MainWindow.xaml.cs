@@ -2,6 +2,7 @@
 using System.IO;
 using System.ComponentModel;
 using System.Drawing;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -178,12 +179,14 @@ namespace VNA_Automation
                 vnaController.AutoScale();
                 StatusMessage = "Autoscale operation successful.";
                 StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                StatusMessageColor = Brushes.Green;
                 return;
             }
             catch (Exception ex)
             {
                 StatusMessage = $"Error during AutoScale: {ex.Message}";
                 StatusIcon = "pack://application:,,,/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
                 return;
             }
         }
@@ -239,6 +242,30 @@ namespace VNA_Automation
             catch (Exception ex)
             {
                 MessageBox.Show($"Error connecting to VNA: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void ToggleDisplay_Click(object sender, RoutedEventArgs e)
+        {
+            string action = (sender as Button).Tag.ToString();  // "ON" or "OFF"
+            ToggleDisplay(action);
+        }
+        private void ToggleDisplay(string action)
+        {
+            string scpiCommand = action == "ON" ? ":DISP:ENAB ON" : ":DISP:ENAB OFF";
+            string displayMessage = action == "ON" ? "Display turned ON." : "Display turned OFF.";
+            string statusIcon = action == "ON" ? "pack://application:,,,/Resources/success.png" : "pack://application:,,,/Resources/success.png";
+
+            try
+            {
+                // Send SCPI command to toggle display
+                StatusMessage = displayMessage;
+                StatusIcon = statusIcon;
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Error toggling display: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png";  // Red cross icon for error
             }
         }
 

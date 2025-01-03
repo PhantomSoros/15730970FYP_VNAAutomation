@@ -199,6 +199,13 @@ namespace VNA_Automation
             string imageFullPath = Path.Combine(directory, folder, imageFileName);
             string s2pFullPath = Path.Combine(directory, folder, s2pFileName);
 
+            // Check if the directory and folder exist
+            if (!Directory.Exists(Path.Combine(directory, folder)))
+            {
+                MessageBox.Show("The specified directory or folder does not exist. Please check the path and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             // Check if both files are duplicates before proceeding
             bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
             bool isSnpDuplicate = IsDuplicateFile(directory, folder, s2pFileName);
@@ -255,6 +262,7 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
