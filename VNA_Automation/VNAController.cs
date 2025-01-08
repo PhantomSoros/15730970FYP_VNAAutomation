@@ -263,7 +263,6 @@ namespace VNA_Automation
             }
         }
 
-
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
             try

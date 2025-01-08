@@ -188,28 +188,24 @@ namespace VNA_Automation
             }
         }
 
-        private void Autoscale_Click2(object sender, RoutedEventArgs e)
+        private void Autoscale_Click2(object sender, RoutedEventArgs e) 
         {
             try
             {
-                // Get the selected windows
                 var selectedWindows = GetSelectedWindows();
                 var controller = new VNAController();
-
-                // Perform autoscale operation
-                controller.AutoScaleSelectedWindows(selectedWindows);
-
-                // Update the status bar for success
-                StatusMessage = "Autoscale operation completed successfully.";
+                vnaController.AutoScaleSelectedWindows(selectedWindows);
+                StatusMessage = "Autoscale operation successful.";
                 StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
                 StatusMessageColor = Brushes.Green;
+                return;
             }
-            catch (Exception ex)
+            catch
             {
-                // Update the status bar for errors
-                StatusMessage = $"Error during Autoscale operation: {ex.Message}";
+                StatusMessage = $"Error during AutoScale";
                 StatusIcon = "pack://application:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
+                return;
             }
         }
 
