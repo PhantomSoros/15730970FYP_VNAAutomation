@@ -203,7 +203,7 @@
                 </StackPanel>
             </StatusBarItem>
             <StatusBarItem HorizontalAlignment="Right">
-                <TextBlock Text="Version 0.2" />
+                <TextBlock Text="Version 0.2" VerticalAlignment="Center"/>
             </StatusBarItem>
         </StatusBar>
 
