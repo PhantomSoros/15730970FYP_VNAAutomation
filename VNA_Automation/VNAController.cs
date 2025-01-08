@@ -193,31 +193,41 @@ namespace VNA_Automation
 
         public void SaveBothFile(string directory, string folder, string baseFileName)
         {
-            string imageFileName = baseFileName + ".jpg";
-            string s2pFileName = baseFileName + ".s2p";
-            string imageFullPath = Path.Combine(directory, folder, imageFileName);
-            string s2pFullPath = Path.Combine(directory, folder, s2pFileName);
-
-            // Check if the directory and folder exist
-            if (!Directory.Exists(Path.Combine(directory, folder)))
+            // Validate inputs
+            if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(folder) || string.IsNullOrWhiteSpace(baseFileName))
             {
-                MessageBox.Show("The specified directory or folder does not exist. Please check the path and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
+                MessageBox.Show(
+                    "Please provide valid directory, folder, and base filename.",
+                    "Input Validation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+                return; // Exit the method
             }
 
-            // Check if both files are duplicates before proceeding
-            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
-            bool isSnpDuplicate = IsDuplicateFile(directory, folder, s2pFileName);
+            string imageFileName = baseFileName + ".jpg";
+            string snpFileName = baseFileName + ".s2p";
+            string imageFullPath = Path.Combine(directory, folder, imageFileName);
+            string snpFullPath = Path.Combine(directory, folder, snpFileName);
 
-            // Prompt the user for action if any file is a duplicate
+            // Check for duplicate files
+            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
+            bool isSnpDuplicate = IsDuplicateFile(directory, folder, snpFileName);
+
             if (isImageDuplicate || isSnpDuplicate)
             {
+                // Prompt the user if either file is a duplicate
                 string duplicateMessage = "The following files already exist:\n";
                 if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
-                if (isSnpDuplicate) duplicateMessage += $"{s2pFileName}\n";
+                if (isSnpDuplicate) duplicateMessage += $"{snpFileName}\n";
                 duplicateMessage += "Do you want to overwrite them?";
 
-                MessageBoxResult result = MessageBox.Show(duplicateMessage, "Duplicate File Detected", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                MessageBoxResult result = MessageBox.Show(
+                    duplicateMessage,
+                    "Duplicate File Detected",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning
+                );
 
                 if (result == MessageBoxResult.No)
                 {
@@ -229,30 +239,28 @@ namespace VNA_Automation
             {
                 // Save the image
                 session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEV:LANG JPEG");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEV:QUALITY LOW");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(50);
+                Thread.Sleep(10);
                 session.RawIO.Write("INIT:CONT ON");
 
-                Console.WriteLine("Image saved successfully.");
-
                 // Save the SNP file
-                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{s2pFullPath}', COMPlex, 1, 2");
-                Thread.Sleep(50);
+                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{snpFullPath}', COMPlex, 1, 2");
+                Thread.Sleep(10);
 
                 MessageBox.Show("Both image and SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
@@ -261,6 +269,8 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+
 
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {

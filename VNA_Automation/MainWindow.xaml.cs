@@ -61,6 +61,7 @@ namespace VNA_Automation
         }
 
         private string _statusIcon;
+
         public string StatusIcon
         {
             get => _statusIcon;
@@ -171,11 +172,10 @@ namespace VNA_Automation
 
         private void SaveBoth_Click(object sender, RoutedEventArgs e)
         {
+
             string directory = DriveNameTextBox.Text.Trim();
             string folder = FolderNameTextBox.Text.Trim();
             string baseFileName = FileNameTextBox.Text.Trim();
-
-            Log.Info((sender as Button).Content.ToString() + " chosen.");
 
             if (vnaController != null)
             {
