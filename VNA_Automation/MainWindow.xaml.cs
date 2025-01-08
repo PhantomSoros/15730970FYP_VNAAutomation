@@ -2,11 +2,16 @@
 using System.IO;
 using System.ComponentModel;
 using System.Drawing;
+using log4net;
+using log4net.Config;
+using System.Windows.Controls;
 
 namespace VNA_Automation
 {
     public partial class MainWindow : Window, INotifyPropertyChanged
     {
+        private static readonly ILog Log = LogManager.GetLogger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+
         private VNAController vnaController;
 
         private string DriveName;
@@ -99,6 +104,8 @@ namespace VNA_Automation
             FolderName = FolderNameTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".jpg";
 
+            Log.Info((sender as Button).Content.ToString() + " chosen.");
+
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
@@ -133,6 +140,11 @@ namespace VNA_Automation
             FolderName = FolderNameTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".s2p";
 
+            Log.Info((sender as Button).Content.ToString() + " chosen.");
+            Log.Error((sender as Button).Content.ToString() + " error chosen.");
+            Log.Debug((sender as Button).Content.ToString() + " debug chosen.");
+
+
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
@@ -163,6 +175,8 @@ namespace VNA_Automation
             string folder = FolderNameTextBox.Text.Trim();
             string baseFileName = FileNameTextBox.Text.Trim();
 
+            Log.Info((sender as Button).Content.ToString() + " chosen.");
+
             if (vnaController != null)
             {
                 vnaController.SaveBothFile(directory, folder, baseFileName);
@@ -171,6 +185,8 @@ namespace VNA_Automation
 
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
+            Log.Info((sender as Button).Content.ToString() + " chosen.");
+
             try
             {
                 vnaController.AutoScale();
@@ -190,6 +206,9 @@ namespace VNA_Automation
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e) 
         {
+
+            Log.Info((sender as Button).Content.ToString() + " chosen.");
+
             try
             {
                 var selectedWindows = GetSelectedWindows();
@@ -229,7 +248,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for missing model selection
                     StatusMessage = "Please select a model from the dropdown.";
-                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/warning.png"; // Warning sign
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -303,6 +322,8 @@ namespace VNA_Automation
                 // Get the selected windows
                 List<int> selectedWindows = GetSelectedWindows();
 
+                Log.Info((sender as Button).Content.ToString() + " chosen.");
+
                 if (selectedWindows.Count == 0)
                 {
                     // Update the status bar for no selection
@@ -356,6 +377,8 @@ namespace VNA_Automation
                 // Get the selected windows from the checkboxes
                 List<int> selectedWindows = GetSelectedWindows();
 
+                Log.Info((sender as Button).Content.ToString() + " chosen.");
+
                 // Check if any windows are selected
                 if (selectedWindows.Count == 0)
                 {
@@ -403,6 +426,7 @@ namespace VNA_Automation
 
         private double GetScalePerDivisionFromUI()
         {
+
             if (double.TryParse(ScalePerDiv.Text, out double scale))
             {
                 StatusMessage = "Parsed scale per division successfully.";
