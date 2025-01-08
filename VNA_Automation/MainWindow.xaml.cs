@@ -427,15 +427,30 @@ namespace VNA_Automation
                 // Validate the reference value range (-200 to 200)
                 if (referenceValue < -200 || referenceValue > 200)
                 {
-                    throw new ArgumentOutOfRangeException(nameof(referenceValue), referenceValue, "Reference value must be between -200 and 200.");
+                    // Update the status bar for out-of-range error
+                    StatusMessage = "Reference value must be between -200 and 200.";
+                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
+
+                    // Return a default value or re-prompt the user to fix their input
+                    return double.NaN; // You can use this to indicate an invalid value if necessary
                 }
+
+                // If valid, return the reference value
                 return referenceValue;
             }
             else
             {
-                throw new InvalidOperationException("Invalid reference value input. Please enter a valid number.");
+                // Update the status bar for invalid input
+                StatusMessage = "Invalid reference value input. Please enter a valid number.";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
+
+                // Return a default value or handle the invalid state
+                return double.NaN; // You can use this to indicate an invalid value if necessary
             }
         }
+
     }
 
     public enum AnalyzerModel
