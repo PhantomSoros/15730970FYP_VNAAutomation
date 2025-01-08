@@ -4,7 +4,6 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using SixLabors.ImageSharp;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {
