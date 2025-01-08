@@ -55,7 +55,6 @@ namespace VNA_Automation
             }
         }
 
-
         private string _statusIcon;
         public string StatusIcon
         {
@@ -213,7 +212,6 @@ namespace VNA_Automation
                 StatusMessageColor = Brushes.Red;
             }
         }
-
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
