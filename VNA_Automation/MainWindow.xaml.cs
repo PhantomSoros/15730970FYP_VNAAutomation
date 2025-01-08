@@ -305,33 +305,52 @@ namespace VNA_Automation
         {
             try
             {
+                // Get the scale per division value
                 double scalePerDivision = GetScalePerDivisionFromUI();
+
+                // Get the selected windows
                 List<int> selectedWindows = GetSelectedWindows();
 
                 if (selectedWindows.Count == 0)
                 {
-                    MessageBox.Show("No windows selected for scaling.");
+                    // Update the status bar for no selection
+                    StatusMessage = "No windows selected for scaling.";
+                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
                     return;
                 }
 
+                // Apply scale per division to selected windows
                 foreach (int window in selectedWindows)
                 {
                     vnaController.SetScalePerDivision(window, 1, scalePerDivision); // Assuming trace is always 1
                 }
 
-                MessageBox.Show("Scale per division applied successfully.");
+                // Update the status bar for success
+                StatusMessage = "Scale per division applied successfully.";
+                StatusIcon = "pack://siteoforigin:,,,/Resources/success.png"; // Green tick
+                StatusMessageColor = Brushes.Green;
             }
             catch (ArgumentOutOfRangeException ex)
             {
-                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error",MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for range error
+                StatusMessage = $"Input out of range: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show($"Operation failed: {ex.Message}","Operation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for operation error
+                StatusMessage = $"Operation failed: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Unexpected error: {ex.Message}", "Unexpected Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for unexpected errors
+                StatusMessage = $"Unexpected error: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
         }
 
@@ -348,7 +367,10 @@ namespace VNA_Automation
                 // Check if any windows are selected
                 if (selectedWindows.Count == 0)
                 {
-                    MessageBox.Show("No windows selected for applying reference value.");
+                    // Update the status bar for no windows selected
+                    StatusMessage = "No windows selected for applying reference value.";
+                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
                     return;
                 }
 
@@ -356,23 +378,34 @@ namespace VNA_Automation
                 foreach (int window in selectedWindows)
                 {
                     // Assuming trace is always 1
-                    vnaController.SetReferenceValue(window, 1, referenceValue); // The method should handle setting the reference value
+                    vnaController.SetReferenceValue(window, 1, referenceValue);
                 }
 
-                // Show success message
-                MessageBox.Show("Reference value applied successfully to the selected windows.");
+                // Update the status bar for success
+                StatusMessage = "Reference value applied successfully to the selected windows.";
+                StatusIcon = "pack://siteoforigin:,,,/Resources/success.png"; // Green tick
+                StatusMessageColor = Brushes.Green;
             }
             catch (ArgumentOutOfRangeException ex)
             {
-                MessageBox.Show($"Input out of range: {ex.Message}", "Range Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for range error
+                StatusMessage = $"Input out of range: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
             catch (InvalidOperationException ex)
             {
-                MessageBox.Show($"Operation failed: {ex.Message}", "Operation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for operation error
+                StatusMessage = $"Operation failed: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Unexpected error: {ex.Message}", "Unexpected Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for unexpected errors
+                StatusMessage = $"Unexpected error: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
         }
 
@@ -394,7 +427,6 @@ namespace VNA_Automation
             // Return a default value or handle as needed
             return double.NaN; // or throw an exception if critical
         }
-
 
         private double GetReferenceValueFromUI()
         {
