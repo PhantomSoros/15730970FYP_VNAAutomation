@@ -2,7 +2,6 @@
 using System.IO;
 using System.ComponentModel;
 using System.Drawing;
-using System.Windows.Controls;
 
 namespace VNA_Automation
 {
@@ -81,7 +80,6 @@ namespace VNA_Automation
                 OnPropertyChanged(nameof(StatusMessageColor));
             }
         }
-
 
         public List<int> GetSelectedWindows()
         {
