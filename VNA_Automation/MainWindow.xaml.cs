@@ -182,7 +182,7 @@ namespace VNA_Automation
             catch (Exception ex)
             {
                 StatusMessage = $"Error during AutoScale: {ex.Message}";
-                StatusIcon = "pack://application:,,,/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
             }
@@ -203,7 +203,7 @@ namespace VNA_Automation
             catch
             {
                 StatusMessage = $"Error during AutoScale";
-                StatusIcon = "pack://application:,,,/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
             }
@@ -217,7 +217,7 @@ namespace VNA_Automation
             {
                 // Update the status bar for missing IP address
                 StatusMessage = "Please enter a valid IP address.";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
             }
@@ -229,7 +229,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for missing model selection
                     StatusMessage = "Please select a model from the dropdown.";
-                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -256,7 +256,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for connection failure
                     StatusMessage = "Failed to connect. Check the device and try again.";
-                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                 }
             }
@@ -264,7 +264,7 @@ namespace VNA_Automation
             {
                 // Update the status bar for connection error
                 StatusMessage = $"Error connecting to VNA: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
         }
@@ -307,7 +307,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for no selection
                     StatusMessage = "No windows selected for scaling.";
-                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -327,21 +327,21 @@ namespace VNA_Automation
             {
                 // Update the status bar for range error
                 StatusMessage = $"Input out of range: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (InvalidOperationException ex)
             {
                 // Update the status bar for operation error
                 StatusMessage = $"Operation failed: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (Exception ex)
             {
                 // Update the status bar for unexpected errors
                 StatusMessage = $"Unexpected error: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
         }
@@ -361,7 +361,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for no windows selected
                     StatusMessage = "No windows selected for applying reference value.";
-                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -382,21 +382,21 @@ namespace VNA_Automation
             {
                 // Update the status bar for range error
                 StatusMessage = $"Input out of range: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (InvalidOperationException ex)
             {
                 // Update the status bar for operation error
                 StatusMessage = $"Operation failed: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (Exception ex)
             {
                 // Update the status bar for unexpected errors
                 StatusMessage = $"Unexpected error: {ex.Message}";
-                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
         }
@@ -413,7 +413,7 @@ namespace VNA_Automation
 
             // Update the status bar with an error message
             StatusMessage = "Invalid scale per division input. Please enter a valid numeric value.";
-            StatusIcon = "pack://application:,,,/error.png"; // Red cross
+            StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
             StatusMessageColor = Brushes.Red;
 
             // Return a default value or handle as needed
