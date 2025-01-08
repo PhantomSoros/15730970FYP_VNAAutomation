@@ -191,8 +191,6 @@ namespace VNA_Automation
             }
         }
 
-
-
         private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
             var selectedWindows = GetSelectedWindows();
@@ -348,13 +346,21 @@ namespace VNA_Automation
         {
             if (double.TryParse(ScalePerDiv.Text, out double scale))
             {
-                Console.WriteLine($"Parsed scale per division: {scale}");
+                StatusMessage = "Parsed scale per division successfully.";
+                StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                StatusMessageColor = Brushes.Green;
                 return scale;
             }
 
-            Console.WriteLine("Invalid scale per division input.");
-            throw new InvalidOperationException("Invalid scale per division value.");
+            // Update the status bar with an error message
+            StatusMessage = "Invalid scale per division input. Please enter a valid numeric value.";
+            StatusIcon = "pack://application:,,,/error.png"; // Red cross
+            StatusMessageColor = Brushes.Red;
+
+            // Return a default value or handle as needed
+            return double.NaN; // or throw an exception if critical
         }
+
 
         private double GetReferenceValueFromUI()
         {
