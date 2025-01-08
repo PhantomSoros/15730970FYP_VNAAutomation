@@ -193,10 +193,29 @@ namespace VNA_Automation
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
-            var selectedWindows = GetSelectedWindows();
-            var controller = new VNAController();
-            vnaController.AutoScaleSelectedWindows(selectedWindows);
+            try
+            {
+                // Get the selected windows
+                var selectedWindows = GetSelectedWindows();
+                var controller = new VNAController();
+
+                // Perform autoscale operation
+                controller.AutoScaleSelectedWindows(selectedWindows);
+
+                // Update the status bar for success
+                StatusMessage = "Autoscale operation completed successfully.";
+                StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                StatusMessageColor = Brushes.Green;
+            }
+            catch (Exception ex)
+            {
+                // Update the status bar for errors
+                StatusMessage = $"Error during Autoscale operation: {ex.Message}";
+                StatusIcon = "pack://application:,,,/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
+            }
         }
+
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
@@ -204,7 +223,10 @@ namespace VNA_Automation
 
             if (string.IsNullOrEmpty(ip))
             {
-                MessageBox.Show("Please enter a valid IP address.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for missing IP address
+                StatusMessage = "Please enter a valid IP address.";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
                 return;
             }
 
@@ -213,7 +235,10 @@ namespace VNA_Automation
                 string selectedModelString = comboBoxDevice.SelectedItem?.ToString();
                 if (string.IsNullOrEmpty(selectedModelString))
                 {
-                    MessageBox.Show("Please select a model from the dropdown.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    // Update the status bar for missing model selection
+                    StatusMessage = "Please select a model from the dropdown.";
+                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
                     return;
                 }
 
@@ -230,16 +255,25 @@ namespace VNA_Automation
 
                 if (!string.IsNullOrEmpty(deviceIDN))
                 {
-                    MessageBox.Show($"Connected to {deviceIDN}", "Connection Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    // Update the status bar for successful connection
+                    StatusMessage = $"Connected to {deviceIDN}";
+                    StatusIcon = "pack://siteoforigin:,,,/Resources/success.png"; // Green tick
+                    StatusMessageColor = Brushes.Green;
                 }
                 else
                 {
-                    MessageBox.Show("Failed to connect. Check the device and try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    // Update the status bar for connection failure
+                    StatusMessage = "Failed to connect. Check the device and try again.";
+                    StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error connecting to VNA: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // Update the status bar for connection error
+                StatusMessage = $"Error connecting to VNA: {ex.Message}";
+                StatusIcon = "pack://application:,,,/Resources/error.png"; // Red cross
+                StatusMessageColor = Brushes.Red;
             }
         }
 
