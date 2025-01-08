@@ -450,9 +450,7 @@ namespace VNA_Automation
                 return double.NaN; // You can use this to indicate an invalid value if necessary
             }
         }
-
     }
-
     public enum AnalyzerModel
     {
         ZV,
