@@ -287,7 +287,7 @@ namespace VNA_Automation
 
             try
             {
-                string selectedModelString = comboBoxDevice.SelectedItem?.ToString();
+                string selectedModelString = comboBoxDevice.SelectedItem?.ToString(); 
                 if (string.IsNullOrEmpty(selectedModelString))
                 {
                     // Update the status bar for missing model selection
