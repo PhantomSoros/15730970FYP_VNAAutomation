@@ -46,42 +46,42 @@ namespace VNA_Automation
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
-        private string _statusMessage;
+        private string statusMessage;
         public string StatusMessage
         {
-            get => _statusMessage;
+            get => statusMessage;
             set
             {
-                if (_statusMessage != value)
+                if (statusMessage != value)
                 {
-                    _statusMessage = value;
+                    statusMessage = value;
                     OnPropertyChanged(nameof(StatusMessage));
                 }
             }
         }
 
-        private string _statusIcon;
+        private string statusIcon;
 
         public string StatusIcon
         {
-            get => _statusIcon;
+            get =>statusIcon;
             set
             {
-                if (_statusIcon != value)
+                if (statusIcon != value)
                 {
-                    _statusIcon = value;
+                    statusIcon = value;
                     OnPropertyChanged(nameof(StatusIcon));
                 }
             }
         }
 
-        private Brush _statusMessageColor;
+        private Brush statusMessageColor;
         public Brush StatusMessageColor
         {
-            get => _statusMessageColor;
+            get => statusMessageColor;
             set
             {
-                _statusMessageColor = value;
+                statusMessageColor = value;
                 OnPropertyChanged(nameof(StatusMessageColor));
             }
         }
@@ -222,10 +222,12 @@ namespace VNA_Automation
 
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
-            Log.Info((sender as Button).Content.ToString() + " chosen.");
+            Log.Info((sender as Button).Content.ToString() + " Autoscale is Clicked.");
 
             try
             {
+                Log.Info((sender as Button).Content.ToString() + "Autoscale Operation Successful");
+
                 vnaController.AutoScale();
                 StatusMessage = "Autoscale operation successful.";
                 StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
@@ -234,6 +236,8 @@ namespace VNA_Automation
             }
             catch (Exception ex)
             {
+                Log.Error((sender as Button).Content.ToString() + ex.Message);
+
                 StatusMessage = $"Error during AutoScale: {ex.Message}";
                 StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
