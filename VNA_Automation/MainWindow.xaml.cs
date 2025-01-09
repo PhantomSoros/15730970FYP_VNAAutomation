@@ -247,11 +247,12 @@ namespace VNA_Automation
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e) 
         {
-
             Log.Info((sender as Button).Content.ToString() + " chosen.");
 
             try
             {
+                Log.Info((sender as Button).Content.ToString() + "Autoscale Selected Window Successful");
+
                 var selectedWindows = GetSelectedWindows();
                 var controller = new VNAController();
                 vnaController.AutoScaleSelectedWindows(selectedWindows);
@@ -262,6 +263,8 @@ namespace VNA_Automation
             }
             catch
             {
+                Log.Error((sender as Button).Content.ToString() + "Autoscale Selected Window Failed");
+
                 StatusMessage = $"Error during AutoScale";
                 StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
