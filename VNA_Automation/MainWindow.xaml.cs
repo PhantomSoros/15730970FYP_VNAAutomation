@@ -105,11 +105,13 @@ namespace VNA_Automation
             FolderName = FolderNameTextBox.Text.Trim();
             FileName = FileNameTextBox.Text.Trim() + ".jpg";
 
-            Log.Info((sender as Button).Content.ToString() + " chosen.");
+            Log.Info((sender as Button).Content.ToString() + " Save_Image Clicked.");
 
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
+                Log.Error((sender as Button).Content.ToString() + "User Did Not Fill In File Path");
+
                 MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
@@ -119,12 +121,15 @@ namespace VNA_Automation
 
             if (vnaController.session == null)
             {
+                Log.Error((sender as Button).Content.ToString() + "User Is Not Connected To VNA");
+
                 MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             // Ensure the directory and folder exist before saving the image
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
+                Log.Info((sender as Button).Content.ToString() + "Save Image Operation Successful");
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveImage(DriveName, FolderName, FileName);
             }
