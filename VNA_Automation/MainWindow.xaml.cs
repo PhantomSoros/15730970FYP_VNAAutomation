@@ -186,15 +186,37 @@ namespace VNA_Automation
 
         private void SaveBoth_Click(object sender, RoutedEventArgs e)
         {
-
+            Log.Info((sender as Button).Content.ToString() + " Save Both File Clicked.");
 
             string directory = DriveNameTextBox.Text.Trim();
             string folder = FolderNameTextBox.Text.Trim();
             string baseFileName = FileNameTextBox.Text.Trim();
 
+            //Validate the inputs
+            if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
+            {
+                Log.Error((sender as Button).Content.ToString() + " User Did Not Fill In File Path (SaveBoth_Click).");
+
+                MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            // Check is vnaController is initialized
+            if (vnaController.session == null)
+            {
+                Log.Error((sender as Button).Content.ToString() + " User Is Not Connected To VNA (SaveBoth_Click).");
+
+                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             if (vnaController != null)
             {
                 vnaController.SaveBothFile(directory, folder, baseFileName);
+            }
+            else
+            {
+                Log.Error((sender as Button).Content.ToString() + " Directory or Folder Does Not Exist, File Not Saved (SaveBoth_Click).");
+
+                MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
