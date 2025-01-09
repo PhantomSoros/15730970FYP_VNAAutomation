@@ -176,6 +176,8 @@ namespace VNA_Automation
             }
             else
             {
+                Log.Error((sender as Button).Content.ToString() + " Directory or Folder Does Not Exist, File Not Saved.");
+
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
