@@ -168,6 +168,9 @@ namespace VNA_Automation
             }
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
+                Log.Info((sender as Button).Content.ToString() + "Save SNP File Operation Successful");
+
+
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveSNP(DriveName, FolderName, FileName);
             }
