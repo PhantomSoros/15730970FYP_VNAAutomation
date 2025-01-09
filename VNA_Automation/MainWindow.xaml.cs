@@ -152,7 +152,7 @@ namespace VNA_Automation
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
             {
-                Log.Error((sender as Button).Content.ToString() + " User Did Not Fill In File Path.");
+                Log.Error((sender as Button).Content.ToString() + " User Did Not Fill In File Path (SaveS2P_Click).");
 
                 MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -161,14 +161,14 @@ namespace VNA_Automation
             // Check if vnaController is initialized
             if (vnaController.session == null)
             {
-                Log.Error((sender as Button).Content.ToString() + " User Is Not Connected To VNA.");
+                Log.Error((sender as Button).Content.ToString() + " User Is Not Connected To VNA (SaveS2P_Click).");
 
-                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error) 
                 return;
             }
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
             {
-                Log.Info((sender as Button).Content.ToString() + "Save SNP File Operation Successful");
+                Log.Info((sender as Button).Content.ToString() + "Save SNP File Operation Successful (SaveS2P_Click)");
 
 
                 // Save the image with the directory, folder, and filename as separate parameters
@@ -176,7 +176,7 @@ namespace VNA_Automation
             }
             else
             {
-                Log.Error((sender as Button).Content.ToString() + " Directory or Folder Does Not Exist, File Not Saved.");
+                Log.Error((sender as Button).Content.ToString() + " Directory or Folder Does Not Exist, File Not Saved (SaveS2P_Click).");
 
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
