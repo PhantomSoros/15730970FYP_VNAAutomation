@@ -165,7 +165,7 @@ namespace VNA_Automation
             {
                 Log.Error((sender as Button).Content.ToString() + " User Is Not Connected To VNA (SaveS2P_Click).");
 
-                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error) 
+                MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
             if (vnaController.EnsureDirectoryAndFolderExist(DriveName, FolderName))
