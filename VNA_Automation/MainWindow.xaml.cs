@@ -3,7 +3,6 @@ using System.IO;
 using System.ComponentModel;
 using System.Drawing;
 using log4net;
-using log4net.Config;
 using System.Windows.Controls;
 
 namespace VNA_Automation
