@@ -275,35 +275,37 @@ namespace VNA_Automation
         {
             try
             {
-                // Define the SCPI command to list folder in the directory
-                string command = $"MMEM:CAT? '{directory}'";
+                // Normalize inputs
+                directory = directory.TrimEnd('\\', '/');
+                folder = folder.Trim();
+
+                // Define the SCPI command
+                string command = $"MMEM:CAT? \"{directory}\"";
                 session.RawIO.Write(command);
 
-                // Read the response as bytes
-                byte[] responseBytes = session.RawIO.Read();
+                // Read the response
+                string response = session.RawIO.ReadString(); // Ensure full response is read
 
-                // Convert bytes to string using a safe encoding (UTF-8 or ISO-8859-1 as fallback)
-                string response = Encoding.UTF8.GetString(responseBytes);
+                // Debug: Inspect the raw response
+                Console.WriteLine($"Raw Response: {response}");
 
-                // Debug log: Inspect raw bytes and decoded string
-                Console.WriteLine($"Raw Bytes: {BitConverter.ToString(responseBytes)}");
-                Console.WriteLine($"Decoded Response: {response}");
-
-                // Normalize the response (split by commas or newlines)
+                // Normalize and parse the response
                 string[] folderList = response
-                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(file => file.Trim())
+                    .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(file => file.Trim('\'', '\"', ' ')) // Remove quotes and spaces
                     .ToArray();
 
-                // Compare file names case-insensitively
+                // Compare folder names
                 string selectedFolderName = Path.GetFileName(folder);
                 bool result = folderList.Contains(selectedFolderName, StringComparer.OrdinalIgnoreCase);
+
                 return result;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error ensuring directory and folder existence: {ex.Message}");
-                return false; // Return false in case of any error
+                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+                return false;
             }
         }
 
