@@ -375,7 +375,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for no selection
                     StatusMessage = "No windows selected for scaling.";
-                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -388,28 +388,28 @@ namespace VNA_Automation
 
                 // Update the status bar for success
                 StatusMessage = "Scale per division applied successfully.";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/success.png"; // Green tick
+                StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
                 StatusMessageColor = Brushes.Green;
             }
             catch (ArgumentOutOfRangeException ex)
             {
                 // Update the status bar for range error
                 StatusMessage = $"Input out of range: {ex.Message}";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (InvalidOperationException ex)
             {
                 // Update the status bar for operation error
                 StatusMessage = $"Operation failed: {ex.Message}";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
             catch (Exception ex)
             {
                 // Update the status bar for unexpected errors
                 StatusMessage = $"Unexpected error: {ex.Message}";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
         }
