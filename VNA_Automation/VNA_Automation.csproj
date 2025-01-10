@@ -53,7 +53,7 @@
   </ItemGroup>
 
   <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-    <Exec Command="copy &quot;$(ProjectDir)Resources\success.png&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;copy &quot;$(ProjectDir)Resources\error.png&quot; &quot;$(TargetDir)&quot;" />
+    <Exec Command="copy &quot;$(ProjectDir)Resources\success.png&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;copy &quot;$(ProjectDir)Resources\error.png&quot; &quot;$(TargetDir)&quot;copy &quot;$(ProjectDir)Resources\warning.png&quot; &quot;$(TargetDir)&quot;" />
   </Target>
 
 </Project>
