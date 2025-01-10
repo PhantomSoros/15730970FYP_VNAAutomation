@@ -260,7 +260,7 @@ namespace VNA_Automation
                 StatusMessageColor = Brushes.Green;
                 return;
             }
-            catch
+            catch (Exception ex)
             {
                 Log.Error((sender as Button).Content.ToString() + "Autoscale Selected Window Failed");
 
