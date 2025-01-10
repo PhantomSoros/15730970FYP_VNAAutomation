@@ -244,32 +244,94 @@ namespace VNA_Automation
             }
         }
 
-        private void Autoscale_Click2(object sender, RoutedEventArgs e) 
+        private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + " chosen.");
 
             try
             {
-                Log.Info((sender as Button).Content.ToString() + "Autoscale Selected Window Successful");
-
                 var selectedWindows = GetSelectedWindows();
+                Log.Info($"Selected Windows: {string.Join(", ", selectedWindows)}");
+
+                if (selectedWindows == null || selectedWindows.Count == 0)
+                {
+                    // No windows selected
+                    StatusMessage = "No windows selected for autoscale.";
+                    StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Yellow warning icon
+                    StatusMessageColor = Brushes.Orange;
+                    return;
+                }
+
                 var controller = new VNAController();
-                vnaController.AutoScaleSelectedWindows(selectedWindows);
-                StatusMessage = "Autoscale operation successful.";
-                StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
-                StatusMessageColor = Brushes.Green;
-                return;
+
+                // Initialize tracking lists
+                List<int> successfulWindows = new List<int>();
+                List<int> failedWindows = new List<int>();
+
+                // Iterate over the selected windows and process each
+                foreach (var window in selectedWindows)
+                {
+                    try
+                    {
+                        // Update status for the current window
+                        StatusMessage = $"Autoscaling Window {window}...";
+                        StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Yellow icon for in-progress
+                        StatusMessageColor = Brushes.Orange;
+
+                        // Perform autoscale operation for this window
+                        controller.AutoScaleSelectedWindows(new List<int> { window });
+
+                        // Add to the success list
+                        successfulWindows.Add(window);
+
+                        // Update the status to reflect cumulative success
+                        StatusMessage = $"Successfully autoscaled Windows: {string.Join(", ", successfulWindows)}.";
+                        StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                        StatusMessageColor = Brushes.Green;
+                    }
+                    catch (Exception ex)
+                    {
+                        // Log the error and add the window to the failure list
+                        Log.Error($"Autoscale failed for Window {window}: {ex.Message}");
+                        failedWindows.Add(window);
+
+                        // Update the status to reflect the failure
+                        StatusMessage = $"Error autoscaling Windows: {string.Join(", ", failedWindows)}.";
+                        StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
+                        StatusMessageColor = Brushes.Red;
+                    }
+                }
+
+                // Final summary message
+                if (failedWindows.Count == 0)
+                {
+                    StatusMessage = $"Autoscale successful for selected windows: {string.Join(", ", successfulWindows)}.";
+                    StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
+                    StatusMessageColor = Brushes.Green;
+                }
+                else if (successfulWindows.Count > 0)
+                {
+                    StatusMessage = $"Autoscale completed with some errors. Successful: {string.Join(", ", successfulWindows)}. Failed: {string.Join(", ", failedWindows)}.";
+                    StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Yellow icon for partial success
+                    StatusMessageColor = Brushes.Orange;
+                }
+                else
+                {
+                    StatusMessage = $"Autoscale failed for selected windows: {string.Join(", ", failedWindows)}.";
+                    StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
+                    StatusMessageColor = Brushes.Red;
+                }
             }
             catch (Exception ex)
             {
-                Log.Error((sender as Button).Content.ToString() + "Autoscale Selected Window Failed");
-
-                StatusMessage = $"Error during AutoScale";
+                // Handle unexpected exceptions
+                Log.Error($"Unexpected error during Autoscale operation: {ex.Message}");
+                StatusMessage = "Unexpected error during Autoscale operation.";
                 StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
-                return;
             }
         }
+
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
