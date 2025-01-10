@@ -291,7 +291,7 @@ namespace VNA_Automation
                 string selectedModelString = comboBoxDevice.SelectedItem?.ToString(); 
                 if (string.IsNullOrEmpty(selectedModelString))
                 {
-                    Log.Info((sender as Button).Content.ToString() + "User Did Not Select VNA Model From DropBox")
+                    Log.Info((sender as Button).Content.ToString() + "User Did Not Select VNA Model From DropBox");
 
                     // Update the status bar for missing model selection
                     StatusMessage = "Please select a model from the dropdown.";
