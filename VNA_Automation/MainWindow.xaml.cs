@@ -281,7 +281,7 @@ namespace VNA_Automation
             {
                 // Update the status bar for missing IP address
                 StatusMessage = "Please enter a valid IP address.";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
             }
@@ -293,7 +293,7 @@ namespace VNA_Automation
                 {
                     // Update the status bar for missing model selection
                     StatusMessage = "Please select a model from the dropdown.";
-                    StatusIcon = "pack://siteoforigin:,,,/Resources/warning.png"; // Warning sign
+                    StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Warning sign
                     StatusMessageColor = Brushes.Red;
                     return;
                 }
@@ -313,14 +313,14 @@ namespace VNA_Automation
                 {
                     // Update the status bar for successful connection
                     StatusMessage = $"Connected to {deviceIDN}";
-                    StatusIcon = "pack://siteoforigin:,,,/Resources/success.png"; // Green tick
+                    StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
                     StatusMessageColor = Brushes.Green;
                 }
                 else
                 {
                     // Update the status bar for connection failure
                     StatusMessage = "Failed to connect. Check the device and try again.";
-                    StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                    StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                     StatusMessageColor = Brushes.Red;
                 }
             }
@@ -328,7 +328,7 @@ namespace VNA_Automation
             {
                 // Update the status bar for connection error
                 StatusMessage = $"Error connecting to VNA: {ex.Message}";
-                StatusIcon = "pack://siteoforigin:,,,/Resources/error.png"; // Red cross
+                StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
             }
         }
