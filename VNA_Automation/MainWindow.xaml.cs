@@ -257,16 +257,24 @@ namespace VNA_Automation
 
         private void Autoscale_Click2(object sender, RoutedEventArgs e)
         {
-            Log.Info((sender as Button).Content.ToString() + " chosen.");
+            Log.Info((sender as Button).Content.ToString() + "Autoscale Selected Window.");
 
             try
             {
+                var selectedWindows = GetSelectedWindows();
+
+                // Update status bar to indicate selected windows
+                StatusMessage = $"Selected windows: {string.Join(", ", selectedWindows)}";
+                StatusIcon = "pack://siteoforigin:,,,/info.png"; // Info icon
+                StatusMessageColor = Brushes.Blue;
+
                 Log.Info((sender as Button).Content.ToString() + "Autoscale Selected Window Successful");
 
-                var selectedWindows = GetSelectedWindows();
                 var controller = new VNAController();
                 vnaController.AutoScaleSelectedWindows(selectedWindows);
-                StatusMessage = "Autoscale operation successful.";
+
+                // Update status bar for successful operation
+                StatusMessage = $"Autoscale operation successful for windows: {string.Join(", ", selectedWindows)}";
                 StatusIcon = "pack://siteoforigin:,,,/success.png"; // Green tick
                 StatusMessageColor = Brushes.Green;
                 return;
@@ -275,12 +283,14 @@ namespace VNA_Automation
             {
                 Log.Error((sender as Button).Content.ToString() + "Autoscale Selected Window Failed");
 
-                StatusMessage = $"Error during AutoScale";
+                // Update status bar for failed operation
+                StatusMessage = $"Error during AutoScale operation";
                 StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
             }
         }
+
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
