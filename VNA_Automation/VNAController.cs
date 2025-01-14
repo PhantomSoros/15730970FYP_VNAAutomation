@@ -220,84 +220,84 @@ namespace VNA_Automation
             }
         }
 
-        public void SaveBothFile(string directory, string folder, string baseFileName)
-        {
-            // Validate inputs
-            if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(folder) || string.IsNullOrWhiteSpace(baseFileName))
-            {
-                MessageBox.Show(
-                    "Please provide valid directory, folder, and base filename.",
-                    "Input Validation Error",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning
-                );
-                return; // Exit the method
-            }
+        //public void SaveBothFile(string directory, string folder, string baseFileName)
+        //{
+        //    // Validate inputs
+        //    if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(folder) || string.IsNullOrWhiteSpace(baseFileName))
+        //    {
+        //        MessageBox.Show(
+        //            "Please provide valid directory, folder, and base filename.",
+        //            "Input Validation Error",
+        //            MessageBoxButton.OK,
+        //            MessageBoxImage.Warning
+        //        );
+        //        return; // Exit the method
+        //    }
 
-            string imageFileName = baseFileName + ".jpg";
-            string snpFileName = baseFileName + ".s2p";
-            string imageFullPath = Path.Combine(directory, folder, imageFileName);
-            string snpFullPath = Path.Combine(directory, folder, snpFileName);
+        //    string imageFileName = baseFileName + ".jpg";
+        //    string snpFileName = baseFileName + ".s2p";
+        //    string imageFullPath = Path.Combine(directory, folder, imageFileName);
+        //    string snpFullPath = Path.Combine(directory, folder, snpFileName);
 
-            // Check for duplicate files
-            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
-            bool isSnpDuplicate = IsDuplicateFile(directory, folder, snpFileName);
+        //    // Check for duplicate files
+        //    bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
+        //    bool isSnpDuplicate = IsDuplicateFile(directory, folder, snpFileName);
 
-            if (isImageDuplicate || isSnpDuplicate)
-            {
-                // Prompt the user if either file is a duplicate
-                string duplicateMessage = "The following files already exist:\n";
-                if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
-                if (isSnpDuplicate) duplicateMessage += $"{snpFileName}\n";
-                duplicateMessage += "Do you want to overwrite them?";
+        //    if (isImageDuplicate || isSnpDuplicate)
+        //    {
+        //        // Prompt the user if either file is a duplicate
+        //        string duplicateMessage = "The following files already exist:\n";
+        //        if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
+        //        if (isSnpDuplicate) duplicateMessage += $"{snpFileName}\n";
+        //        duplicateMessage += "Do you want to overwrite them?";
 
-                MessageBoxResult result = MessageBox.Show(
-                    duplicateMessage,
-                    "Duplicate File Detected",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning
-                );
+        //        MessageBoxResult result = MessageBox.Show(
+        //            duplicateMessage,
+        //            "Duplicate File Detected",
+        //            MessageBoxButton.YesNo,
+        //            MessageBoxImage.Warning
+        //        );
 
-                if (result == MessageBoxResult.No)
-                {
-                    return; // Exit the method without proceeding to save
-                }
-            }
+        //        if (result == MessageBoxResult.No)
+        //        {
+        //            return; // Exit the method without proceeding to save
+        //        }
+        //    }
 
-            try
-            {
-                // Save the image
-                session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(10);
-                session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEV:LANG JPEG");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEV:QUALITY LOW");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(10);
-                session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(10);
-                session.RawIO.Write("INIT:CONT ON");
+        //    try
+        //    {
+        //        // Save the image
+        //        session.RawIO.Write("INIT:CONT OFF");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:DEV:LANG JPEG");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:DEV:QUALITY LOW");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:DEST 'MMEM'");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:PAGE:WIND ALL");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("HCOP:IMM");
+        //        Thread.Sleep(10);
+        //        session.RawIO.Write("INIT:CONT ON");
 
-                // Save the SNP file
-                session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{snpFullPath}', COMPlex, 1, 2");
-                Thread.Sleep(10);
+        //        // Save the SNP file
+        //        session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{snpFullPath}', COMPlex, 1, 2");
+        //        Thread.Sleep(10);
 
-                MessageBox.Show("Both image and SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
+        //        MessageBox.Show("Both image and SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        //    }
+        //}
 
         public bool EnsureDirectoryAndFolderExist(string directory, string folder)
         {
