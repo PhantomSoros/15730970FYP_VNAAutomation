@@ -4,6 +4,8 @@ using System.IO;
 using System.Text;
 using System.Windows;
 using SixLabors.ImageSharp;
+using System.Xml;
+using Ivi.Visa;
 
 namespace VNA_Automation
 {
@@ -160,7 +162,6 @@ namespace VNA_Automation
             }
         }
 
-
         public void SaveSNP(string directory, string folder, string fileName)
         {
             // Ensure directory and folder exist
@@ -218,7 +219,6 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
 
         public void SaveBothFile(string directory, string folder, string baseFileName)
         {
@@ -316,7 +316,7 @@ namespace VNA_Automation
                 session.RawIO.Write(command);
 
                 // Read the response
-                string response = session.RawIO.ReadString(); // Read the full response
+                string response = session.RawIO.ReadString(1000, out ReadStatus outcome); // Read the full response
                 Console.WriteLine($"Raw SCPI Response: {response}");
 
                 // Check if the response contains any error messages
@@ -352,9 +352,6 @@ namespace VNA_Automation
                 return false;
             }
         }
-
-
-
 
         public bool IsDuplicateFile(string directory, string folder, string fileName)
         {
