@@ -88,21 +88,39 @@ namespace VNA_Automation
             return session.RawIO.ReadString();
         }
 
-        public void SaveImage(string directory, string folder, string fileName)
+        public void SaveImage(string directory, string folder, string baseFileName)
         {
-            string fullPath = Path.Combine(directory, folder, fileName);
-
-            // Check for duplicate files before proceeding
-            bool isDuplicate = IsDuplicateFile(directory, folder, fileName);
-
-            if (isDuplicate)
+            // Validate inputs
+            if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(folder) || string.IsNullOrWhiteSpace(baseFileName))
             {
-                // Prompt the user for action
+                MessageBox.Show(
+                    "Please provide valid directory, folder, and base filename.",
+                    "Input Validation Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning
+                );
+                return; // Exit the method
+            }
+
+            string imageFileName = baseFileName;
+            string imageFullPath = Path.Combine(directory, folder, imageFileName);
+
+            // Check for duplicate files
+            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
+
+            if (isImageDuplicate)
+            {
+                // Prompt the user if either file is a duplicate
+                string duplicateMessage = "The following file already exist:\n";
+                if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
+                duplicateMessage += "Do you want to overwrite it?";
+
                 MessageBoxResult result = MessageBox.Show(
-                    $"The file '{fileName}' already exists. Do you want to overwrite it?",
+                    duplicateMessage,
                     "Duplicate File Detected",
                     MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                    MessageBoxImage.Warning
+                );
 
                 if (result == MessageBoxResult.No)
                 {
@@ -112,36 +130,48 @@ namespace VNA_Automation
 
             try
             {
+                // Save the image
                 session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEV:LANG JPEG");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEV:QUALITY LOW");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(100);
-                session.RawIO.Write($"MMEM:NAME '{fullPath}'");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
+                session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(100);
+                Thread.Sleep(10);
                 session.RawIO.Write("INIT:CONT ON");
 
-                MessageBox.Show("Image saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                MessageBox.Show("The image file is saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error saving image: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
+
         public void SaveSNP(string directory, string folder, string fileName)
         {
+            // Ensure directory and folder exist
+            bool folderExists = EnsureDirectoryAndFolderExist(directory, folder);
+
+            if (!folderExists)
+            {
+                MessageBox.Show($"The folder '{folder}' does not exist in the directory '{directory}'.", "Folder Not Found", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
             string fullPath = Path.Combine(directory, folder, fileName);
 
             // Check for duplicate files before proceeding
@@ -151,7 +181,6 @@ namespace VNA_Automation
 
             if (isDuplicate)
             {
-                // Prompt the user for action
                 MessageBoxResult result = MessageBox.Show(
                     $"The file '{fileName}' already exists. Do you want to overwrite it?",
                     "Duplicate File Detected",
@@ -175,15 +204,13 @@ namespace VNA_Automation
                 Console.WriteLine("No duplicate file found, proceeding with save.");
             }
 
-            // Proceed with saving only if the user chose 'Yes' or if no duplicate was found
             try
             {
                 Console.WriteLine($"Saving SNP file at: {fullPath}");
 
-                // Simulate saving the S2P file (Replace with actual saving logic)
                 session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}', COMPlex, 1, 2");
                 Thread.Sleep(500);
-                // Only show the success message if the image was saved successfully
+
                 MessageBox.Show("SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
@@ -191,6 +218,7 @@ namespace VNA_Automation
                 MessageBox.Show($"Error saving S2P file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         public void SaveBothFile(string directory, string folder, string baseFileName)
         {
@@ -291,6 +319,13 @@ namespace VNA_Automation
                 string response = session.RawIO.ReadString(); // Read the full response
                 Console.WriteLine($"Raw SCPI Response: {response}");
 
+                // Check if the response contains any error messages
+                if (response.Contains("ERROR"))
+                {
+                    Console.WriteLine("SCPI command returned an error.");
+                    return false;
+                }
+
                 // Normalize and parse the response
                 string[] folderList = response
                     .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
@@ -317,6 +352,8 @@ namespace VNA_Automation
                 return false;
             }
         }
+
+
 
 
         public bool IsDuplicateFile(string directory, string folder, string fileName)
