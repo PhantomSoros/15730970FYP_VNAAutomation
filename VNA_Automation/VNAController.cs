@@ -275,39 +275,49 @@ namespace VNA_Automation
         {
             try
             {
-                // Normalize inputs
-                directory = directory.TrimEnd('\\', '/');
+                // Normalize directory and folder paths
+                directory = directory.Replace("\\", "/").TrimEnd('/');
                 folder = folder.Trim();
+
+                // Debug: Log the normalized paths
+                Console.WriteLine($"Normalized Directory: {directory}");
+                Console.WriteLine($"Normalized Folder: {folder}");
 
                 // Define the SCPI command
                 string command = $"MMEM:CAT? \"{directory}\"";
                 session.RawIO.Write(command);
 
                 // Read the response
-                string response = session.RawIO.ReadString(); // Ensure full response is read
-
-                // Debug: Inspect the raw response
-                Console.WriteLine($"Raw Response: {response}");
+                string response = session.RawIO.ReadString(); // Read the full response
+                Console.WriteLine($"Raw SCPI Response: {response}");
 
                 // Normalize and parse the response
                 string[] folderList = response
                     .Split(new[] { ',', '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(file => file.Trim('\'', '\"', ' ')) // Remove quotes and spaces
+                    .Select(item => item.Trim('\'', '\"', ' ')) // Remove quotes and extra spaces
                     .ToArray();
 
-                // Compare folder names
+                // Debug: Log the parsed folder list
+                Console.WriteLine($"Parsed Folder List: {string.Join(", ", folderList)}");
+
+                // Extract the folder name and perform a case-insensitive comparison
                 string selectedFolderName = Path.GetFileName(folder);
                 bool result = folderList.Contains(selectedFolderName, StringComparer.OrdinalIgnoreCase);
+
+                // Debug: Log the comparison result
+                Console.WriteLine($"Folder Found: {result}");
 
                 return result;
             }
             catch (Exception ex)
             {
+                // Log errors for debugging
                 Console.WriteLine($"Error ensuring directory and folder existence: {ex.Message}");
                 Console.WriteLine($"Stack Trace: {ex.StackTrace}");
                 return false;
             }
         }
+
 
         public bool IsDuplicateFile(string directory, string folder, string fileName)
         {
