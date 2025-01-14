@@ -202,31 +202,56 @@ namespace VNA_Automation
             string folder = FolderNameTextBox.Text.Trim();
             string baseFileName = FileNameTextBox.Text.Trim();
 
-            //Validate the inputs
-            if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
+            // Validate the inputs
+            if (string.IsNullOrEmpty(directory) || string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(baseFileName))
             {
                 Log.Error((sender as Button).Content.ToString() + " User Did Not Fill In File Path (SaveBoth_Click).");
 
                 MessageBox.Show("Please fill in all fields (Drive, Folder, and File Name).", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            // Check is vnaController is initialized
-            if (vnaController.session == null)
+
+            // Check if vnaController is initialized
+            if (vnaController == null || vnaController.session == null)
             {
                 Log.Error((sender as Button).Content.ToString() + " User Is Not Connected To VNA (SaveBoth_Click).");
 
                 MessageBox.Show("VNA is not connected.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (vnaController != null)
+
+            // Track overall success or failure
+            bool success = true;
+            string errorMessage = string.Empty;
+
+            try
             {
-                vnaController.SaveBothFile(directory, folder, baseFileName);
+                vnaController.SaveImage(directory, folder, baseFileName);
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                errorMessage += $"Error saving image file: {ex.Message}\n";
+            }
+
+            try
+            {
+                vnaController.SaveSNP(directory, folder, baseFileName);
+            }
+            catch (Exception ex)
+            {
+                success = false;
+                errorMessage += $"Error saving SNP file: {ex.Message}\n";
+            }
+
+            // Display a single message based on success or failure
+            if (success)
+            {
+                MessageBox.Show("Both files were saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
-                Log.Error((sender as Button).Content.ToString() + " Directory or Folder Does Not Exist, File Not Saved (SaveBoth_Click).");
-
-                MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(errorMessage.Trim(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
