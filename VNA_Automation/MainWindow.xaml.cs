@@ -291,7 +291,6 @@ namespace VNA_Automation
             }
         }
 
-
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + "Device Connected");
