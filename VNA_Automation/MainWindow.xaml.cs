@@ -97,7 +97,7 @@ namespace VNA_Automation
             return windowsToScale;
         }
 
-        private void SaveImage_Click(object sender, RoutedEventArgs e)
+        private void SaveImage_Click(object sender, RoutedEventArgs e) 
         {
             // Get the values from the text boxes
             DriveName = DriveNameTextBox.Text.Trim();
