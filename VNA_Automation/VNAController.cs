@@ -251,7 +251,7 @@ namespace VNA_Automation
                 Console.WriteLine($"Saving SNP file at: {fullPath}");
 
                 session.RawIO.Write($"MMEMory:STORe:TRACe:PORTs 1, '{fullPath}', COMPlex, 1, 2");
-                Thread.Sleep(500);
+                Thread.Sleep(100);
             }
             catch (Exception ex)
             {
@@ -571,7 +571,7 @@ namespace VNA_Automation
                 Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
 
                 // Add a delay for the command to process
-                System.Threading.Thread.Sleep(500);
+                System.Threading.Thread.Sleep(50);
 
                 // Check for errors after sending the command
                 ScpiInput("SYSTem:ERRor?");
@@ -609,7 +609,7 @@ namespace VNA_Automation
                     Debug.WriteLine($"Sent autoscale command for Trace {trace} in Window {window}: {command}");
 
                     // Add a delay for the command to process
-                    System.Threading.Thread.Sleep(500);
+                    System.Threading.Thread.Sleep(50);
 
                     // Set the scale per division if mapping is provided and contains the window
                     if (scalePerDivisionMapping != null && scalePerDivisionMapping.TryGetValue(window, out double scalePerDivision))

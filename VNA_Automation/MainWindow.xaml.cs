@@ -190,7 +190,6 @@ namespace VNA_Automation
             }
         }
 
-
         private void SaveImageAndSNP_Click(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + " Save Both File Clicked.");
@@ -318,7 +317,7 @@ namespace VNA_Automation
                 Log.Error((sender as Button).Content.ToString() + "Autoscale Selected Window Failed");
 
                 // Update status bar for failed operation
-                StatusMessage = $"Error during AutoScale operation";
+                StatusMessage = $"Error during AutoScale operation.{ex.Message}";
                 StatusIcon = "pack://siteoforigin:,,,/error.png"; // Red cross
                 StatusMessageColor = Brushes.Red;
                 return;
