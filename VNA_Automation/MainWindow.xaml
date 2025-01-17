@@ -144,10 +144,10 @@
                         <CheckBox Name="AutoscaleWindow4" Content="Window 4" Grid.Row="1" Grid.Column="0" Margin="5,30,5,17" />
 
                         <!-- Button for Autoscale Selected -->
-                        <Button Name="AutoscaleButton" Content="Autoscale" Width="80" Height="30" Margin="5" Click="Autoscale_Click2" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
+                        <Button Name="AutoscaleButton" Content="Autoscale" Width="80" Height="30" Margin="5" Click="AutoscaleSelectedWindow_Click" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
 
                         <!-- Button for Autoscale All -->
-                        <Button x:Name="AutoScale" Content="Autoscale(All)" Width="80" Height="30" Margin="5" Click="AutoScale_Click" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
+                        <Button x:Name="AutoScale" Content="Autoscale(All)" Width="80" Height="30" Margin="5" Click="AutoScaleAll_Click" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
                     </Grid>
                 </GroupBox>
 
