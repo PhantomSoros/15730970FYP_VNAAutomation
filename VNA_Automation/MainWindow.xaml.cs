@@ -291,6 +291,18 @@ namespace VNA_Automation
             {
                 var selectedWindows = GetSelectedWindows();
 
+                if (selectedWindows == null || !selectedWindows.Any())
+                {
+                    // Prompt user if no windows are selected
+                    MessageBox.Show("No windows are selected for autoscale.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                    // Update status bar for no selection
+                    StatusMessage = "No windows selected for autoscale.";
+                    StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Warning icon
+                    StatusMessageColor = Brushes.Orange;
+                    return;
+                }
+
                 // Update status bar to indicate selected windows
                 StatusMessage = $"Selected windows: {string.Join(", ", selectedWindows)}";
                 StatusIcon = "pack://siteoforigin:,,,/info.png"; // Info icon
@@ -318,6 +330,7 @@ namespace VNA_Automation
                 return;
             }
         }
+
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
@@ -518,6 +531,7 @@ namespace VNA_Automation
                 StatusMessageColor = Brushes.Red;
             }
         }
+
 
         private double GetScalePerDivisionFromUI()
         {
