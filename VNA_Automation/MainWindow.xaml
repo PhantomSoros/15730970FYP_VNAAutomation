@@ -5,9 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
-        Title="VNA_Automation" Height="300" Width="800" Icon ="C:\Users\henry\source\repos\VNA_Automation\VNA_Automation\VNA_Automation\Resources\logo.ico">
-	    
-    <Grid>
+        Title="VNA_Automation" Height="500" Width="900">
+
+    <Grid Margin="0,0,0,90">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -18,34 +18,85 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Device Selection" Margin="0,0,0,10" HorizontalAlignment="Left" Width="770">
+        <GroupBox Grid.Row="0" Grid.ColumnSpan="2" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="770" BorderBrush="DarkGray">
             <Grid>
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="Auto" />
-					<ColumnDefinition Width="*" />
-				</Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
                 <Label Grid.Column="0" Content="Device:" Margin="10,0,10,0" />
                 <ComboBox x:Name="comboBoxDevice" Grid.Column="1" Margin="10,0,10,0" />
             </Grid>
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Grid.Column="0" Header="IP Address" Margin="0,10,10,0">
-            <TextBox x:Name ="IpAddressTextBox" Text="Enter IP Address" Margin="10,0,10,0" Height="31" />
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="IP Address" Margin="0,10,200,0" BorderBrush="DarkGray">
+            <TextBox x:Name ="IpAddressTextBox" Text="169.254.205.78" Margin="10,0,10,0" Height="31" />
         </GroupBox>
 
-        <GroupBox Grid.Row="1" Grid.Column="1" Header="File Name" Margin="0,10,10,0">
-            <TextBox Text="Enter File Name" Margin="10,0,10,0" Height="27" />
-        </GroupBox>
+        <!--<GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="FolderName" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
+                -->
+        <!--<Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>-->
+        <!--
+            </Grid>
+        </GroupBox>-->
 
-        <Grid Grid.Row="2" Grid.ColumnSpan="2">
+        <GroupBox Grid.Row="1" Header="Enter File Name" Margin="428,7,222,3" BorderBrush="DarkGray" Grid.ColumnSpan="2">
+            <TextBox Name="FileNameTextBox" Margin="10,0,10,0" Height="27" />
+        </GroupBox>
+        
+        <!--<GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
+            <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
+        </GroupBox>-->
+
+        <!--<GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
+            <StackPanel>
+
+                <TextBlock Text="Start Freq" FontSize="10"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Name="StartFreq" Margin="10,0,0,0" Height="20" Width="80" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                    <ComboBox Name="StartFreqUnit" Margin="5,0,0,0" Height="20"  Width="60"/>
+                </StackPanel>
+
+                <TextBlock Text="End Freq" FontSize="10"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox Name="EndFreq" Margin="10,2,10,0" Height="20" VerticalAlignment="Top" Width="80" HorizontalAlignment="Left"/>
+                    <ComboBox Name="EndFreqUnit" Margin="-5,0,0,0" Height="20" Width="60"/>
+                </StackPanel>
+
+                <TextBlock Text="Num'O Point" FontSize="10"/>
+                <StackPanel Orientation="Horizontal" Height="58">
+                    <TextBox Name="Num_Of_Point" Margin="10,2,0,0" Height="20" Width="80" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+                    <Button Name="Set_Button" Content="Apply" Margin="5,2,0,0" Height="20" Width="60" VerticalAlignment="Top" HorizontalAlignment="Left" Click="Apply_Click"/>
+                </StackPanel>
+
+            </StackPanel>
+        </GroupBox>-->
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" Margin="0,141,0,-141">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Button x:Name="SaveImage" Grid.Column="0" Content="Save Image" Margin="10,69,10,24" Padding="10" Click="SaveImage_Click"/>
             <Button x:Name="SaveS2P" Grid.Column="1" Content="Save S2P" Margin="10,69,10,24" Padding="10" Click="SaveS2P_Click"/>
-            <Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/>
-            <Button x:Name="Connect" Content="Connect" Margin="10,17,10,75" Grid.Column="1" Click="Connect_Click"/>
+            <!--<Button x:Name="AutoScale" Content="Auto Scale" Margin="10,17,10,75" Click="AutoScale_Click"/>-->
+            <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="10,17,10,75" Grid.Column="1" Click="Connect_Click"/>
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
+            <TextBox Name="DriveNameTextBox" Height="30"  Text="Enter VNA Drive Location" Margin="27,22,268,84" Grid.Row="2" />
+        </Grid>
+
+        <Grid Grid.ColumnSpan="2" Margin="238,46,212,77" Grid.RowSpan="3">
+            <TextBox Name="FolderNameTextBox" Height="30" Text="Enter VNA Folder" Margin="27,57,268,49" Grid.Row="2" />
         </Grid>
     </Grid>
 </Window>
+
+

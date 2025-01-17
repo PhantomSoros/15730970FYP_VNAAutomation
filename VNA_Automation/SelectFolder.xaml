@@ -1,0 +1,13 @@
+﻿<Window x:Class="VNA_Automation.SelectFolderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Select Folder" Height="300" Width="400">
+    <Grid>
+        <TreeView Name="FolderTreeView" SelectedItemChanged="FolderTreeView_SelectedItemChanged">
+            <TreeViewItem Header="Computer" Name="ComputerNode" Expanded="ComputerNode_Expanded">
+                <!-- Drives will be populated here -->
+            </TreeViewItem>
+        </TreeView>
+        <Button Content="OK" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="OkButton_Click"/>
+    </Grid>
+</Window>
