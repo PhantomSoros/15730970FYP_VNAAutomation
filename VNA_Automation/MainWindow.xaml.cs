@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Drawing;
 using log4net;
 using System.Windows.Controls;
+using NationalInstruments.Visa;
 
 namespace VNA_Automation
 {
@@ -97,7 +98,7 @@ namespace VNA_Automation
             return windowsToScale;
         }
 
-        private void SaveImage_Click(object sender, RoutedEventArgs e) 
+        private void SaveImage_Click(object sender, RoutedEventArgs e)
         {
             // Get the values from the text boxes
             DriveName = DriveNameTextBox.Text.Trim();
@@ -105,17 +106,6 @@ namespace VNA_Automation
             FileName = FileNameTextBox.Text.Trim() + ".jpg";
 
             Log.Info((sender as Button).Content.ToString() + " Save_Image Clicked.");
-
-
-            if (string.IsNullOrEmpty(DriveName))
-                return;
-
-            if (string.IsNullOrEmpty(FolderName))
-                return;
-
-            if (string.IsNullOrEmpty(FileName))
-                return;
-
 
             // Validate the inputs
             if (string.IsNullOrEmpty(DriveName) || string.IsNullOrEmpty(FolderName) || string.IsNullOrEmpty(FileName))
@@ -142,6 +132,9 @@ namespace VNA_Automation
                 Log.Info((sender as Button).Content.ToString() + "Save Image Operation Successful (SaveImage_Click)");
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveImage(DriveName, FolderName, FileName);
+
+                // Notify the user of successful save
+                MessageBox.Show("The image file is saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -185,6 +178,9 @@ namespace VNA_Automation
 
                 // Save the image with the directory, folder, and filename as separate parameters
                 vnaController.SaveSNP(DriveName, FolderName, FileName);
+
+                // Notify the user of successful save
+                MessageBox.Show("SNP file saved successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
@@ -193,6 +189,7 @@ namespace VNA_Automation
                 MessageBox.Show("The directory or folder does not exist. File not saved.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         private void SaveImageAndSNP_Click(object sender, RoutedEventArgs e)
         {
@@ -258,7 +255,7 @@ namespace VNA_Automation
             }
         }
 
-        private void AutoScale_Click(object sender, RoutedEventArgs e)
+        private void AutoScaleAll_Click(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + " Autoscale is Clicked.");
 
@@ -283,7 +280,7 @@ namespace VNA_Automation
             }
         }
 
-        private void Autoscale_Click2(object sender, RoutedEventArgs e)
+        private void AutoscaleSelectedWindow_Click(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + "Autoscale Selected Window.");
 
@@ -293,9 +290,6 @@ namespace VNA_Automation
 
                 if (selectedWindows == null || !selectedWindows.Any())
                 {
-                    // Prompt user if no windows are selected
-                    MessageBox.Show("No windows are selected for autoscale.", "No Selection", MessageBoxButton.OK, MessageBoxImage.Warning);
-
                     // Update status bar for no selection
                     StatusMessage = "No windows selected for autoscale.";
                     StatusIcon = "pack://siteoforigin:,,,/warning.png"; // Warning icon
@@ -330,7 +324,6 @@ namespace VNA_Automation
                 return;
             }
         }
-
 
         private void Connect_Click(object sender, RoutedEventArgs e)
         {
@@ -531,7 +524,6 @@ namespace VNA_Automation
                 StatusMessageColor = Brushes.Red;
             }
         }
-
 
         private double GetScalePerDivisionFromUI()
         {
