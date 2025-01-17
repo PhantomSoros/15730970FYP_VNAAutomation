@@ -97,10 +97,13 @@ namespace VNA_Automation
                 {
                     string response = Query("*STB?");
 
+                    // Convert response to bytes using ASCII encoding
+                    byte[] bytes = Encoding.ASCII.GetBytes(response);
+
                     int statusByte = int.Parse(response.Trim());
                     Console.WriteLine($"Status Byte: {statusByte}");
 
-                    totalBytesRead += response.Length;
+                    totalBytesRead += bytes.Length;
 
                     if (totalBytesRead >= byteLimit)
                     {
