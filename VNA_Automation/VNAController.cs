@@ -81,6 +81,47 @@ namespace VNA_Automation
             }
         }
 
+        public void MonitorVNAStatus()
+        {
+            if (session == null)
+            {
+                throw new InvalidOperationException("No active session. Please establish a connection first.");
+            }
+
+            const long byteLimit = 1_000_000_000; // 1 billion bytes
+            long totalBytesRead = 0;
+
+            try
+            {
+                while (true)
+                {
+                    string response = Query("*STB?");
+
+                    int statusByte = int.Parse(response.Trim());
+                    Console.WriteLine($"Status Byte: {statusByte}");
+
+                    totalBytesRead += response.Length;
+
+                    if (totalBytesRead >= byteLimit)
+                    {
+                        // Show MessageBox with OK button in Windows Forms style
+                        MessageBox.Show("Byte Limit Has Reached 1 Billion. Please Clear Your Drive.", "Byte Limit Reached", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+                        // Reset the counter after acknowledging the message box
+                        totalBytesRead = 0;
+                    }
+
+                    // Add a delay to avoid overloading the system
+                    System.Threading.Thread.Sleep(500);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error while monitoring VNA Status: {ex.Message}");
+                throw new Exception($"Monitoring Failed: {ex.Message}");
+            }
+        }
+
         public string Query(string command)
         {
             if (session == null)
