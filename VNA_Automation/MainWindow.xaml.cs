@@ -194,7 +194,7 @@ namespace VNA_Automation
             }
         }
 
-        private void SaveBoth_Click(object sender, RoutedEventArgs e)
+        private void SaveImageAndSNP_Click(object sender, RoutedEventArgs e)
         {
             Log.Info((sender as Button).Content.ToString() + " Save Both File Clicked.");
 
@@ -257,7 +257,6 @@ namespace VNA_Automation
                 MessageBox.Show(errorMessage.Trim(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
 
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
@@ -408,7 +407,7 @@ namespace VNA_Automation
         //    }
         //}
 
-        private void Apply_Click1(object sender, RoutedEventArgs e)
+        private void ScalePerDivApply_Click(object sender, RoutedEventArgs e)
         {
             try
             {
@@ -463,7 +462,7 @@ namespace VNA_Automation
             }
         }
 
-        private void Apply_Click2(object sender, RoutedEventArgs e)
+        private void RefValueApply_Click(object sender, RoutedEventArgs e)
         {
             try
             {
