@@ -226,7 +226,8 @@ namespace VNA_Automation
 
             try
             {
-                vnaController.SaveImage(directory, folder, baseFileName);
+                string imageFileName = Path.ChangeExtension(baseFileName, ".jpg");
+                vnaController.SaveImage(directory, folder, imageFileName);
             }
             catch (Exception ex)
             {
@@ -236,7 +237,9 @@ namespace VNA_Automation
 
             try
             {
-                vnaController.SaveSNP(directory, folder, baseFileName);
+                // Derive the SNP filename (e.g., baseFileName.s2p)
+                string snpFileName = Path.ChangeExtension(baseFileName, ".s2p");
+                vnaController.SaveSNP(directory, folder, snpFileName);
             }
             catch (Exception ex)
             {
@@ -254,6 +257,7 @@ namespace VNA_Automation
                 MessageBox.Show(errorMessage.Trim(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         private void AutoScale_Click(object sender, RoutedEventArgs e)
         {
