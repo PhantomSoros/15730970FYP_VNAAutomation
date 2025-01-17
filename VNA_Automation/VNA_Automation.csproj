@@ -7,37 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Resources\logo.ico</ApplicationIcon>
+	<Deterministic>true</Deterministic>
   </PropertyGroup>
-
-  <ItemGroup>
-    <COMReference Include="InteropExtensionLib">
-      <WrapperTool>tlbimp</WrapperTool>
-      <VersionMinor>0</VersionMinor>
-      <VersionMajor>1</VersionMajor>
-      <Guid>c3d19104-7a67-4eb0-b459-d5b2e734d430</Guid>
-      <Lcid>0</Lcid>
-      <Isolated>false</Isolated>
-      <EmbedInteropTypes>true</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="VisaComLib">
-      <WrapperTool>tlbimp</WrapperTool>
-      <VersionMinor>14</VersionMinor>
-      <VersionMajor>5</VersionMajor>
-      <Guid>db8cbf00-d6d3-11d4-aa51-00a024ee30bd</Guid>
-      <Lcid>0</Lcid>
-      <Isolated>false</Isolated>
-      <EmbedInteropTypes>true</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="RsVisaCOMLib">
-      <WrapperTool>tlbimp</WrapperTool>
-      <VersionMinor>0</VersionMinor>
-      <VersionMajor>3</VersionMajor>
-      <Guid>40629db3-ffec-4db5-a6e5-3ea50b62378a</Guid>
-      <Lcid>0</Lcid>
-      <Isolated>false</Isolated>
-      <EmbedInteropTypes>true</EmbedInteropTypes>
-    </COMReference>
-  </ItemGroup>
 
   <ItemGroup>
     <Content Include="Resources\logo.ico" />
@@ -45,6 +16,14 @@
 
   <ItemGroup>
     <PackageReference Include="Ldx.Ni.Visa" Version="1.1.1" />
+    <PackageReference Include="log4net" Version="3.0.3" />
+    <PackageReference Include="Shorthand.ImageSharp.WebP" Version="2.2.1" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.6" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
   </ItemGroup>
+
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+	  <Exec Command="copy &quot;$(ProjectDir)Resources\success.png&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;copy &quot;$(ProjectDir)Resources\error.png&quot; &quot;$(TargetDir)&quot;&#xD;&#xA;copy &quot;$(ProjectDir)Resources\warning.png&quot; &quot;$(TargetDir)&quot;" />
+  </Target>
 
 </Project>

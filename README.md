@@ -91,3 +91,8 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+## National Instrument VISA (NI-VISA) Installation Guide
+Refer to the link given https://www.ni.com/en/support/downloads/drivers/download.ni-visa.html#548367 
+Choose the correct supported OS. For the version just leave it as default. Then you will need to register an account to download the VISA.
+After downloading the VISA, open the ni-visa_24.8_online.exe file. Agree to all the license agreement and leave all other settigns as default. Then wait for the installation process to complete.
