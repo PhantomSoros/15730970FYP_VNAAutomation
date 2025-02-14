@@ -18,10 +18,6 @@ build:
  script:
  - dotnet restore
  - dotnet build --configuration=Release
- after_script:
- - cd VNA_Automation/bin/Release/$TARGETFRAMEWORK
- - Remove-Item * -Include *.pdb,*.xml,*.json
- - Get-ChildItem -Directory | Remove-Item -force -recurse
  tags:
  - saas-windows-medium-amd64
  artifacts:
