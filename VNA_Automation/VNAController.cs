@@ -21,7 +21,6 @@ namespace VNA_Automation
 
         public VNAController()
         {
-            resourceManager = new ResourceManager();
             resourceAddress = string.Empty;
         }
 
@@ -32,6 +31,9 @@ namespace VNA_Automation
 
             try
             {
+                if (resourceManager == null)
+                    resourceManager = new ResourceManager();
+
                 resourceAddress = $"TCPIP0::{ip}::inst0::INSTR";
 
                 // Close existing session if active
