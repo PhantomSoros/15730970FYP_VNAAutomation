@@ -194,7 +194,7 @@ namespace VNA_Automation
                 session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
                 Thread.Sleep(10);
                 session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(10);
+                Thread.Sleep(20);
                 session.RawIO.Write("HCOP:IMM");
                 Thread.Sleep(10);
                 session.RawIO.Write("INIT:CONT ON");
