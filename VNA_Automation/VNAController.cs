@@ -630,5 +630,58 @@ namespace VNA_Automation
                 }
             }
         }
+
+        public void ToggleDisplay(bool enable)
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
+
+            try
+            {
+                // For ZVA series (SYST:DISP:UPD command)
+                string command = enable ? "SYST:DISP:UPD 1" : "SYST:DISP:UPD 0";
+                session.RawIO.Write(command);
+                Debug.WriteLine($"Display {(enable ? "enabled" : "disabled")}");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error toggling display: {ex.Message}");
+            }
+        }
+
+        public void SetLocalDisplay()
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
+
+            try
+            {
+                // Go to local control (front panel control)
+                session.RawIO.Write("SYST:LOC");
+                Debug.WriteLine("Instrument set to local control");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error setting local display: {ex.Message}");
+            }
+        }
+
+        public bool IsDisplayEnabled()
+        {
+            if (session == null)
+                throw new InvalidOperationException("Session is not established.");
+
+            try
+            {
+                session.RawIO.Write("SYST:DISP:UPD?");
+                string response = session.RawIO.ReadString().Trim();
+                return response == "1";
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error checking display state: {ex.Message}");
+                return false;
+            }
+        }
     }
 }

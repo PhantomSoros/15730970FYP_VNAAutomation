@@ -40,7 +40,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- TextBox for IP Address -->
-                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Center" Grid.Column="0" />
+                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Center" Grid.Column="0" TextChanged="IpAddressTextBox_TextChanged" />
 
                 <!-- Button to Connect -->
                 <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Center" Grid.Column="1" />
@@ -59,6 +59,21 @@
         <!--
             </Grid>
         </GroupBox>-->
+
+        <GroupBox Grid.Row="1" Grid.Column="0" Header="Display Control" Margin="10,75,190,0" BorderBrush="DarkGray" Height="134" VerticalAlignment="Top">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="ToggleDisplayBtn" 
+                        Content="Display On/Off" 
+                        Width="120" 
+                        Margin="5" 
+                        Click="ToggleDisplay_Click"/>
+                <Button x:Name="LocalControlBtn" 
+                        Content="Local Control" 
+                        Width="120" 
+                        Margin="5" 
+                        Click="LocalControl_Click"/>
+            </StackPanel>
+        </GroupBox>
 
         <GroupBox Grid.Row="1" Header="Enter File Details" Margin="205,8,0,54" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left">
             <StackPanel>
@@ -102,7 +117,7 @@
         </GroupBox>-->
 
         <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1" Grid.ColumnSpan="3">
-            <Grid>
+            <Grid Height="187">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <!-- For Autoscale Trace Selection -->
@@ -222,6 +237,8 @@
             <Button x:Name="SaveS2P" Content="Save SNP" Padding="10" Click="SaveS2P_Click" Grid.Column="1" Margin="10" Width="200"/>
             <Button x:Name="SaveBoth" Content="Save Image and SNP" Padding="10" Click="SaveImageAndSNP_Click" Grid.Column="2" Margin="10" Width="200"/>
         </Grid>
+        
+        
     </Grid>
 </Window>
 

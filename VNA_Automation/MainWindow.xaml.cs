@@ -574,6 +574,39 @@ namespace VNA_Automation
                 return double.NaN; // You can use this to indicate an invalid value if necessary
             }
         }
+
+        private void ToggleDisplay_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                bool currentState = vnaController.IsDisplayEnabled();
+                vnaController.ToggleDisplay(!currentState);
+                ToggleDisplayBtn.Content = currentState ? "Display On" : "Display Off";
+                StatusMessage = $"Display {(currentState ? "disabled" : "enabled")}";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error toggling display: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void LocalControl_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                vnaController.SetLocalDisplay();
+                StatusMessage = "Switched to local control";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error setting local control: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void IpAddressTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
     }
     public enum AnalyzerModel
     {
