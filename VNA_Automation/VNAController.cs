@@ -570,23 +570,6 @@ namespace VNA_Automation
             }
         }
 
-        public void SetLocalDisplay()
-        {
-            if (session == null)
-                throw new InvalidOperationException("Session is not established.");
-
-            try
-            {
-                // Go to local control (front panel control)
-                session.RawIO.Write("SYST:LOC");
-                Debug.WriteLine("Instrument set to local control");
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Error setting local display: {ex.Message}");
-            }
-        }
-
         public bool IsDisplayEnabled()
         {
             if (session == null)

@@ -590,19 +590,6 @@ namespace VNA_Automation
             }
         }
 
-        private void LocalControl_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                vnaController.SetLocalDisplay();
-                StatusMessage = "Switched to local control";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error setting local control: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
-
         private void IpAddressTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
 

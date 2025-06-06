@@ -67,11 +67,6 @@
                         Width="120" 
                         Margin="5" 
                         Click="ToggleDisplay_Click"/>
-                <Button x:Name="LocalControlBtn" 
-                        Content="Local Control" 
-                        Width="120" 
-                        Margin="5" 
-                        Click="LocalControl_Click"/>
             </StackPanel>
         </GroupBox>
 
