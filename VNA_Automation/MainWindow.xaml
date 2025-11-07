@@ -3,238 +3,339 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
         xmlns:local="clr-namespace:VNA_Automation"
         mc:Ignorable="d"
         Title="VNA_Automation Ver 0.2" Height="408" Width="825">
 
     <Grid Margin="0,0,-11,1">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="263.12" />
-            <RowDefinition Height="94.72"/>
-            <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="179*" />
-            <ColumnDefinition Width="16*"/>
-            <ColumnDefinition Width="27*"/>
-        </Grid.ColumnDefinitions>
+        <TabControl Margin="0,0,10,0">
+            <!-- SETTINGS TAB -->
+            <TabItem Header="Settings">
+                <Grid Margin="0,0,-11,1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="263.12" />
+                        <RowDefinition Height="94.72"/>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="72.9" />
+                        <ColumnDefinition Width="9.6"/>
+                        <ColumnDefinition Width="9.6"/>
+                        <ColumnDefinition Width="299.267"/>
+                        <ColumnDefinition Width="179*" />
+                        <ColumnDefinition Width="16*"/>
+                        <ColumnDefinition Width="27*"/>
+                    </Grid.ColumnDefinitions>
 
-        <GroupBox Grid.Row="0" Grid.ColumnSpan="4" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="797" BorderBrush="DarkGray">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <Label Grid.Column="0" Content="Device:" Margin="10,0,10,0" />
-                <ComboBox x:Name="comboBoxDevice" Grid.Column="1" Margin="10,0,10,0" />
-            </Grid>
-        </GroupBox>
+                    <!-- Original UI begins -->
 
-        <GroupBox Grid.Row="1" Grid.Column="0" Header="IP Address" Margin="10,8,190,0" BorderBrush="DarkGray" Height="60" VerticalAlignment="Top">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Row="0" Grid.ColumnSpan="7" Header="Device Selection" Margin="3,0,0,10" HorizontalAlignment="Left" Width="797" BorderBrush="DarkGray">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Content="Device:" Margin="10,0,10,0" />
+                            <ComboBox x:Name="comboBoxDevice" Grid.Column="1" Margin="10,0,10,0" />
+                        </Grid>
+                    </GroupBox>
 
-                <!-- TextBox for IP Address -->
-                <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Center" Grid.Column="0" TextChanged="IpAddressTextBox_TextChanged" />
+                    <GroupBox Grid.Row="1" Grid.Column="0" Header="IP Address" Margin="10,8,190,0" BorderBrush="DarkGray" Height="60" VerticalAlignment="Top" Grid.ColumnSpan="4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="IpAddressTextBox" Text="169.254.226.163" Margin="10,0,10,0" Height="30" VerticalAlignment="Center" Grid.Column="0" TextChanged="IpAddressTextBox_TextChanged" />
+                            <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Center" Grid.Column="1" />
+                        </Grid>
+                    </GroupBox>
 
-                <!-- Button to Connect -->
-                <Button x:Name="Connect" Content="Connect" Foreground="Green" Margin="1,0,19,0" Click="Connect_Click" Height="30" VerticalAlignment="Center" Grid.Column="1" />
-            </Grid>
-        </GroupBox>
-
-        <!--<GroupBox Grid.Row="1" Grid.Column="0" Header="Enter Folder Name" Margin="258,10,392,131" Grid.ColumnSpan="2" Grid.RowSpan="2" BorderBrush="DarkGray">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBox x:Name="FolderName" Margin="10,0,15,0" Height="31" Grid.Column="0"/>
-                -->
-        <!--<Button x:Name="CreateFolder" Content="Create" Margin="185,0,0,0" Click="CreateFolder_Click" Grid.ColumnSpan="2"/>-->
-        <!--
-            </Grid>
-        </GroupBox>-->
-
-        <GroupBox Grid.Row="1" Grid.Column="0" Header="Display Control" Margin="10,75,190,0" BorderBrush="DarkGray" Height="134" VerticalAlignment="Top">
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Button x:Name="ToggleDisplayBtn" 
-                        Content="Display On/Off" 
-                        Width="120" 
-                        Margin="5" 
-                        Click="ToggleDisplay_Click"/>
-            </StackPanel>
-        </GroupBox>
-
-        <GroupBox Grid.Row="1" Header="Enter File Details" Margin="205,8,0,54" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left">
-            <StackPanel>
-                <TextBlock Text="Drive Name"/>
-                <TextBox Name="DriveNameTextBox" Height="30" Margin="10,10,10,5" />
-
-                <TextBlock Text="Folder Name"/>
-                <TextBox Name="FolderNameTextBox" Height="30" Margin="10,5,10,5" />
-
-                <TextBlock Text="File Name"/>
-                <TextBox Name="FileNameTextBox" Height="30" Margin="10,5,10,10" />
-            </StackPanel>
-        </GroupBox>
-
-        <!--<GroupBox  Grid.Row="1" Grid.Column="1" Header="Folder Selection" Margin="327,8,0,2" Width="Auto" HorizontalAlignment="Left" BorderBrush="DarkGray">
-            <Button x:Name="Select_Folder" Content="S.Folder" Width="60" Click="SelectFolder_Click"/>
-        </GroupBox>-->
-
-        <!--<GroupBox Grid.Row="2" Grid.Column="0" Header="Frequency Range" Margin="10,0,0,0" Height="130" Width="180"  VerticalAlignment="Center" HorizontalAlignment="Left" BorderBrush="DarkGray">
-            <StackPanel>
-
-                <TextBlock Text="Start Freq" FontSize="10"/>
-                <StackPanel Orientation="Horizontal">
-                    <TextBox Name="StartFreq" Margin="10,0,0,0" Height="20" Width="80" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-                    <ComboBox Name="StartFreqUnit" Margin="5,0,0,0" Height="20"  Width="60"/>
-                </StackPanel>
-
-                <TextBlock Text="End Freq" FontSize="10"/>
-                <StackPanel Orientation="Horizontal">
-                    <TextBox Name="EndFreq" Margin="10,2,10,0" Height="20" VerticalAlignment="Top" Width="80" HorizontalAlignment="Left"/>
-                    <ComboBox Name="EndFreqUnit" Margin="-5,0,0,0" Height="20" Width="60"/>
-                </StackPanel>
-
-                <TextBlock Text="Num'O Point" FontSize="10"/>
-                <StackPanel Orientation="Horizontal" Height="58">
-                    <TextBox Name="Num_Of_Point" Margin="10,2,0,0" Height="20" Width="80" VerticalAlignment="Top" HorizontalAlignment="Left"/>
-                    <Button Name="Set_Button" Content="Apply" Margin="5,2,0,0" Height="20" Width="60" VerticalAlignment="Top" HorizontalAlignment="Left" Click="Apply_Click"/>
-                </StackPanel>
-
-            </StackPanel>
-        </GroupBox>-->
-
-        <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="1" Grid.ColumnSpan="3">
-            <Grid Height="187">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <!-- For Autoscale Trace Selection -->
-                    <ColumnDefinition Width="Auto" />
-                    <!-- For Scale/Division and Reference Value -->
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" MinHeight="154" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
-
-                <!-- Autoscale Trace Selection -->
-                <GroupBox Header="Autoscale Trace Selection" Grid.Row="0" Grid.Column="0" Margin="10,10,196,0" BorderBrush="DarkGray">
-                    <Grid Height="98">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <!-- For Checkboxes -->
-                            <ColumnDefinition Width="Auto" />
-                            <!-- For Buttons -->
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Checkbox for Window 1 -->
-                        <CheckBox Name="AutoscaleWindow1" Content="Window 1" Grid.Row="0" Grid.Column="0" Margin="5" />
-
-                        <!-- Checkbox for Window 2 -->
-                        <CheckBox Name="AutoscaleWindow2" Content="Window 2" Grid.Column="0" Margin="5,26,5,24" Grid.RowSpan="2" />
-
-                        <!-- Checkbox for Window 3 -->
-                        <CheckBox Name="AutoscaleWindow3" Content="Window 3" Grid.Row="1" Grid.Column="0" Margin="5,8,5,30" />
-
-                        <!-- Checkbox for Window 4 -->
-                        <CheckBox Name="AutoscaleWindow4" Content="Window 4" Grid.Row="1" Grid.Column="0" Margin="5,30,5,17" />
-
-                        <!-- Button for Autoscale Selected -->
-                        <Button Name="AutoscaleButton" Content="Autoscale" Width="80" Height="30" Margin="5" Click="AutoscaleSelectedWindow_Click" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
-
-                        <!-- Button for Autoscale All -->
-                        <Button x:Name="AutoScale" Content="Autoscale(All)" Width="80" Height="30" Margin="5" Click="AutoScaleAll_Click" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
-                    </Grid>
-                </GroupBox>
-
-                <!-- Scale/Division -->
-                <GroupBox Header="Scale/Division" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,10,0,0" Grid.Row="0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <!-- TextBox for Scale/Division -->
-                            <TextBox Name="ScalePerDiv" Height="30" Width="90" Margin="10,0,10,0" VerticalAlignment="Center" />
-                            <!-- Button to Apply -->
-                            <Button Name="Apply1" Content="Apply" Height="30" Width="60" VerticalAlignment="Center" Click="ScalePerDivApply_Click" />
+                    <GroupBox Grid.Row="1" Grid.Column="0" Header="Display Control" Margin="10,75,190,0" BorderBrush="DarkGray" Height="134" VerticalAlignment="Top" Grid.ColumnSpan="4">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Button x:Name="ToggleDisplayBtn" Content="Display On/Off" Width="120" Margin="5" Click="ToggleDisplay_Click"/>
                         </StackPanel>
-                    </Grid>
-                </GroupBox>
+                    </GroupBox>
 
-
-
-                <!-- Reference Value -->
-                <GroupBox Header="Reference Value" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,81,0,0">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <!-- TextBox for Reference Value -->
-                            <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,10,0" VerticalAlignment="Center" />
-                            <!-- Button to Apply -->
-                            <Button Name="Apply2" Content="Apply" Height="30" Width="60" VerticalAlignment="Center"  Click="RefValueApply_Click"/>
+                    <GroupBox Grid.Row="1" Header="Enter File Details" Margin="112,8,0,54" BorderBrush="DarkGray" Width="180" HorizontalAlignment="Left" Grid.Column="3">
+                        <StackPanel>
+                            <TextBlock Text="Drive Name"/>
+                            <TextBox Name="DriveNameTextBox" Height="30" Margin="10,10,10,5" />
+                            <TextBlock Text="Folder Name"/>
+                            <TextBox Name="FolderNameTextBox" Height="30" Margin="10,5,10,5" />
+                            <TextBlock Text="File Name"/>
+                            <TextBox Name="FileNameTextBox" Height="30" Margin="10,5,10,10" />
                         </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="1" Header="Settings" Margin="15,7,0,0" Height="197" Width="400" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Grid.Column="4" Grid.ColumnSpan="3">
+                        <Grid Height="187">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" MinHeight="154" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <GroupBox Header="Autoscale Trace Selection" Grid.Row="0" Grid.Column="0" Margin="10,10,196,0" BorderBrush="DarkGray">
+                                <Grid Height="98">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox Name="AutoscaleWindow1" Content="Window 1" Grid.Row="0" Grid.Column="0" Margin="5" />
+                                    <CheckBox Name="AutoscaleWindow2" Content="Window 2" Grid.Column="0" Margin="5,26,5,24" Grid.RowSpan="2" />
+                                    <CheckBox Name="AutoscaleWindow3" Content="Window 3" Grid.Row="1" Grid.Column="0" Margin="5,8,5,30" />
+                                    <CheckBox Name="AutoscaleWindow4" Content="Window 4" Grid.Row="1" Grid.Column="0" Margin="5,30,5,17" />
+                                    <Button Name="AutoscaleButton" Content="Autoscale" Width="80" Height="30" Margin="5" Click="AutoscaleSelectedWindow_Click" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" />
+                                    <Button x:Name="AutoScale" Content="Autoscale(All)" Width="80" Height="30" Margin="5" Click="AutoScaleAll_Click" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" />
+                                </Grid>
+                            </GroupBox>
+
+                            <GroupBox Header="Scale/Division" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,10,0,0" Grid.Row="0">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBox Name="ScalePerDiv" Height="30" Width="90" Margin="10,0,10,0" VerticalAlignment="Center" />
+                                        <Button Name="Apply1" Content="Apply" Height="30" Width="60" VerticalAlignment="Center" Click="ScalePerDivApply_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </GroupBox>
+
+                            <GroupBox Header="Reference Value" Height="73" Width="182" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="DarkGray" Margin="200,81,0,0">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBox Name="RefValue" Height="30" Width="91" Margin="10,0,10,0" VerticalAlignment="Center" />
+                                        <Button Name="Apply2" Content="Apply" Height="30" Width="60" VerticalAlignment="Center"  Click="RefValueApply_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </GroupBox>
+                        </Grid>
+                    </GroupBox>
+
+                    <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="7" Margin="0,11,13,0" Grid.Row="2">
+                        <StatusBarItem>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="{Binding StatusIcon}" Width="16" Height="16" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </StatusBarItem>
+                        <StatusBarItem HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock Text="Version 0.2" VerticalAlignment="Center"/>
+                        </StatusBarItem>
+                    </StatusBar>
+
+                    <Grid Grid.ColumnSpan="5" Margin="72,213,0,87" Grid.RowSpan="2" Grid.Row="1" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SaveImage" Content="Save Image" Padding="10" Click="SaveImage_Click" Grid.Column="0" Margin="10" Width="200"/>
+                        <Button x:Name="SaveS2P" Content="Save SNP" Padding="10" Click="SaveS2P_Click" Grid.Column="1" Margin="10" Width="200"/>
+                        <Button x:Name="SaveBoth" Content="Save Image and SNP" Padding="10" Click="SaveImageAndSNP_Click" Grid.Column="2" Margin="10" Width="200"/>
                     </Grid>
-                </GroupBox>
+                </Grid>
+            </TabItem>
+
+            <!-- LIMITS TAB -->
+
+            <TabItem Header="Limits" Height="20" VerticalAlignment="Top">
+                <Grid Margin="0,0,-11,1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <!-- StatusBar Row -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Combined GroupBox for Limit Settings and Parameters -->
+                    <GroupBox Grid.Row="0" Header="Limit Configuration" BorderBrush="DarkGray" Margin="5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Limit Type Selection -->
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,5">
+                                <Label Content="Limit Type:" VerticalAlignment="Center" Margin="5"/>
+                                <ComboBox x:Name="LimitTypeComboBox" Width="200" Margin="5">
+                                    <ComboBoxItem Content="Upper" IsSelected="True" />
+                                    <ComboBoxItem Content="Lower" />
+                                </ComboBox>
+
+                                <CheckBox x:Name="ShowLimitLineCheckBox" Content="Show Limit Line"
+                                          Margin="10,0,0,0" VerticalAlignment="Center"
+                                          Checked="limitLine_CheckBox" Unchecked="limitLine_CheckBox"/>     
+                            </StackPanel>
+
+                            <!-- Stimulus/Response Inputs -->
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,10" VerticalAlignment="Center">
+                                <!-- Frequency (Stimulus) -->
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Frequency Range" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Margin="5">
+                                            <TextBlock Text="Start (Hz)"/>
+                                            <TextBox x:Name="StartStimulusTextBox" Width="120" Text="0"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="5">
+                                            <TextBlock Text="Stop (Hz)"/>
+                                            <TextBox x:Name="StopStimulusTextBox" Width="120" Text="0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Response (dB) -->
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Response Threshold" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <StackPanel Margin="5">
+                                            <TextBlock Text="Start (dB)"/>
+                                            <TextBox x:Name="StartResponseTextBox" Width="120" Text="-10"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="5">
+                                            <TextBlock Text="Stop (dB)"/>
+                                            <TextBox x:Name="StopResponseTextBox" Width="120" Text="-20"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Content="Apply Limit" Width="100" Height="30" Click="applyLimit_Click"/>
+
+                                <!-- Apply Button (Aligned with TextBoxes) -->
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
+
+                    <GroupBox Grid.Row="1" Header="Ripple Limit Configuration" BorderBrush="DarkGray" Margin="5">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Ripple Limit Inputs -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,10">
+
+                                <!-- Range ON/OFF ComboBox -->
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="Enable Range" FontWeight="Bold" Margin="0,0,0,5"/>
+                                    <ComboBox x:Name="RangeComboBox" Width="100" Height="25">
+                                        <ComboBoxItem Content="On" IsSelected="True"/>
+                                        <ComboBoxItem Content="Off"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Start Stimulus -->
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Start Stimulus (Hz)" />
+                                    <TextBox x:Name="RippleStartStimulusTextBox" Width="120" Text="0" />
+                                </StackPanel>
+
+                                <!-- Stop Stimulus -->
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Stop Stimulus (Hz)" />
+                                    <TextBox x:Name="RippleStopStimulusTextBox" Width="120" Text="0" />
+                                </StackPanel>
+
+                                <!-- Ripple Limit -->
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="Ripple Limit (dB)" />
+                                    <TextBox x:Name="RippleLimitTextBox" Width="120" Text="1" />
+                                </StackPanel>
+                                <Button Content="Apply Ripple Limit" Width="110" Height="30"
+                                        Click="apply_RippleLimit_Click"/>
+
+                            </StackPanel>
+                        </Grid>
+                    </GroupBox>
 
 
-            </Grid>
-        </GroupBox>
+                    <!-- StatusBar (Matches Settings Tab) -->
+                    <StatusBar Grid.Row="2" VerticalAlignment="Bottom" Background="LightGray" Margin="0,11,13,0">
+                        <StatusBarItem>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="{Binding StatusIcon}" Width="16" Height="16" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </StatusBarItem>
+                        <StatusBarItem HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <TextBlock Text="Version 0.2" VerticalAlignment="Center"/>
+                        </StatusBarItem>
+                    </StatusBar>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Web Tools">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-        <StatusBar VerticalAlignment="Top" Background="LightGray" Grid.ColumnSpan="4" Margin="0,11,13,0" Grid.Row="2">
-            <StatusBarItem>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="{Binding StatusIcon}" Width="16" Height="16" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                </StackPanel>
-            </StatusBarItem>
-            <StatusBarItem HorizontalAlignment="Right" VerticalAlignment="Center">
-                <TextBlock Text="Version 0.2" VerticalAlignment="Center"/>
-            </StatusBarItem>
-        </StatusBar>
+                    <!-- Title -->
+                    <TextBlock Text="Select a Web Tool to Open"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Margin="5,5,5,15"
+                   Grid.Row="0"
+                   HorizontalAlignment="Center"/>
 
-        <!--<Button Name="Display" Content="Display On/Off" Width="120" Height="60" Margin="46,79,225,124" Grid.Row="1" Click="ToggleDisplay_Click"/>-->
+                    <!-- Buttons -->
+                    <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="10">
+                        <Button x:Name="OpenLinkBtn1"
+                    Content="Open Mirage 1.0"
+                    Width="250"
+                    Height="40"
+                    Margin="10"
+                    Background="#FF0078D7"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Click="OpenWebApp1_Click"/>
+
+                        <Button x:Name="OpenLinkBtn2"
+                    Content="Open Mirage HF"
+                    Width="250"
+                    Height="40"
+                    Margin="10"
+                    Background="#FF0078D7"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Click="OpenWebApp2_Click"/>
+                    </StackPanel>
+
+                    <!-- Embedded WebView2 -->
+                    <Border Grid.Row="2"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8"
+                Margin="10"
+                Padding="5"
+                Background="White">
+                        <wv2:WebView2 x:Name="webView"
+                          Visibility="Visible"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"/>
+                    </Border>
+                </Grid>
+            </TabItem>
 
 
-        <Grid Grid.ColumnSpan="2" Margin="72,213,0,87" Grid.RowSpan="2" Grid.Row="1" HorizontalAlignment="Left">
-            <!-- Define Grid columns with automatic width for buttons -->
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
 
-            <Button x:Name="SaveImage" Content="Save Image" Padding="10" Click="SaveImage_Click" Grid.Column="0" Margin="10" Width="200"/>
-            <Button x:Name="SaveS2P" Content="Save SNP" Padding="10" Click="SaveS2P_Click" Grid.Column="1" Margin="10" Width="200"/>
-            <Button x:Name="SaveBoth" Content="Save Image and SNP" Padding="10" Click="SaveImageAndSNP_Click" Grid.Column="2" Margin="10" Width="200"/>
-        </Grid>
-        
-        
+        </TabControl>
     </Grid>
 </Window>
-
-

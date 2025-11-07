@@ -138,7 +138,10 @@ namespace VNA_Automation
 
         public void SaveImage(string directory, string folder, string baseFileName)
         {
-            // Validate inputs
+            const int COMMAND_DELAY_MS = 10;
+            const int HARDCOPY_DELAY_MS = 20;
+
+            // 1. Input Validation
             if (string.IsNullOrWhiteSpace(directory) || string.IsNullOrWhiteSpace(folder) || string.IsNullOrWhiteSpace(baseFileName))
             {
                 MessageBox.Show(
@@ -147,21 +150,19 @@ namespace VNA_Automation
                     MessageBoxButton.OK,
                     MessageBoxImage.Warning
                 );
-                return; // Exit the method
+                return;
             }
 
-            string imageFileName = baseFileName;
-            string imageFullPath = Path.Combine(directory, folder, imageFileName);
+            // Combine path components
+            string imageFullPath = Path.Combine(directory, folder, baseFileName);
 
-            // Check for duplicate files
-            bool isImageDuplicate = IsDuplicateFile(directory, folder, imageFileName);
+            // 2. Duplicate File Check and Overwrite Prompt
+            // NOTE: IsDuplicateFile method body is not included here.
+            bool isImageDuplicate = IsDuplicateFile(directory, folder, baseFileName);
 
             if (isImageDuplicate)
             {
-                // Prompt the user if either file is a duplicate
-                string duplicateMessage = "The following file already exist:\n";
-                if (isImageDuplicate) duplicateMessage += $"{imageFileName}\n";
-                duplicateMessage += "Do you want to overwrite it?";
+                string duplicateMessage = $"The following file already exists:\n{baseFileName}\nDo you want to overwrite it?";
 
                 MessageBoxResult result = MessageBox.Show(
                     duplicateMessage,
@@ -172,36 +173,42 @@ namespace VNA_Automation
 
                 if (result == MessageBoxResult.No)
                 {
-                    return; // Exit the method without proceeding to save
+                    return; // Exit without saving
                 }
             }
 
+            // 3. Instrument Communication (SCPI Commands)
             try
             {
-                // Save the image
-                session.RawIO.Write("INIT:CONT OFF");
-                Thread.Sleep(10);
-                session.RawIO.Write("DISPLAY:WINDOW1:STATE ON");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEV:LANG JPEG");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEV:QUALITY LOW");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:DEST 'MMEM'");
-                Thread.Sleep(10);
-                session.RawIO.Write($"MMEM:NAME '{imageFullPath}'");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON");
-                Thread.Sleep(10);
-                session.RawIO.Write("HCOP:PAGE:WIND ALL");
-                Thread.Sleep(20);
+                // Setup for Hardcopy Capture
+                session.RawIO.Write("INIT:CONT OFF"); // Stop continuous acquisition
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("DISPLAY:WINDOW1:STATE ON"); // Ensure window is visible
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("HCOP:DEV:LANG JPEG");      // Set format
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("HCOP:DEV:QUALITY LOW");   // Set quality
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("HCOP:DEST 'MMEM'");        // Output to internal memory/file
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write($"MMEM:NAME '{imageFullPath}'"); // Set destination file path
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("HCOP:MIT:LOGO ON; HCOP:MIT:TIME ON"); // Add timestamp/logo
+                Thread.Sleep(COMMAND_DELAY_MS);
+                session.RawIO.Write("HCOP:PAGE:WIND ALL");      // Capture entire screen/window
+                Thread.Sleep(HARDCOPY_DELAY_MS);
+
+                // Execute Hardcopy
                 session.RawIO.Write("HCOP:IMM");
-                Thread.Sleep(10);
-                session.RawIO.Write("INIT:CONT ON");
+                Thread.Sleep(COMMAND_DELAY_MS);
+
+                // Restore State
+                session.RawIO.Write("INIT:CONT ON"); // Resume continuous acquisition
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error saving files: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                // 4. Error Handling
+                MessageBox.Show($"Error saving files: {ex.Message}", "Instrument Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -587,5 +594,87 @@ namespace VNA_Automation
                 return false;
             }
         }
+        public void apply_limit(
+            string limitType,
+            double startStim,
+            double stopStim,
+            double startResp,
+            double stopResp,
+            bool window1Checked,
+            bool window2Checked,
+            bool window3Checked,
+            bool window4Checked)
+                {
+                    if (session == null)
+                        throw new InvalidOperationException("Session is not established");
+
+                    int type = limitType.ToLower() == "upper" ? 1 : 2;
+
+                    // Assume channel 1 (CALC1), adjust as needed
+                    string channel = "CALC1";
+
+                    // Enable Limit control
+                    session.RawIO.Write($"{channel}:LIM:CONT ON\n");
+
+                    // Clear existing limits
+                    session.RawIO.Write($"{channel}:LIM:DEL:ALL\n");
+
+                    // Add new segment
+                    session.RawIO.Write($"{channel}:LIM:SEG 1, {startStim}, {stopStim}, {startResp}, {stopResp}\n");
+
+                    // Set limit type (1 = upper, 2 = lower)
+                    if (type == 1)
+                        session.RawIO.Write($"{channel}:LIM:UPP ON\n");
+                    else
+                        session.RawIO.Write($"{channel}:LIM:LOW ON\n");
+
+                    // Optional: apply Limit display to selected windows
+                    if (window1Checked)
+                        session.RawIO.Write("DISP:WIND1:LIM:DISP ON\n");
+                    if (window2Checked)
+                        session.RawIO.Write("DISP:WIND2:LIM:DISP ON\n");
+                    if (window3Checked)
+                        session.RawIO.Write("DISP:WIND3:LIM:DISP ON\n");
+                    if (window4Checked)
+                        session.RawIO.Write("DISP:WIND4:LIM:DISP ON\n");
+
+                    // Optional: store the limit
+                    // session.RawIO.Write("MMEM:STOR:LIM 'myLimitFile.lim'\n");
+                }
+        public void apply_RippleLimit(
+            string rangeState,
+            double startStim,
+            double stopStim,
+            double rippleValue)
+                {
+                    if (session == null)
+                        throw new InvalidOperationException("Session is not established.");
+
+                    try
+                    {
+                        int channel = 1; // adjust if dynamic channels are needed
+
+                        // Enable or disable ripple limit
+                        string controlCommand = $"CALC{channel}:RIPP:CONT:DOM {rangeState.ToUpper()}";
+                        session.RawIO.Write(controlCommand + "\n");
+
+                        if (rangeState.ToLower() == "on")
+                        {
+                            // Delete existing segments and apply new one
+                            session.RawIO.Write($"CALC{channel}:RIPP:DEL:ALL\n");
+                            session.RawIO.Write($"CALC{channel}:RIPP:SEGM1:FREQ:STAR {startStim}\n");
+                            session.RawIO.Write($"CALC{channel}:RIPP:SEGM1:FREQ:STOP {stopStim}\n");
+                            session.RawIO.Write($"CALC{channel}:RIPP:SEGM1:AMPL {rippleValue}\n");
+                            session.RawIO.Write($"CALC{channel}:RIPP:DATA\n");
+                        }
+
+                        Debug.WriteLine("Ripple limit applied successfully.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Debug.WriteLine($"Error applying ripple limit: {ex.Message}");
+                    }
+                }
+
     }
 }

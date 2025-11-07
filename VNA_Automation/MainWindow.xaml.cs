@@ -5,6 +5,10 @@ using System.Drawing;
 using log4net;
 using System.Windows.Controls;
 using NationalInstruments.Visa;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.Wpf;
+using System.Diagnostics;
+using Microsoft.Web.WebView2.WinForms;
 
 namespace VNA_Automation
 {
@@ -38,6 +42,7 @@ namespace VNA_Automation
             // Populate device dropdown
             comboBoxDevice.Items.Add("ZVA");
             comboBoxDevice.Items.Add("ZVB");
+            comboBoxDevice.Items.Add("ZNA 26");
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -64,7 +69,7 @@ namespace VNA_Automation
 
         public string StatusIcon
         {
-            get =>statusIcon;
+            get => statusIcon;
             set
             {
                 if (statusIcon != value)
@@ -341,7 +346,7 @@ namespace VNA_Automation
 
             try
             {
-                string selectedModelString = comboBoxDevice.SelectedItem?.ToString(); 
+                string selectedModelString = comboBoxDevice.SelectedItem?.ToString();
                 if (string.IsNullOrEmpty(selectedModelString))
                 {
                     Log.Info((sender as Button).Content.ToString() + "User Did Not Select VNA Model From DropBox");
@@ -357,7 +362,8 @@ namespace VNA_Automation
                 AnalyzerModel expectedModel = selectedModelString switch
                 {
                     "ZVA" => AnalyzerModel.ZV,
-                    "ZVB" => AnalyzerModel.Other, // Map to appropriate enum value for ZVB
+                    "ZVB" => AnalyzerModel.ZV, // Map to appropriate enum value for ZVB
+                    "ZNB" => AnalyzerModel.ZN,
                     _ => AnalyzerModel.Other
                 };
 
@@ -594,6 +600,139 @@ namespace VNA_Automation
         {
 
         }
+
+        private void applyLimit_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string limitType = ((ComboBoxItem)LimitTypeComboBox.SelectedItem)?.Content?.ToString();
+
+                if (!double.TryParse(StartStimulusTextBox.Text, out double startStim) ||
+                    !double.TryParse(StopStimulusTextBox.Text, out double stopStim) ||
+                    !double.TryParse(StartResponseTextBox.Text, out double startResp) ||
+                    !double.TryParse(StopResponseTextBox.Text, out double stopResp))
+                {
+                    throw new FormatException("Please enter valid numeric values for stimulus and response.");
+                }
+
+                vnaController.apply_limit(
+                    limitType,
+                    startStim,
+                    stopStim,
+                    startResp,
+                    stopResp,
+                    AutoscaleWindow1.IsChecked == true,
+                    AutoscaleWindow2.IsChecked == true,
+                    AutoscaleWindow3.IsChecked == true,
+                    AutoscaleWindow4.IsChecked == true
+                );
+
+                StatusMessage = "Limit applied successfully.";
+                MessageBox.Show("Line limit successfully applied.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (FormatException ex)
+            {
+                MessageBox.Show(ex.Message, "Input Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Connection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void apply_RippleLimit_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string rangeState = ((ComboBoxItem)RangeComboBox.SelectedItem)?.Content?.ToString();
+
+                if (string.IsNullOrWhiteSpace(rangeState))
+                    throw new InvalidOperationException("Please select ON or OFF for the ripple range.");
+
+                if (!double.TryParse(RippleStartStimulusTextBox.Text, out double startStim) ||
+                    !double.TryParse(RippleStopStimulusTextBox.Text, out double stopStim) ||
+                    !double.TryParse(RippleLimitTextBox.Text, out double rippleValue))
+                {
+                    throw new FormatException("Please enter valid numeric values for ripple start, stop, and value.");
+                }
+
+                vnaController.apply_RippleLimit(rangeState, startStim, stopStim, rippleValue);
+
+                StatusMessage = "Ripple limit applied successfully.";
+                MessageBox.Show("Ripple limit successfully applied.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (FormatException ex)
+            {
+                MessageBox.Show(ex.Message, "Input Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Selection Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void limitLine_CheckBox(object sender, RoutedEventArgs e)
+        {
+            if (vnaController.session == null)
+            {
+                StatusMessage = "VNA not connected.";
+                return;
+            }
+
+            try
+            {
+                bool isChecked = ShowLimitLineCheckBox.IsChecked == true;
+                string state = isChecked ? "ON" : "OFF";
+                string command = $"CALCulate1:LIMit:DISPlay:STATe {state}";
+
+                // ✅ Fix: Replace WriteString with RawIO.Write
+                vnaController.session.RawIO.Write(command);
+
+                StatusMessage = $"Limit line display turned {state}.";
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Error setting limit line: {ex.Message}";
+            }
+        }
+
+
+        private async void OpenWebApp1_Click(object sender, RoutedEventArgs e)
+        {
+            string url = "https://script.google.com/macros/s/AKfycbxlKr4bf1mMK_7GPVSon18lfKA1XgnlB3pyKGKj4Tw/dev";
+            await EnsureWebViewInitialized();
+            webView.Source = new Uri(url);
+        }
+
+        private async void OpenWebApp2_Click(object sender, RoutedEventArgs e)
+        {
+            string url = "https://script.google.com/macros/s/AKfycbz-d_JcZuB7cGPYqyirztxA6MzsEJ8VIR4GfoFkqZYC/dev";
+            await EnsureWebViewInitialized();
+            webView.Source = new Uri(url);
+        }
+
+        private async System.Threading.Tasks.Task EnsureWebViewInitialized()
+        {
+            if (webView.CoreWebView2 == null)
+            {
+                await webView.EnsureCoreWebView2Async();
+            }
+        }
+
+
+
+
+
+
+
     }
     public enum AnalyzerModel
     {

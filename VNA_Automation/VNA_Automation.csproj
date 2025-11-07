@@ -17,6 +17,7 @@
   <ItemGroup>
     <PackageReference Include="Ldx.Ni.Visa" Version="1.1.1" />
     <PackageReference Include="log4net" Version="3.0.3" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3595.46" />
     <PackageReference Include="Shorthand.ImageSharp.WebP" Version="2.2.1" />
     <PackageReference Include="SixLabors.ImageSharp" Version="3.1.6" />
     <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
